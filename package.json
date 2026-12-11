@@ -1,0 +1,17 @@
+{
+  "name": "starlight-kids-park",
+  "private": true,
+  "version": "1.0.0",
+  "description": "정원이와 도겸이의 별빛 놀이공원",
+  "scripts": {
+    "serve": "node scripts/serve.cjs",
+    "precache": "node scripts/build-precache.cjs",
+    "check": "node scripts/check-site.cjs && node scripts/build-precache.cjs --check",
+    "test:games": "node scripts/test-games.cjs",
+    "test:pwa": "node scripts/test-pwa.cjs && node scripts/test-pwa-recovery.cjs",
+    "test:layout": "node scripts/test-layout.cjs",
+    "icons": "node scripts/build-icons.cjs"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": { "playwright": "1.62.1", "sharp": "0.35.6" }
+}

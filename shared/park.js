@@ -11,6 +11,14 @@ const Park = (() => {
     thinking: { name: '사고력', symbol: '◆', color: '#c5b4ff' },
   };
   const games = [
+    { id: 'blocks', area: 'hangul', name: '글자 블록 대전', description: '자음과 모음을 합쳐 글자 마법을 쏴요.', skill: '글자 만들기' },
+    { id: 'word-pieces', area: 'hangul', name: '낱말 조각 대전', description: '두 글자를 순서대로 놓아 마법을 완성해요.', skill: '낱말 순서' },
+    { id: 'more-less', area: 'numbers', name: '별 무리 대전', description: '더 많고 적은 별 무리를 찾아 공격해요.', skill: '수량 비교' },
+    { id: 'star-combine', area: 'numbers', name: '별 합체 대전', description: '두 무리의 별을 합쳐 별빛 마법을 써요.', skill: '수 합치기' },
+    { id: 'shadows', area: 'inference', name: '그림자 대전', description: '같은 그림자를 찾아 구름이와 대전해요.', skill: '윤곽 추론' },
+    { id: 'story-order', area: 'inference', name: '이야기 순서 대전', description: '다음 장면을 찾아 이야기 마법을 써요.', skill: '원인과 결과' },
+    { id: 'tools', area: 'thinking', name: '척척 도구 대전', description: '알맞은 도구로 문제를 풀고 공격해요.', skill: '도구의 쓰임' },
+    { id: 'picture-pieces', area: 'thinking', name: '그림 조각 대전', description: '빠진 그림을 완성해 필살기를 날려요.', skill: '부분과 전체' },
     {
       id: 'battle',
       area: 'hangul',
@@ -133,6 +141,12 @@ const Park = (() => {
         const korean = window.speechSynthesis
           .getVoices()
           .filter((v) => /^ko(?:-|$)/i.test(v.lang));
+        // Some devices have no Korean voice, including during voice loading.
+        // The saved recording is immediately usable instead of silent speech.
+        if (!korean.length && onError) {
+          onError();
+          return;
+        }
         u.voice =
           korean.find((v) =>
             /Natural|Neural|Premium|Enhanced|SunHi|Google/i.test(v.name)
@@ -150,13 +164,22 @@ const Park = (() => {
         if (token !== generation) return;
         const audio = new Audio(url('shared/voice/' + speaker + '/' + path + '.ogg?v=voices3'));
         clip = audio;
+        let failed = false;
+        const onFailure = () => {
+          if (failed || token !== generation) return;
+          failed = true;
+          fallback();
+        };
         audio.onended = () => play(i + 1);
-        audio.play().catch(() => {
-          if (token === generation) fallback();
-        });
+        audio.onerror = onFailure;
+        audio.play().catch(onFailure);
       }
       const hasRecording = Object.hasOwn(SoheeLines, path);
       if (voice === 'device') {
+        if (!navigator.onLine && hasRecording) {
+          recording('sohee', () => device());
+          return;
+        }
         device(() => {
           if (hasRecording) recording('sohee', () => {});
         });
