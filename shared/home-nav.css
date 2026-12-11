@@ -1,0 +1,56 @@
+/* Keep this control identical across the three game shells and their dialogs. */
+@font-face {
+  font-family: Jua;
+  src: url(font/Jua-Regular.ttf) format('truetype');
+  font-display: swap;
+}
+a.park-home {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 76px;
+  min-width: 64px;
+  height: 74px;
+  min-height: 64px;
+  padding: 5px 8px;
+  border: 3px solid #805128;
+  border-radius: 20px;
+  background: linear-gradient(#fff9d7, #ffdd83);
+  box-shadow: 0 5px 0 #805128, inset 0 2px 0 #fffdf0;
+  color: #49321d;
+  font: 400 14px/1.2 Jua, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+a.park-home img { display: block; width: 32px; height: 32px; object-fit: contain; }
+a.park-home span { white-space: nowrap; }
+a.park-home:focus-visible { outline: 4px solid #2675d8; outline-offset: 4px; }
+a.park-home:active { transform: translateY(4px); box-shadow: 0 1px 0 #805128; }
+@media (hover: hover) {
+  a.park-home:hover { background: #fff1b3; }
+}
+body[data-game] header { flex-wrap: wrap; align-items: center; gap: 12px; }
+body[data-game] header > .park-home { align-self: flex-start; }
+body[data-game] header.park-bar { height: auto; min-height: 98px; padding-top: 12px; padding-bottom: 12px; }
+body[data-game] header > .header-actions {
+  flex: 1 1 150px;
+  width: auto;
+  min-width: 0;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.scene-curtain > .park-home {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  left: max(18px, env(safe-area-inset-left));
+  z-index: 1;
+}
+.battle-dialog > .park-home, .victory > .park-home, #result .park-home { margin: 10px; }

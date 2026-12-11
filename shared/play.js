@@ -13,11 +13,8 @@ const el = (tag, className, text) => {
   return item;
 };
 const at = (id) => document.getElementById(id);
-const home = Park.homeUrl(game.area);
 document.querySelector('header').innerHTML =
-  '<a class="brand" href="' +
-  home +
-  '"><span class="brand-star">★</span> 놀이 고르기</a><button class="sound" id="sound"></button>';
+  ParkHome.link() + '<button class="sound" id="sound"></button>';
 screen.innerHTML =
   '<div class="play-heading"><div><p class="zone"></p><h1 class="play-title"></h1></div><div class="party-token"><img class="player" alt=""><img class="pet" alt=""><span></span></div></div>' +
   '<div class="machine"><div class="machine-top"><button class="listen" id="listen">♫ 다시 듣기</button><div id="progress"></div></div>' +
@@ -159,9 +156,7 @@ function victory() {
     '" alt=""></div>' +
     '<h2 tabindex="-1">' +
     hero.name +
-    ', 해냈어!</h2><p>별 다섯 개를 모았어요.</p><button class="action" id="again">한 번 더 놀기</button> <a class="back" href="' +
-    home +
-    '">놀이 고르기</a>';
+    ', 해냈어!</h2><p>별 다섯 개를 모았어요.</p><button class="action" id="again">한 번 더 놀기</button> ' + ParkHome.link();
   screen.append(result);
   result.querySelector('h2').focus();
   at('again').onclick = () => {
@@ -182,7 +177,14 @@ at('next').onclick = () => {
   if (++round === deck.length) victory();
   else renderRound();
 };
+let leftGame = false;
+window.addEventListener('park:leave', () => { leftGame = true; locked = true; });
 window.addEventListener('pageshow', (event) => {
-  if (event.persisted && ParkCountdown.showing) start();
+  if (event.persisted && (leftGame || ParkCountdown.showing)) {
+    leftGame = false;
+    document.getElementById('victory')?.remove();
+    document.querySelector('.machine').hidden = false;
+    start();
+  }
 });
 start();

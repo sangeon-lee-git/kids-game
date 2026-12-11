@@ -5,8 +5,7 @@
   const hero = Park.characters[Park.hero];
   const area = Park.areas[game.area];
   const main = document.querySelector('main');
-  const home = Park.homeUrl(game.area);
-  main.innerHTML = '<header><a class="brand" href="' + home + '"><span>★</span>놀이 고르기</a><div class="header-actions"><button class="small" id="sound"></button><button class="small" id="settings">보호자 설정</button></div></header>' +
+  main.innerHTML = '<header>' + ParkHome.link() + '<div class="header-actions"><button class="small" id="sound"></button><button class="small" id="settings">보호자 설정</button></div></header>' +
     '<section class="intro"><h1>' + game.name + '</h1><div class="round-label" id="roundLabel"></div></section>' + BattleStage +
     '<section class="lesson" aria-label="학습 문제"><div class="lesson-top"><span class="step">' + area.name + ' · ' + game.skill + '</span><div class="dots" id="dots"></div></div>' +
     '<div class="battle-question"><h2 id="question" tabindex="-1"></h2><button class="listen" id="listen">♫ 다시 듣기</button></div>' +
@@ -23,7 +22,7 @@
   const result = el('dialog', 'battle-dialog');
   result.id = 'battleResult';
   result.setAttribute('aria-labelledby', 'resultTitle');
-  result.innerHTML = '<img class="result-hero" src="' + hero.image + '" alt="' + hero.name + '"><div class="result-stars" aria-label="별 다섯 개">★★★★★</div><h2 id="resultTitle" tabindex="-1">멋진 대전이었어!</h2><p>다섯 번의 마법을 모두 해냈어.</p><div id="learned" class="learned"></div><button class="primary" id="again">한 번 더 대전하기</button><a class="small home-link" href="' + home + '">놀이 고르기</a>';
+  result.innerHTML = '<img class="result-hero" src="' + hero.image + '" alt="' + hero.name + '"><div class="result-stars" aria-label="별 다섯 개">★★★★★</div><h2 id="resultTitle" tabindex="-1">멋진 대전이었어!</h2><p>다섯 번의 마법을 모두 해냈어.</p><div id="learned" class="learned"></div><button class="primary" id="again">한 번 더 대전하기</button>' + ParkHome.link();
   const settings = el('dialog', 'battle-dialog');
   settings.id = 'battleSettings';
   settings.setAttribute('aria-labelledby', 'settingsTitle');
@@ -249,6 +248,7 @@
     start();
   };
   window.addEventListener('pagehide', () => { clearEffects(); Park.hush(); });
+  window.addEventListener('park:leave', clearEffects);
   window.addEventListener('pageshow', event => { if (event.persisted) start(); });
   start();
 })();

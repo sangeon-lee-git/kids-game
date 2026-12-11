@@ -8,6 +8,7 @@
     "precache": "node scripts/build-precache.cjs",
     "check": "node scripts/check-site.cjs && node scripts/build-precache.cjs --check",
     "test:games": "node scripts/test-games.cjs",
+    "test:home": "node scripts/test-home-nav.cjs",
     "test:pwa": "node scripts/test-pwa.cjs && node scripts/test-pwa-recovery.cjs",
     "test:layout": "node scripts/test-layout.cjs",
     "icons": "node scripts/build-icons.cjs"

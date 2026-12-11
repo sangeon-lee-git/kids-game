@@ -59,6 +59,8 @@ git status -sb
 
 각 게임 폴더에는 바로 열 수 있는 `index.html`과 해당 게임의 문제·규칙을 담은 `game.js`가 있습니다. 기본 숫자·추론·사고력 여섯 게임은 [공통 진행 화면](shared/play.js), 새 대전 여덟 게임은 [공통 대전 진행](shared/battle-play.js)과 [문제 그림](shared/battle-art.js)을 사용합니다. 이전 [한글 놀이터](https://github.com/sangeon-lee-git/test)에서 옮겨온 두 한글 게임은 전투·카드 규칙을 각각 관리하고 음성, 보호자 설정과 장면 전환을 공유합니다.
 
+모든 게임의 왼쪽 위 집 그림 버튼을 누르면 방금 놀던 구역의 게임 목록으로 돌아갑니다. 시작·완료 화면도 같은 그림 버튼을 사용합니다. 버튼 그림과 모양은 [공통 이동 코드](shared/home-nav.js)와 [공통 스타일](shared/home-nav.css)에서 관리합니다.
+
 ## 실행과 배포
 
 루트의 `index.html`에서 시작합니다. 전체 저장소를 내려받아 같은 폴더 구조로 보관하면 로컬에서도 열 수 있습니다. 로컬 서버로 확인하려면 저장소 루트에서 `python -m http.server 8000`을 실행하고 브라우저에서 `http://localhost:8000/`을 여세요. GitHub Pages 배포 대상은 `main` 브랜치의 루트입니다.
@@ -90,6 +92,7 @@ pnpm serve
 pnpm precache
 pnpm check
 pnpm test:games
+pnpm test:home
 pnpm test:pwa
 pnpm test:layout
 ```
