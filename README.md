@@ -35,6 +35,24 @@ git status -sb
 | 사고력 | [쏙쏙 바구니](games/thinking/basket/DESIGN.md) | [basket](games/thinking/basket/) |
 | 사고력 | [별 보물 길찾기](games/thinking/trail/DESIGN.md) | [trail](games/thinking/trail/) |
 
+<a id="new-game-plans"></a>
+## 추가 게임 기획 · 검토 대기
+
+네 구역에 두 게임씩 추가하는 기획안이다. 새 게임 여덟 개는 모두 [대전 액션 공통안](HANDOFF.md#new-battle-games)에 따라 정답으로 공격하고 오답은 방패로 막는다. 현재는 기획서만 있으며 게임 화면은 사용자 검토 후 구현한다.
+
+| 구역 | 새 게임 기획서 | 익힐 것 |
+| --- | --- | --- |
+| 한글 | [글자 블록 대전](games/hangul/blocks/DESIGN.md) | 자음과 모음 합치기 |
+| 한글 | [낱말 조각 대전](games/hangul/word-pieces/DESIGN.md) | 두 글자 순서 |
+| 숫자 | [별 무리 대전](games/numbers/more-less/DESIGN.md) | 더 많고 적음 비교 |
+| 숫자 | [별 합체 대전](games/numbers/star-combine/DESIGN.md) | 두 무리 합치기 |
+| 추론 | [그림자 대전](games/inference/shadows/DESIGN.md) | 윤곽 보고 맞히기 |
+| 추론 | [이야기 순서 대전](games/inference/story-order/DESIGN.md) | 원인과 다음 장면 |
+| 사고력 | [척척 도구 대전](games/thinking/tools/DESIGN.md) | 물건의 쓰임 |
+| 사고력 | [그림 조각 대전](games/thinking/picture-pieces/DESIGN.md) | 부분과 전체 |
+
+[설치형 웹앱 PWA 지원안](HANDOFF.md#pwa-plan)도 함께 검토 중이다.
+
 ## 공통 캐릭터와 게임 관리
 
 [shared/park.js](shared/park.js)에서 캐릭터, 각자의 애착인형, 놀이 목록과 경로를 관리합니다. 정원이는 토끼 인형, 도겸이는 강아지 인형을 데리고 갑니다. 모든 그림은 [shared/characters](shared/characters/)에 한 번씩 저장합니다.
