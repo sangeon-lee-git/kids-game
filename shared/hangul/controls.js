@@ -54,7 +54,7 @@ function openModal(id) {
   }
   $(id).hidden = false;
   lockScene();
-  [...$(id).querySelectorAll('button,select')]
+  [...$(id).querySelectorAll('button,select,a[href]')]
     .find((b) => !b.hidden && !b.disabled)
     ?.focus();
 }
@@ -63,9 +63,6 @@ function closeSettings() {
   $('parent').hidden = true;
   lockScene();
   if (lastFocus?.isConnected) lastFocus.focus();
-}
-function home() {
-  location.assign(Park.homeUrl('hangul'));
 }
 function cancelTimers() {
   clearTimeout(nextTimer);
@@ -97,6 +94,8 @@ function syncSound() {
   $('sound').setAttribute('aria-pressed', String(sound));
 }
 function startHangul() {
+  document.querySelector('header .brand').outerHTML = ParkHome.link();
+  $('home').outerHTML = ParkHome.link('home');
   const photo = $(isBattle ? 'heroSprite' : 'memoryHero');
   photo.src = hero.image;
   photo.alt = hero.name;
@@ -112,7 +111,6 @@ function startHangul() {
     if (sound) say('소리를 켰어요.');
     else stopVoice();
   };
-  $('menuButton').onclick = $('home').onclick = home;
   $('again').onclick = () =>
     launch(() => {
       if (isBattle) round++;
@@ -158,7 +156,7 @@ function startHangul() {
       return;
     }
     if (e.key !== 'Tab') return;
-    const buttons = [...dialog.querySelectorAll('button,select')].filter(
+    const buttons = [...dialog.querySelectorAll('button,select,a[href]')].filter(
       (b) => !b.disabled && !b.hidden
     );
     const first = buttons[0],
@@ -173,6 +171,7 @@ function startHangul() {
     }
   });
   window.addEventListener('pagehide', cancelTimers);
+  window.addEventListener('park:leave', cancelTimers);
   window.addEventListener('pageshow', (e) => {
     if (e.persisted) {
       syncSound();

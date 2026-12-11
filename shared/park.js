@@ -121,6 +121,15 @@ const Park = (() => {
       ? value
       : 'sohee';
   }
+  // Leaving a game stops scheduled effects as well as narration. Keep hush()
+  // separate because a new spoken line should not cut off its reward sound.
+  function stopAudio() {
+    hush();
+    if (context) {
+      context.close().catch(() => {});
+      context = undefined;
+    }
+  }
   function narrate(lines, { voice = voiceChoice(), preview = false } = {}) {
     hush();
     if (!preview && !rememberedSound()) return;
@@ -232,7 +241,7 @@ const Park = (() => {
     };
     window.addEventListener('pageshow', paint);
   }
-  window.addEventListener('pagehide', hush);
+  window.addEventListener('pagehide', stopAudio);
   return {
     url,
     characters,
@@ -248,6 +257,7 @@ const Park = (() => {
     narrate,
     voiceChoice,
     hush,
+    stopAudio,
     tone,
     soundButton,
   };

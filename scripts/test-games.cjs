@@ -93,7 +93,7 @@ if (require.main === module) (async () => {
       await playing(page);
       check(await page.locator('#rivalMeter').getAttribute('aria-valuenow') === '100', 'restart resets energy');
       check(await page.locator('#choices .hint').count() === 0, 'restart resets hint');
-      await page.click('a.brand');
+      await page.click('header .park-home');
       check(new URL(page.url()).hash === '#' + area, 'return to same area');
       check(await page.locator('.ticket').count() === 4, 'four games per area');
       check((await page.locator('#badgeCount').textContent()).includes('/ 16'), 'sixteen total stamps');

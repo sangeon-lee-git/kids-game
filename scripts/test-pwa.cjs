@@ -43,6 +43,9 @@ const games = [['hangul','blocks'],['hangul','word-pieces'],['numbers','more-les
       await page.waitForSelector('body[data-phase="playing"]');
       check(await page.locator('#heroName').textContent() === '도겸이', 'offline hero query retained');
       await complete(page, id, false);
+      await page.locator('#battleResult .park-home').click();
+      await page.waitForURL(base + 'index.html#' + area);
+      check(await page.locator('.ticket').count() === 4, 'offline battle result returns to same area');
       console.log('OFFLINE PASS', id);
     }
     const legacy = [['hangul','battle'],['hangul','pairs'],['numbers','count'],['numbers','train'],['inference','pattern'],['inference','detective'],['thinking','basket'],['thinking','trail']];
@@ -73,6 +76,11 @@ const games = [['hangul','blocks'],['hangul','word-pieces'],['numbers','more-les
         await page.waitForSelector('#victory');
       }
       check(await page.evaluate(id => localStorage.getItem('kids-park.clear.' + id), id) === '1', 'legacy completion works offline');
+      const exit = page.locator(id === 'battle' || id === 'pairs' ? '#result .park-home' : '#victory .park-home');
+      check(await exit.locator('img').evaluate(img => img.complete && img.naturalWidth > 0), 'offline home picture loaded');
+      await exit.click();
+      await page.waitForURL(base + 'index.html#' + area);
+      check(await page.locator('.ticket').count() === 4, 'offline legacy result returns to same area');
       console.log('OFFLINE PASS', id);
     }
     check(await page.evaluate(async () => {

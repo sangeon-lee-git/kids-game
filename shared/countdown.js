@@ -9,7 +9,7 @@ const ParkCountdown = (() => {
   curtain.className = 'scene-curtain';
   curtain.setAttribute('aria-labelledby', 'sceneLabel');
   curtain.innerHTML =
-    '<button type="button" id="sceneCancel" autofocus>← 돌아가기</button>' +
+    ParkHome.link('sceneCancel') +
     '<div class="scene-load"><img id="sceneAvatar" alt="">' +
     '<p class="stage-tag" id="sceneStage"></p>' +
     '<div class="scene-count" id="sceneCount" role="status" aria-live="polite"></div>' +
@@ -31,15 +31,16 @@ const ParkCountdown = (() => {
     timers = [];
   }
   function leave() {
-    stopTimers();
+    ParkHome.leave();
     location.assign(Park.homeUrl(game.area));
   }
-  document.getElementById('sceneCancel').onclick = leave;
+  document.getElementById('sceneCancel').autofocus = true;
   curtain.addEventListener('cancel', (event) => {
     event.preventDefault();
     leave();
   });
   window.addEventListener('pagehide', stopTimers);
+  window.addEventListener('park:leave', stopTimers);
 
   function show(stage, onReady) {
     stopTimers();
