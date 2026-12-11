@@ -1,0 +1,9 @@
+.pwa-panel { margin: 24px auto 0; max-width: 1020px; padding: 16px 20px; border: 1px solid #766485; border-radius: 16px; background: #282139; color: #f5e9d5; font-size: 14px; line-height: 1.7; }
+.pwa-panel p { margin: 0; }
+.pwa-panel button { margin: 10px 8px 4px 0; border: 1px solid #d9bb83; border-radius: 12px; background: #ffdc96; color: #342843; padding: 10px 16px; font: inherit; min-height: 44px; cursor: pointer; }
+.pwa-panel details { margin-top: 6px; }
+.pwa-panel summary { cursor: pointer; min-height: 32px; }
+.pwa-panel details p { color: #c6bcd1; }
+.pwa-panel [data-state='ready'] { color: #b9e3c6; }
+.pwa-panel [data-state='failed'] { color: #ffcf9e; }
+.pwa-panel [hidden] { display: none !important; }

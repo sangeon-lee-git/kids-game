@@ -104,6 +104,7 @@ function startHangul() {
   $('petPortrait').alt = hero.name + '의 ' + hero.pet + ' 애착인형';
   $('petLabel').title = $('petPortrait').alt;
   if (isBattle) $('heroName').textContent = hero.name;
+  if (isBattle) $('arena').classList.toggle('gentle', Park.read('battle.motion') === 'gentle');
   syncSound();
   $('sound').onclick = () => {
     Park.write('sound', sound ? 'off' : 'on');
@@ -141,6 +142,7 @@ function startHangul() {
     round = 1;
     if (isBattle) {
       mode = $('modeSelect').value;
+      Park.write('battle.motion', $('motionSelect').value);
       $('arena').classList.toggle(
         'gentle',
         $('motionSelect').value === 'gentle'
