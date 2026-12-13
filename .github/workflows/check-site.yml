@@ -20,6 +20,7 @@ jobs:
       - run: pnpm check
       - run: pnpm test:authoring
       - run: pnpm test:content
+      - run: pnpm test:voices
       - run: python scripts/test_voice_generation.py
       - run: pnpm test:smoke
       - uses: actions/upload-artifact@v4

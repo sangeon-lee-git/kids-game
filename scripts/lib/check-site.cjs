@@ -26,7 +26,7 @@ function checkSite(root = ROOT) {
       assert.ok(!executable || registered.has(directory), `Unregistered game: ${directory}`);
     }
   }
-  const pages = ['index.html', 'offline.html', ...catalog.games.map(game => gameDirectory(game) + '/index.html')];
+  const pages = ['index.html', 'offline.html', 'voice-review.html', ...catalog.games.map(game => gameDirectory(game) + '/index.html')];
   function references(html, source) {
     for (const [, ref] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
       if (/^(https?:|data:)/.test(ref)) continue;

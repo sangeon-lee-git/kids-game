@@ -4,7 +4,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
-const files = ['index.html', 'offline.html', 'manifest.webmanifest'];
+const files = ['index.html', 'offline.html', 'voice-review.html', 'config/voice-recordings.json', 'manifest.webmanifest'];
 function walk(folder) {
   for (const entry of fs.readdirSync(path.join(root, folder), { withFileTypes: true })) {
     const name = folder + '/' + entry.name;

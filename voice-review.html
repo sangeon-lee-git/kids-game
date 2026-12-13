@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe3">
+  <title>음성 대본 점검 · 별빛 놀이공원</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="shared/home-nav.css">
+  <link rel="stylesheet" href="shared/voice-review.css">
+  <script defer src="shared/characters/catalog.js"></script>
+  <script defer src="shared/game-catalog.js"></script>
+  <script defer src="shared/park.js"></script>
+  <script defer src="shared/voice/sohee/lines.js"></script>
+  <script defer src="shared/voice-review.js"></script>
+  <script defer src="shared/pwa.js"></script>
+</head>
+<body>
+<main>
+  <header><div><p class="eyebrow">보호자용 점검 도구</p><h1>음성 대본 점검</h1></div>
+    <a class="park-home" href="index.html" aria-label="놀이공원 첫 화면으로 돌아가기"><img src="shared/icons/home.svg" width="32" height="32" alt=""><span>첫 화면</span></a>
+  </header>
+  <p>문장을 보며 두 목소리의 발음, 말투, 앞뒤 잘림을 확인해 주세요.</p>
+  <p class="notice">점검 기록은 이 브라우저에만 저장됩니다. 다른 기기로 자동 동기화되지 않으니 점검 후 기록을 내보내 주세요.</p>
+  <div class="toolbar">
+    <label>대본·키 검색<input id="search" type="search" placeholder="예: 가방, blocks-ga"></label>
+    <label>분류<select id="group"><option value="">전체 분류</option value="battle">대전</option><option value="park">공통 학습</option><option value="hangul">한글</option></select></label>
+    <label>점검 상태<select id="filter"><option value="">전체 상태</option><option value="pending">미점검</option><option value="ok">확인 완료</option><option value="fix">수정 필요</option><option value="stale">재점검 필요</option></select></label>
+  </div>
+  <div class="actions"><button id="stop" type="button" disabled>■ 재생 정지</button><button id="export" type="button" disabled>점검 기록 내보내기</button></div>
+  <p id="summary" role="status">대본 목록을 불러오는 중…</p>
+  <p id="saveStatus" role="status"></p>
+  <p id="playStatus" role="status"></p>
+  <p id="offlineStatus" data-state="preparing">오프라인 저장 준비 중…</p><button id="retryOffline" hidden>다시 저장</button>
+  <p>새 버전 적용은 <a href="index.html">첫 화면</a>에서 할 수 있습니다.</p>
+  <section id="list" aria-label="음성 대본 목록"></section>
+  <noscript>목록과 음성 재생을 사용하려면 자바스크립트를 켜 주세요.</noscript>
+</main>
+</body>
+</html>
