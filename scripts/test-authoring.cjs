@@ -15,7 +15,7 @@ const { createServer } = require('./serve.cjs');
   const root = fs.mkdtempSync(path.join(parent, 'authoring-'));
   let browser, server;
   try {
-    for (const name of ['config', 'templates', 'games', 'shared', 'scripts', 'index.html', 'offline.html', 'sw.js', 'manifest.webmanifest']) fs.cpSync(path.join(ROOT, name), path.join(root, name), { recursive: true });
+    for (const name of ['config', 'templates', 'games', 'shared', 'scripts', 'index.html', 'offline.html', 'voice-review.html', 'sw.js', 'manifest.webmanifest']) fs.cpSync(path.join(ROOT, name), path.join(root, name), { recursive: true });
     const original = readCatalog(root);
     const options = { area: 'numbers', id: 'authoring-check', name: '추가 흐름 확인 대전' };
     const folder = planGame(options, root);
