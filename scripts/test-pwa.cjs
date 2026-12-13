@@ -110,15 +110,30 @@ const games = catalog.games;
     const updatedIndex = read('index.html').toString().replace('</head>', '<meta name="pwa-test-release" content="verified-update-fixture"></head>');
     next.version += '-next';
     next.assets.find(asset => asset.path === 'index.html').sha256 = hash(updatedIndex);
-    overrides.set('index.html', updatedIndex);
-    overrides.set('precache-manifest.js', 'const PARK_OFFLINE = ' + JSON.stringify(next) + ';');
     await page.evaluate(async () => {
       const name = (await caches.keys()).find(name => name.startsWith('kids-park:'));
       await (await caches.open(name)).put(Park.url('shared/icons/icon-192.png'), new Response('damaged cached icon'));
     });
     requests.length = 0;
+    overrides.set('index.html', updatedIndex);
+    overrides.set('precache-manifest.js', 'const PARK_OFFLINE = ' + JSON.stringify(next) + ';');
     await page.evaluate(async () => { await (await navigator.serviceWorker.ready).update(); });
-    await page.waitForFunction(async () => Boolean((await navigator.serviceWorker.ready).waiting), { timeout: 90000 });
+    const deadline = Date.now() + 90000;
+    let updateReady = false;
+    while (!updateReady && Date.now() < deadline) {
+      updateReady = await page.evaluate(async version => {
+        const worker = (await navigator.serviceWorker.ready).waiting;
+        if (!worker) return false;
+        return new Promise(resolve => {
+          const channel = new MessageChannel();
+          const timer = setTimeout(() => { channel.port1.close(); resolve(false); }, 1000);
+          channel.port1.onmessage = event => { clearTimeout(timer); channel.port1.close(); resolve(event.data.ready && event.data.version === version); };
+          worker.postMessage({ type: 'PARK_STATUS' }, [channel.port2]);
+        });
+      }, next.version);
+      if (!updateReady) await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    check(updateReady, 'target release finished saving before measuring downloads');
     const assetPaths = new Set(next.assets.map(asset => '/kids-game/' + asset.path));
     const downloaded = requests.filter(url => assetPaths.has(url));
     check(downloaded.includes('/kids-game/index.html'), 'changed HTML downloaded: ' + JSON.stringify(requests));

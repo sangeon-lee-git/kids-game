@@ -60,6 +60,8 @@ pnpm game:init --area numbers --id number-bridge --approved
 ```powershell
 pnpm build
 pnpm check
+pnpm test:content
+pnpm voice:check
 pnpm test:authoring
 pnpm test:smoke
 pnpm test:games
