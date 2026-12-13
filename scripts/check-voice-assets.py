@@ -11,8 +11,13 @@ parser.add_argument('--ffmpeg', required=True, type=Path)
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 report = []
+source = (root / 'shared/voice/sohee/lines.js').read_text(encoding='utf-8-sig')
+lines = json.loads(source[source.index('{'):source.rindex('}') + 1])
+keys = sorted(key for key in lines if key.startswith('battle/'))
+assert keys, 'No battle narration scripts'
 for speaker in ('sohee', 'vivian'):
-    for file in sorted((root / 'shared/voice' / speaker / 'battle').glob('*.ogg')):
+    for key in keys:
+        file = root / 'shared/voice' / speaker / (key + '.ogg')
         result = subprocess.run([str(args.ffmpeg), '-v', 'error', '-i', str(file), '-f', 's16le',
                                  '-ar', '24000', '-ac', '1', '-'], capture_output=True, check=True)
         pcm = array.array('h', result.stdout)
@@ -25,7 +30,7 @@ for speaker in ('sohee', 'vivian'):
         assert clipped == 0, (file, clipped)
         report.append({'speaker': speaker, 'key': file.stem, 'seconds': round(seconds, 2),
                        'rms_db': round(20 * math.log10(rms), 1), 'peak_db': round(20 * math.log10(peak), 1)})
-assert len(report) == 62, len(report)
+assert len(report) == len(keys) * 2, len(report)
 (root / '.tmp').mkdir(exist_ok=True)
 (root / '.tmp/voice-report.json').write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding='utf-8')
-print('62 recordings decoded; no clipping. Duration:', min(r['seconds'] for r in report), '-', max(r['seconds'] for r in report), 'seconds.')
+print(len(report), 'recordings decoded; no clipping. Duration:', min(r['seconds'] for r in report), '-', max(r['seconds'] for r in report), 'seconds.')

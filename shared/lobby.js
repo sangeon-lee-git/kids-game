@@ -3,24 +3,6 @@ const byId = (id) => document.getElementById(id);
 const areaNav = byId('areas'),
   tickets = byId('tickets'),
   heroes = byId('heroes');
-const artPieces = {
-  blocks: '<span class="big-symbol">ㄱㅏ</span><i>✦</i>',
-  'word-pieces': '<span class="big-symbol">가나</span><i>✧</i>',
-  'more-less': '<span class="big-symbol">★★</span><i>✦</i>',
-  'star-combine': '<span class="big-symbol">★＋</span><i>✦</i>',
-  shadows: '<span class="big-symbol">☂</span><i>✦</i>',
-  'story-order': '<span class="big-symbol">🎈</span><i>✧</i>',
-  tools: '<span class="big-symbol">🔦</span><i>✦</i>',
-  'picture-pieces': '<span class="big-symbol">🧩</span><i>✧</i>',
-  battle: '<span class="wand">★</span><i>✧</i><b>✦</b>',
-  pairs: '<span class="card-one">가</span><span class="card-two">★</span>',
-  count: '<span class="big-symbol">🌟</span><i>✦</i><b>✧</b>',
-  train: '<span class="big-symbol">🚂</span><i>✦</i>',
-  pattern: '<span class="big-symbol">🌷</span><i>✽</i>',
-  detective: '<span class="big-symbol">🔎</span><i>✦</i>',
-  basket: '<span class="big-symbol">🧺</span><i>✧</i>',
-  trail: '<span class="big-symbol">🧭</span><i>✦</i>',
-};
 let activeGame;
 function showTickets(area) {
   areaNav.replaceChildren();
@@ -51,7 +33,7 @@ function showTickets(area) {
     const cleared = Park.read('clear.' + game.id) === '1';
     button.innerHTML =
       '<span class="ticket-art" aria-hidden="true">' +
-      artPieces[game.id] +
+      game.art +
       '</span>' +
       '<span class="ticket-copy"><small>' +
       game.skill +

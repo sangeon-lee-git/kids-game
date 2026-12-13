@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.ogg': 'audio/ogg', '.ttf': 'font/ttf' };
-function createServer(overrides = new Map()) {
+function createServer(overrides = new Map(), root = ROOT) {
   return http.createServer((req, res) => {
     let pathname;
     try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
@@ -12,8 +12,8 @@ function createServer(overrides = new Map()) {
     if (!pathname.startsWith('/kids-game/')) { res.writeHead(404).end(); return; }
     let relative = pathname.slice('/kids-game/'.length);
     if (relative.endsWith('/') || !relative) relative += 'index.html';
-    const full = path.resolve(ROOT, relative);
-    if (!full.startsWith(ROOT + path.sep) || relative.split('/').some(part => part.startsWith('.'))) { res.writeHead(403).end(); return; }
+    const full = path.resolve(root, relative);
+    if (!full.startsWith(path.resolve(root) + path.sep) || relative.split('/').some(part => part.startsWith('.'))) { res.writeHead(403).end(); return; }
     let data;
     if (overrides.has(relative)) data = overrides.get(relative);
     else try { data = fs.readFileSync(full); } catch { res.writeHead(404).end(); return; }

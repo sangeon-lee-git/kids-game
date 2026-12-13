@@ -4,6 +4,8 @@ const path = require('node:path');
 const fs = require('node:fs');
 const { createServer, ROOT } = require('./serve.cjs');
 const { answer } = require('./test-games.cjs');
+const { readCatalog, areaCount } = require('./lib/catalog.cjs');
+const catalog = readCatalog();
 
 (async () => {
   const server = createServer();
@@ -26,7 +28,7 @@ const { answer } = require('./test-games.cjs');
     async function returned(area) {
       await page.waitForURL(base + 'index.html#' + area);
       await page.waitForSelector('.ticket');
-      assert.equal(await page.locator('.ticket').count(), 4);
+      assert.equal(await page.locator('.ticket').count(), areaCount(catalog, area));
       assert.deepEqual(await page.evaluate(() => ['sound', 'voice', 'clear.blocks'].map(key => localStorage.getItem('kids-park.' + key))), ['off', 'vivian', '1']);
     }
     for (const width of [320, 1280]) {
@@ -105,6 +107,6 @@ const { answer } = require('./test-games.cjs');
     await returned('hangul');
     assert.ok(stoppedBeforeNavigation, 'scheduled effects stop before waiting for the lobby response');
     assert.deepEqual(errors, []);
-    console.log('Home navigation passed: all 16 headers at 320/1280px, all 16 countdown exits, picture/text/keyboard/edge activation, attack exit and saved preferences.');
+    console.log(`Home navigation passed: ${games.length} headers at 320/1280px and countdown exits; picture/text/keyboard/edge activation, attack exit and saved preferences.`);
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

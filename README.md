@@ -22,40 +22,14 @@ git status -sb
 
 ## 게임별 기획서
 
-게임 이름을 누르면 놀이 목표, 실제 문제 예시, 힌트와 완료 조건, 검토할 장면을 볼 수 있습니다. 새 기능과 규칙 변경은 해당 기획서를 먼저 수정하고 사용자 검토 후 구현합니다. [기획 검토와 구현 순서](HANDOFF.md#기획-검토와-구현-순서)
-
-| 구역 | 기획서 | 게임 폴더 |
-| --- | --- | --- |
-| 한글 | [숲속 별빛 대전](games/hangul/battle/DESIGN.md) | [battle](games/hangul/battle/) |
-| 한글 | [한글 짝꿍 카드](games/hangul/pairs/DESIGN.md) | [pairs](games/hangul/pairs/) |
-| 숫자 | [반짝별 세기](games/numbers/count/DESIGN.md) | [count](games/numbers/count/) |
-| 숫자 | [칙칙폭폭 숫자 기차](games/numbers/train/DESIGN.md) | [train](games/numbers/train/) |
-| 추론 | [알록달록 꽃길](games/inference/pattern/DESIGN.md) | [pattern](games/inference/pattern/) |
-| 추론 | [꼬마 동물 탐정](games/inference/detective/DESIGN.md) | [detective](games/inference/detective/) |
-| 사고력 | [쏙쏙 바구니](games/thinking/basket/DESIGN.md) | [basket](games/thinking/basket/) |
-| 사고력 | [별 보물 길찾기](games/thinking/trail/DESIGN.md) | [trail](games/thinking/trail/) |
-
 <a id="new-game-plans"></a>
-## 새 대전 게임 8종
-
-네 구역에 두 게임씩 추가해 총 16개 놀이를 제공합니다. 새 게임 여덟 개는 모두 [대전 액션 공통 규칙](HANDOFF.md#new-battle-games)에 따라 정답으로 공격하고 오답은 방패로 막습니다. 다섯 번째 정답에 별빛 파동을 쓰고 완료 도장을 받습니다.
-
-| 구역 | 새 게임 기획서 | 익힐 것 |
-| --- | --- | --- |
-| 한글 | [글자 블록 대전](games/hangul/blocks/DESIGN.md) | 자음과 모음 합치기 |
-| 한글 | [낱말 조각 대전](games/hangul/word-pieces/DESIGN.md) | 두 글자 순서 |
-| 숫자 | [별 무리 대전](games/numbers/more-less/DESIGN.md) | 더 많고 적음 비교 |
-| 숫자 | [별 합체 대전](games/numbers/star-combine/DESIGN.md) | 두 무리 합치기 |
-| 추론 | [그림자 대전](games/inference/shadows/DESIGN.md) | 윤곽 보고 맞히기 |
-| 추론 | [이야기 순서 대전](games/inference/story-order/DESIGN.md) | 원인과 다음 장면 |
-| 사고력 | [척척 도구 대전](games/thinking/tools/DESIGN.md) | 물건의 쓰임 |
-| 사고력 | [그림 조각 대전](games/thinking/picture-pieces/DESIGN.md) | 부분과 전체 |
+[전체 게임 기획서와 실행 목록](docs/GAMES.md)은 등록 정보에서 자동 생성합니다. 새 놀이의 기획서 작성, 승인 후 코드 생성, 브라우저 검사는 [게임 추가 안내](docs/ADDING_GAMES.md)를 따릅니다.
 
 [설치형 웹앱 PWA](HANDOFF.md#pwa-plan)로 홈 화면에 추가하고, 저장을 마친 뒤에는 오프라인으로 놀 수 있습니다.
 
 ## 공통 캐릭터와 게임 관리
 
-[shared/park.js](shared/park.js)에서 캐릭터, 각자의 애착인형, 놀이 목록과 경로를 관리합니다. 정원이는 토끼 인형, 도겸이는 강아지 인형을 데리고 갑니다. 모든 그림은 [shared/characters](shared/characters/)에 한 번씩 저장합니다.
+[config/games.json](config/games.json)에서 구역, 놀이 목록과 입장권 그림을 관리합니다. 정원이는 토끼 인형, 도겸이는 강아지 인형을 데리고 갑니다. 모든 그림은 [shared/characters](shared/characters/)에 한 번씩 저장합니다.
 
 각 게임 폴더에는 바로 열 수 있는 `index.html`과 해당 게임의 문제·규칙을 담은 `game.js`가 있습니다. 기본 숫자·추론·사고력 여섯 게임은 [공통 진행 화면](shared/play.js), 새 대전 여덟 게임은 [공통 대전 진행](shared/battle-play.js)과 [문제 그림](shared/battle-art.js)을 사용합니다. 이전 [한글 놀이터](https://github.com/sangeon-lee-git/test)에서 옮겨온 두 한글 게임은 전투·카드 규칙을 각각 관리하고 음성, 보호자 설정과 장면 전환을 공유합니다.
 
@@ -86,11 +60,13 @@ pnpm serve
 # http://127.0.0.1:8000/kids-game/
 ```
 
-파일을 수정한 뒤 아래 순서로 확인합니다. `precache`는 배포 파일의 해시와 캐시 버전을 갱신하므로 마지막 파일 변경 후 다시 실행해야 합니다. 저장소의 줄바꿈은 `.gitattributes`를 따릅니다.
+파일을 수정한 뒤 아래 순서로 확인합니다. `build`는 게임 페이지와 문서 목록을 생성한 뒤 오프라인 파일 목록을 갱신합니다. 저장소의 줄바꿈은 `.gitattributes`를 따릅니다.
 
 ```powershell
-pnpm precache
+pnpm build
 pnpm check
+pnpm test:authoring
+pnpm test:smoke
 pnpm test:games
 pnpm test:home
 pnpm test:pwa

@@ -33,7 +33,7 @@
     return;
   }
   const ready = () => {
-    status('오프라인 준비 완료 · 16개 놀이를 어디서든!', 'ready');
+    status('오프라인 준비 완료 · ' + Park.games.length + '개 놀이를 어디서든!', 'ready');
     if (at('retryOffline')) at('retryOffline').hidden = true;
   };
   const failure = () => {

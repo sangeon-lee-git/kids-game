@@ -1,6 +1,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const { createServer } = require('./serve.cjs');
+const { readCatalog, areaCount } = require('./lib/catalog.cjs');
 (async () => {
   const overrides = new Map([['shared/icons/icon-192.png', null]]);
   const server = createServer(overrides);
@@ -30,7 +31,7 @@ const { createServer } = require('./serve.cjs');
     await page.context().setOffline(true);
     await page.reload();
     await page.waitForSelector('.ticket');
-    assert.equal(await page.locator('.ticket').count(), 4);
+    assert.equal(await page.locator('.ticket').count(), areaCount(readCatalog(), 'hangul'));
     console.log('PWA recovery passed: failed first install, retry, browser installability, storage eviction, re-save, offline relaunch.');
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
