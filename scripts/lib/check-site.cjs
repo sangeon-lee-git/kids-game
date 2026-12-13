@@ -1,0 +1,64 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const { ROOT, readCatalog, gameDirectory } = require('./catalog.cjs');
+function checkSite(root = ROOT) {
+  const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+  const catalog = readCatalog(root);
+  const registered = new Set(catalog.games.map(gameDirectory));
+  for (const game of catalog.games) {
+    assert.ok(!game.scaffold, `${game.id}: unfinished scaffold; implement the approved design before publishing`);
+    for (const file of ['DESIGN.md', 'game.js', 'index.html']) assert.ok(fs.existsSync(path.join(root, gameDirectory(game), file)), `${game.id}: missing ${file}`);
+    if (game.test.driver === 'custom') {
+      const file = path.join(root, gameDirectory(game), game.test.file);
+      assert.ok(fs.existsSync(file), `${game.id}: missing custom browser test`);
+      assert.equal(typeof require(file).complete, 'function', `${game.id}: custom test must export complete(page, game)`);
+    }
+  }
+  for (const area of fs.readdirSync(path.join(root, 'games'), { withFileTypes: true })) {
+    if (!area.isDirectory()) continue;
+    for (const folder of fs.readdirSync(path.join(root, 'games', area.name), { withFileTypes: true })) {
+      if (!folder.isDirectory()) continue;
+      const directory = `games/${area.name}/${folder.name}`;
+      const executable = ['index.html', 'game.js'].some(file => fs.existsSync(path.join(root, directory, file)));
+      assert.ok(!executable || registered.has(directory), `Unregistered game: ${directory}`);
+    }
+  }
+  const pages = ['index.html', 'offline.html', ...catalog.games.map(game => gameDirectory(game) + '/index.html')];
+  function references(html, source) {
+    for (const [, ref] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
+      if (/^(https?:|data:)/.test(ref)) continue;
+      const target = path.resolve(root, path.dirname(source), ref.split(/[?#]/)[0]);
+      assert.ok(target.startsWith(path.resolve(root) + path.sep), `${source}: reference leaves repository`);
+      assert.ok(fs.existsSync(target), `${source}: missing ${ref}`);
+    }
+  }
+  for (const file of pages) {
+    const html = read(file);
+    assert.match(html, /rel="manifest"/);
+    references(html, file);
+  }
+  for (const game of catalog.games) references(game.art, 'index.html');
+  const context = vm.createContext({});
+  vm.runInContext(read('shared/voice/sohee/lines.js') + ';globalThis.lines = SoheeLines;', context);
+  const lines = Object.entries(context.lines);
+  assert.ok(lines.length, 'No narration scripts');
+  let voices = 0;
+  for (const speaker of ['sohee', 'vivian']) for (const [key, words] of lines) {
+    assert.match(key, /^[a-z0-9-]+\/[a-z0-9-]+$/);
+    assert.ok(typeof words === 'string' && words.trim(), `Empty narration: ${key}`);
+    const file = path.join(root, 'shared/voice', speaker, key + '.ogg');
+    const bytes = fs.readFileSync(file);
+    assert.equal(bytes.subarray(0, 4).toString(), 'OggS', file);
+    assert.ok(bytes.length > 1000, file);
+    voices++;
+  }
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  assert.equal(manifest.scope, './');
+  assert.equal(manifest.display, 'standalone');
+  assert.ok(manifest.icons.some(icon => icon.purpose === 'maskable'));
+  for (const icon of manifest.icons) assert.ok(fs.existsSync(path.join(root, icon.src)));
+  return { games: catalog.games.length, pages: pages.length, voices };
+}
+module.exports = { checkSite };

@@ -3,26 +3,15 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createServer, ROOT } = require('./serve.cjs');
-const games = [['hangul','blocks'],['hangul','word-pieces'],['numbers','more-less'],['numbers','star-combine'],['inference','shadows'],['inference','story-order'],['thinking','tools'],['thinking','picture-pieces']];
+const { catalog, battleAnswer } = require('./lib/browser-games.cjs');
+const { areaCount } = require('./lib/catalog.cjs');
+const games = catalog.games.filter(game => game.engine === 'battle' && game.test.driver !== 'custom').map(game => [game.area, game.id]);
 const output = path.join(ROOT, '.tmp/screenshots');
 fs.mkdirSync(output, { recursive: true });
 let checks = 0;
 const check = (value, message) => { assert.ok(value, message); checks++; };
 const playing = page => page.waitForSelector('body[data-phase="playing"]');
-async function answer(page) {
-  return page.evaluate(() => {
-    const id = document.getElementById('board').dataset.question;
-    const q = activity.deck().find(q => q.id === id);
-    if (document.body.dataset.game === 'more-less') {
-      const buttons = [...document.querySelectorAll('#choices button')];
-      const quantities = buttons.map(b => Number(b.getAttribute('aria-label').match(/\d+/)[0]));
-      const desired = q.goal === 'more' ? Math.max(...quantities) : Math.min(...quantities);
-      return buttons[quantities.indexOf(desired)].dataset.key;
-    }
-    if (Array.isArray(q.answer)) return q.answer[document.querySelectorAll('.word-slot.filled').length];
-    return String(q.answer);
-  });
-}
+const answer = battleAnswer;
 async function wrongTwice(page, correct) {
   const before = await page.locator('#rivalMeter').getAttribute('aria-valuenow');
   const q = await page.locator('#board').getAttribute('data-question');
@@ -47,7 +36,7 @@ async function complete(page, id, mistakes = true) {
     let key = await answer(page);
     if (round === 0 && mistakes) await wrongTwice(page, key);
     await clickAnswer(page, key);
-    if (id === 'word-pieces') {
+    if (catalog.games.find(game => game.id === id).test.driver === 'battle-steps') {
       check(await page.locator('#rivalMeter').getAttribute('aria-valuenow') === String((5 - round) * 20), 'first letter never attacks');
       check(await page.locator('.word-slot.filled').count() === 1, 'one letter fills one slot');
       key = await answer(page);
@@ -95,8 +84,8 @@ if (require.main === module) (async () => {
       check(await page.locator('#choices .hint').count() === 0, 'restart resets hint');
       await page.click('header .park-home');
       check(new URL(page.url()).hash === '#' + area, 'return to same area');
-      check(await page.locator('.ticket').count() === 4, 'four games per area');
-      check((await page.locator('#badgeCount').textContent()).includes('/ 16'), 'sixteen total stamps');
+      check(await page.locator('.ticket').count() === areaCount(catalog, area), 'registered games per area');
+      check((await page.locator('#badgeCount').textContent()).includes('/ ' + catalog.games.length), 'registered total stamps');
       console.log('PASS', hero, id);
     }
     await page.setViewportSize({ width: 1280, height: 900 });

@@ -4,7 +4,8 @@ const path = require('node:path');
 const fs = require('node:fs');
 const { createServer, ROOT } = require('./serve.cjs');
 const { answer } = require('./test-games.cjs');
-const games = [['hangul','blocks'],['hangul','word-pieces'],['numbers','more-less'],['numbers','star-combine'],['inference','shadows'],['inference','story-order'],['thinking','tools'],['thinking','picture-pieces']];
+const { catalog } = require('./lib/browser-games.cjs');
+const games = catalog.games.map(game => [game.area, game.id]);
 (async () => {
   const server = createServer();
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -19,9 +20,9 @@ const games = [['hangul','blocks'],['hangul','word-pieces'],['numbers','more-les
       await page.setViewportSize({ width, height: width < 700 ? 844 : 900 });
       for (const [area,id] of games) {
         await page.goto(base + `games/${area}/${id}/?hero=dogyeom`);
-        await page.waitForSelector('body[data-phase="playing"]');
+        await page.waitForFunction(() => !ParkCountdown.showing);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `overflow ${id} ${width}`);
-        const boxes = await page.locator('#choices button').evaluateAll(buttons => buttons.map(b => ({ width: b.offsetWidth, height: b.offsetHeight })));
+        const boxes = await page.locator('#choices button, #answers button, #memoryGrid button').evaluateAll(buttons => buttons.map(b => ({ width: b.offsetWidth, height: b.offsetHeight })));
         assert.ok(boxes.every(box => box.width >= 44 && box.height >= 44), `small targets ${id} ${width}`);
         if ([390,1280].includes(width)) await page.screenshot({ path: path.join(folder, `${id}-${width}.png`), fullPage: true });
       }
@@ -44,6 +45,6 @@ const games = [['hangul','blocks'],['hangul','word-pieces'],['numbers','more-les
       assert.ok(contact.gap < 80 && contact.gap > -220, 'rush stays near rival');
       await page.screenshot({ path: path.join(folder, `attack-${width}.png`), fullPage: true });
     }
-    console.log('Layout checks passed: eight games at 320, 390, 768 and 1280px; attack placement at two sizes.');
+    console.log(`Layout checks passed: ${games.length} games at 320, 390, 768 and 1280px; attack placement at two sizes.`);
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

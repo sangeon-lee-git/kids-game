@@ -4,15 +4,22 @@
   "version": "1.0.0",
   "description": "정원이와 도겸이의 별빛 놀이공원",
   "scripts": {
+    "game:new": "node scripts/new-game.cjs plan",
+    "game:init": "node scripts/new-game.cjs init",
+    "build:games": "node scripts/build-games.cjs",
+    "build": "node scripts/build-games.cjs && node scripts/build-precache.cjs",
     "serve": "node scripts/serve.cjs",
     "precache": "node scripts/build-precache.cjs",
-    "check": "node scripts/check-site.cjs && node scripts/build-precache.cjs --check",
+    "check": "node scripts/build-games.cjs --check && node scripts/check-site.cjs && node scripts/build-precache.cjs --check",
+    "test:smoke": "node scripts/test-smoke.cjs",
+    "test:authoring": "node scripts/test-authoring.cjs",
     "test:games": "node scripts/test-games.cjs",
     "test:home": "node scripts/test-home-nav.cjs",
     "test:pwa": "node scripts/test-pwa.cjs && node scripts/test-pwa-recovery.cjs",
     "test:layout": "node scripts/test-layout.cjs",
     "icons": "node scripts/build-icons.cjs"
   },
+  "packageManager": "pnpm@11.25.0",
   "engines": { "node": ">=20" },
   "devDependencies": { "playwright": "1.62.1", "sharp": "0.35.6" }
 }
