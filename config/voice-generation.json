@@ -1,0 +1,12 @@
+{
+  "model": "qwen-sohee-q8.gguf",
+  "language": "ko",
+  "seed": 327,
+  "max_tokens": 220,
+  "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+  "speakers": {
+    "sohee": { "semitones": 2, "high_shelf_db": 0 },
+    "vivian": { "semitones": 1, "high_shelf_db": 1.5 }
+  },
+  "encoding": { "sample_rate": 24000, "quality": 5, "loudness": -20, "peak": -1.5, "range": 8, "padding": 0.15 }
+}

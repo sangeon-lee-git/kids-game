@@ -74,6 +74,7 @@ function success() {
   at('next').focus({ preventScroll: true });
 }
 function choices(options, correctKey, onPick) {
+  ActivityValidation.choices(options, correctKey);
   hintKey = correctKey;
   const box = at('answers');
   box.replaceChildren();
@@ -167,7 +168,10 @@ function victory() {
 }
 function start() {
   ParkCountdown.show(area.name + ' 구역', () => {
-    deck = activity.deck().slice(0, 5);
+    deck = activity.deck();
+    ActivityValidation.deck(deck);
+    ActivityValidation.voice(activity.voice);
+    deck = deck.slice(0, 5);
     round = 0;
     renderRound();
   });

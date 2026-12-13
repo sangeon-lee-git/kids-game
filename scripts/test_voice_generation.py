@@ -1,0 +1,56 @@
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+import voice_generation as voice
+
+class GenerationTests(unittest.TestCase):
+    def test_changes_and_failed_generation_preserve_recording(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            folder = root / 'shared/voice/sohee'
+            (folder / 'battle').mkdir(parents=True)
+            (root / 'config').mkdir()
+            text = '안녕'
+            key = 'battle/hello'
+            recording = folder / 'battle/hello.ogg'
+            recording.write_bytes(b'OggS' + b'a' * 1100)
+            settings = json.loads((voice.ROOT / 'config/voice-generation.json').read_text(encoding='utf-8'))
+            settings['model'] = 'test.gguf'
+            settings['speakers'] = {'sohee': settings['speakers']['sohee']}
+            records = {'sohee/' + key: {'text': text, 'settings': settings, 'audio_sha256': voice.digest(recording)}}
+            lines = {key: text}
+            self.assertEqual(voice.pending(root, lines, settings, records), [])
+            changed = {key: '바뀐 대사'}
+            self.assertEqual(len(voice.pending(root, changed, settings, records)), 1)
+            altered_settings = copy.deepcopy(settings)
+            altered_settings['seed'] += 1
+            self.assertEqual(len(voice.pending(root, lines, altered_settings, records)), 1)
+            (folder / 'lines.js').write_text('const SoheeLines = ' + json.dumps(changed) + ';', encoding='utf-8')
+            (root / 'config/voice-generation.json').write_text(json.dumps(settings), encoding='utf-8')
+            metadata = root / 'config/voice-recordings.json'
+            metadata.write_text(json.dumps(records), encoding='utf-8')
+            previous = recording.read_bytes(), metadata.read_bytes()
+            with patch('voice_generation.subprocess.run', side_effect=RuntimeError('engine failed')):
+                with self.assertRaises(RuntimeError):
+                    voice.generate(root, Path('engine'), Path('test.gguf'), Path('ffmpeg'))
+            self.assertEqual(previous, (recording.read_bytes(), metadata.read_bytes()))
+            def fake_process(command, **kwargs):
+                if '--out-dir' in command:
+                    (Path(command[command.index('--out-dir') + 1]) / 'line.wav').write_bytes(b'wave fixture')
+                elif command[-1].endswith('.ogg'):
+                    Path(command[-1]).write_bytes(b'OggS' + b'b' * 1200)
+            with patch('voice_generation.subprocess.run', side_effect=fake_process) as run:
+                voice.generate(root, Path('engine'), Path('test.gguf'), Path('ffmpeg'))
+                self.assertEqual(run.call_count, 3)
+                voice.generate(root, Path('engine'), Path('test.gguf'), Path('ffmpeg'))
+                self.assertEqual(run.call_count, 3)
+            updated_lines, updated_settings, updated_records = voice.load_inputs(root)
+            self.assertEqual(voice.pending(root, updated_lines, updated_settings, updated_records), [])
+            recording.write_bytes(b'damaged')
+            self.assertEqual(len(voice.pending(root, lines, settings, records)), 1)
+
+if __name__ == '__main__':
+    unittest.main()
