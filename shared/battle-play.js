@@ -145,6 +145,7 @@
     }, gentle() ? 420 : 1150);
   }
   function choices(options, answer, onCorrect = win, { shuffle = true } = {}) {
+    ActivityValidation.choices(options, answer);
     step++;
     const thisStep = step;
     correctKey = answer;
@@ -212,7 +213,9 @@
     at('arena').classList.toggle('gentle', gentle());
     meter();
     ParkCountdown.show(area.name + ' · 마법 대전', () => {
-      deck = activity.deck().slice(0, 5);
+      deck = activity.deck();
+      ActivityValidation.deck(deck, true);
+      deck = deck.slice(0, 5);
       render();
     });
   }

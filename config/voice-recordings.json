@@ -1,0 +1,5522 @@
+{
+  "sohee/battle/blocks-ga": {
+    "text": "가방의 첫 글자, 가를 만들어 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "119955d5d7d69f7db025286c5c0f49cb027c9ebb913df5410c8e96c43ac14e17",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/blocks-na": {
+    "text": "나비의 첫 글자, 나를 만들어 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "01ae0af0b001b6f8810cddaba1819a2a434ab5f8132eec2e7aeada623609af7a",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/blocks-mo": {
+    "text": "모자의 첫 글자, 모를 만들어 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "6d67df88f08d05ea875544c24285cb7b888c4e70364124ac5d3d71490c182e42",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/blocks-gu": {
+    "text": "구두의 첫 글자, 구를 만들어 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "6be214e2df5ab042f2566a8f5cd7df73f1b2d5f1c4630aaee2b6afd9a8176b9f",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/blocks-to": {
+    "text": "토끼의 첫 글자, 토를 만들어 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "fc91a7edb9e86633dc6d5e5d4a609f540d78b2682db581e4343757eec9aa7859",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/blocks-bu": {
+    "text": "부엉이의 첫 글자, 부를 만들어 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "b29a570388f06758d3bab0f937ef5d66e4b049d26407c4858a12bca82c7826ae",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/word-nabi": {
+    "text": "나비. 나 다음에 비를 놓아 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ace3fce62aa40034e932d1e611f015759620186f3476ece43bc87c41a3a2e82b",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/word-sagwa": {
+    "text": "사과. 사 다음에 과를 놓아 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "e41725c0023d1b443d0528c10db96b93b4752bd4b7261fbda5dde1070e88e1c2",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/word-podo": {
+    "text": "포도. 포 다음에 도를 놓아 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "97f8d9c0f723d641ba39c58125ea8d3de01ad4b1ae483c65e74db4ecce6eefeb",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/word-hama": {
+    "text": "하마. 하 다음에 마를 놓아 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "084a0edc6b15fb508e7e3493f958703ca7ee9d1a8c88cde6d558d2fdd428d5a7",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/word-tokki": {
+    "text": "토끼. 토 다음에 끼를 놓아 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "f9d12f61896e6f1263428489e2a3d90946b8ab62eb6f11da61b80b0f19e6756c",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/word-moja": {
+    "text": "모자. 모 다음에 자를 놓아 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "6225b92aa896466a3e2de9dbf3cee19f9e656f17d5d7d7390a0cdc7304078f70",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/more": {
+    "text": "별이 더 많은 쪽은 어디일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "7600558c9117384f4ab26f77326ec2a1f7e23d99415581fb49a1cd24100befb7",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/less": {
+    "text": "별이 더 적은 쪽은 어디일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "edc12bac8b101a4dc8e776c56bb91e067e136f9910e48ab659996904495d215c",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/combine-11": {
+    "text": "한 개와 한 개를 합치면 몇 개일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "f8fb4d446547e72b8045153b119d120e9b8963db746a2de4b0be92e3f29a238c",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/combine-12": {
+    "text": "한 개와 두 개를 합치면 몇 개일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "63166198b6702e1f1804a9e983fa98bd8291aca722e54edd1b28b4fafdbbcaa6",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/combine-22": {
+    "text": "두 개와 두 개를 합치면 몇 개일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "7fe03411d051d5be63c381502fd212150f662d19a387a16c2c9e7def7672d0b6",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/combine-23": {
+    "text": "두 개와 세 개를 합치면 몇 개일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "02ea36ba9526f2e352001b35a54b3b5ee11938178a4142cea5666263395a3b3c",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/combine-31": {
+    "text": "세 개와 한 개를 합치면 몇 개일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "6c0bef1fb5c1167b13103fb1edcee26d08208b78203dd49cd9a4fc88bd0df02d",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/shadow": {
+    "text": "위의 그림과 같은 모양의 그림자를 찾아 줘.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "b75ed5a6196eecafc1b10ce6eeed6a85ba119c8959e7032480ff3df48c6489ea",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/story-balloon": {
+    "text": "바람을 불면 풍선은 어떻게 될까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "6a668c82ca855fc2a68df24581196f2376cd95d904dad1df854faa04ff212fbc",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/story-seed": {
+    "text": "씨앗에 물을 주고 기다리면 어떻게 될까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "2d02b5df8de79d9fbd54f188c003f9a427e8f54968bad7cba88074f56d9e7ea2",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/story-rain": {
+    "text": "비가 내리면 땅은 어떻게 될까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "382865a7bd8ab744786aa7a5ee344fe0cccd251a96930d99977d78360f27589a",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/story-ice": {
+    "text": "얼음을 따뜻한 곳에 놓으면 어떻게 될까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "054245d265c47a32ba23f9d5bbb8bc1fbe7ecbb23271e442997d85337b99a35a",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/story-shirt": {
+    "text": "젖은 옷을 햇볕에 널면 어떻게 될까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "28474af5109c17fc40a77727382f14f16c4312361f60202c210849c6f785ad21",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/tool-umbrella": {
+    "text": "비를 안 맞으려면 무엇이 필요할까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ed9ced6419f523a0a8c7901703259e9f2eee5810926d68e7bef67a10bb2b72bf",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/tool-torch": {
+    "text": "어두운 곳을 비추려면 무엇이 필요할까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "2c970cb658dd7ed4e788071fc83554e1a1bb8f45d8ac71e1961975f9fa0a4606",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/tool-scissors": {
+    "text": "종이를 자르려면 무엇이 필요할까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "92a4357fb110329730da90a1ee5828158e0f9e2ada5b69016152e278ee3c580d",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/tool-watering": {
+    "text": "목마른 꽃에 물을 주려면 무엇이 필요할까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "72566cc251cc1d20eca53d8919193ecaf2e5464492478e28ba2dc41de3c62af8",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/tool-soap": {
+    "text": "더러운 손을 씻으려면 무엇이 필요할까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "442a47d1f13b8743f1f7e9bd9df35ea7c7d5ea5fcd4e1ed1e5abbfa26157b86e",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/battle/puzzle": {
+    "text": "선과 색이 이어지는 그림 조각을 찾아 줘.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "abfd9af51a0f6be1871aa52263df8673f758b5a799ae3dc63b17c8fb43a49d63",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/park/count": {
+    "text": "별이 몇 개인지 세어 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "7c91ccdf617497055e5f1a6204ab0778594e1e490f7bb4ace5badadf0570260e",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/park/number": {
+    "text": "기차에 숫자 하나가 빠졌네. 어떤 숫자일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "dc89f3cd50403daca877a20d4f95412604c2f941ac8e213f8c7484e89b7d1064",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/park/pattern": {
+    "text": "다음에는 무엇이 올까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "9ce31a0fb75df468dcb1fc5a1f3f187da2856ca1ef9b8b0318cb36bd5321e62a",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/park/clues": {
+    "text": "내가 말하는 동물이 누군지 맞혀 볼까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "f7ad8637e01d9c46497e24d683e626d0c43fd525de0f6fc5b1c9f7923cb45c11",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/park/basket": {
+    "text": "여기 있는 것들과 같은 무리를 찾아봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "f7472fa760fbd302c464de2d671d8a4446e57889b6607898f390e55f8370c040",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/park/path": {
+    "text": "별을 만나려면 어디로 가야 할까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "bd81b60371ab3dddf4203b5fb9c7927f4da4886469c3bb841f3b42488141e97d",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/park/win": {
+    "text": "별이 다섯 개야! 정말 잘했어.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "eb184cc5434111e6c23f11bfab6b01b93b6765b78164b93681319efe874ba0cb",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/park/retry": {
+    "text": "한 번 더 해 볼까? 천천히 해도 돼.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "96a391d8c5312bd39046514873d9583c2c3c959ad5960673041e42032d057d06",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/park/right": {
+    "text": "그래, 맞았어! 별 하나를 모았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ad68624b460541938ad31896088a06c04c012575b8a72c144cf61632c775f932",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/park/rabbit": {
+    "text": "귀가 길고 당근을 좋아해.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "dc08bb39b80672c1e979448f73e6cf16ba861ef73072c5faa992aab0c01a7da2",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/park/cat": {
+    "text": "야옹 하고 울고 수염이 있어.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "6e0d7768754e3d1f0d919587d0df667185d026af838379989fd72503b4341961",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/park/duck": {
+    "text": "꽥꽥 울고 물에서 헤엄쳐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "389bbb8c9d02f47c5a550ffcc48cce30a49a46328638140f239237e5f763afa5",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/park/elephant": {
+    "text": "코가 길고 귀가 아주 커.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "a30274170753879f847f19cf80297303c50fcf3f8cd5ea120793f947f0892fa8",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/park/cow": {
+    "text": "음매 하고 울고 우유를 줘.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ccbece424eff5d4d24cb4194a7d39c1b71b5841a05cd644c785e1c3032c61b84",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/park/bee": {
+    "text": "붕붕 날며 꽃에서 꿀을 모아.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "4a3a61734c1ca9f247ff275dbbd0748d093cc39b66b23f7197de87347b94e115",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/83f04a6838c78fab": {
+    "text": "“가” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "1c6f054fae5a8f20b0dd7c91269e95821924f99b8e3edc2d4c2f101eb48bd581",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/9aea33d205092786": {
+    "text": "가방은 “가”로 시작해. “가”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "2c12df885fe5cc984333f0c0d316aa3a5e17e309c332095b374fb81958fb8724",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/8858e23d1a995e36": {
+    "text": "맞아, “가”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "6ec74ac9514f7e734d9cabe23264ba3a22e770672c0a83bcd2b1e57dcf043b52",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/646b974c4141f305": {
+    "text": "“나” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "d4d6436480dabc59b362d9f82c7bb19000729c06f7faffec15d475cdd3b5601f",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/105abe40a0b6e452": {
+    "text": "나비는 “나”로 시작해. “나”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "f5fd7cd195b8b704d590d847cf68fe1a1d6d43569e84d6d3219e7323fa38f334",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/a08fa76d83fe1e1f": {
+    "text": "맞아, “나”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "8edd34cc753aa6e53112512784149f670c38647a6b66d2e341af6024b8e454c4",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/fd0945e789170ddf": {
+    "text": "“다” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "de46705cf401ef565958cf6f16285f2baaa8fc629c1e1028d28f6aed12fabeea",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/b310bfd9f0cbbaca": {
+    "text": "다리는 “다”로 시작해. “다”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "471064056dc8652cc186481991ae93d5f89f674835dd717d0404034e00728dd5",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/1d9bdc8c0550cbb7": {
+    "text": "맞아, “다”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "68115c8a69b584e36d3d4f0c7c093e13bcf257a6c744f34024b12e73b9fbfbda",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/58c197d86d354010": {
+    "text": "“라” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "2303c03b2aaa05e3eb13a55ad10795c72b30cb9660f8ccb77fefc6a75155807e",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/c6aa703343c81bda": {
+    "text": "라디오는 “라”로 시작해. “라”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "c25224bfa557d2bf1b5162cb278398b2a8b80491ad62d9457466e283357f3dc2",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/258aa9685b1e1e30": {
+    "text": "맞아, “라”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "40dc54d991c52f606a9bab7092501206f2c1079e09d19db08afea7ded58b4df3",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/7ea8206fa2a01649": {
+    "text": "“마” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "9d5b46bd1c3f500c27d9f2c5992c22398e1a8953f99af3a64dccf4bb8243278d",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/313bb29920686e7d": {
+    "text": "마차는 “마”로 시작해. “마”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "fdff2b6845394c12b9965689774dff0cdd34f6368ce69969a23877540d173c1e",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/6e3014211357cfc7": {
+    "text": "맞아, “마”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "a83419926de190ea48a8e8a95f71935ac89abd00fad21a72c94c1787233578fa",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/d856a39af2f3d313": {
+    "text": "“바” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "1fa023d092b172480bb91fec17613929c1d87961175795e411a19bf5e591571c",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/67a4f82a25da43b3": {
+    "text": "바나나는 “바”로 시작해. “바”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "935948b135f2d39f9431113713f5cca177e3f6fe36013ea183e7273ce8b53c67",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/4964d070c4030a76": {
+    "text": "맞아, “바”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "13180f4a7a96e51ede37e0e40d355181e5d063ab4ff633076078d2325d1bcb75",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/86059f15780d82fb": {
+    "text": "“사” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ed0562f4d06dc9e737409e221fc78a42a7db3ae183dfef44329c54ddbd24f391",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/3e921960d510f7eb": {
+    "text": "사과는 “사”로 시작해. “사”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "6fb9ea49a56570e1445a57d2a386b97fffcfb112a9d4a99c6e544af15f9d4419",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/87eb3db77d064e5d": {
+    "text": "맞아, “사”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ac6052cc6ff11d25b42211a87bf2869f66d0ea3793928c18a4b8dc2836b63d76",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/22f0c89d369d910c": {
+    "text": "“아” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "fb912b214db8f090834301aed4a547fa1fda27d97a87bdb535e27b7aba8821a2",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/e45a717eae17cc3a": {
+    "text": "아기는 “아”로 시작해. “아”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "2e9fb07412e668d1207b68bf5901a8ffab9638b152b776e84a858990c58eeeef",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/7fe513bb39978a8a": {
+    "text": "맞아, “아”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "87d573e0cb1abd5afcff18072ac1cac180a4eb4744709173af6782bf00ef4bcd",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/a8457b4ac43f00bf": {
+    "text": "“자” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ec32c226969b669c89b2eea924cf8dfa6341e86c7c969272a3f06ad4b8cb277d",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/f1bb14cf89b7d7fa": {
+    "text": "자동차는 “자”로 시작해. “자”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "004b6a614ec4f4f5a50b251b35f4a0219032271726f1db6a90d9e0cd1e2e2063",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/6a33a795b604190d": {
+    "text": "맞아, “자”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "e9e11ce7949f508c9498bd763eb2213c0f290ae15ac42738e39ebd2aef511b37",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/88b8ef86d5d6b87d": {
+    "text": "“차” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "f51baf7de250d85262a84cb89014a57d0649a168a3cc53a7f982f8b1f333c060",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/1620bc39c936448a": {
+    "text": "차는 “차”로 시작해. “차”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "9e2b918cb8dd955ead6ec949ec246af9859394a4a73eab881edd77a541f32552",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/e7f8b87134711f20": {
+    "text": "맞아, “차”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "c5a6cfb2cf3413a264a89f7bcd17979a00a2341675144e7aad6e0e33830d19d6",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/a62c24d7e6291b8d": {
+    "text": "“코” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "23bd75547f21e54aa0b597583bd7708ef60778f9c721fa0ac7a4528f7aa78a59",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/e1e364427abf0001": {
+    "text": "코는 “코”로 시작해. “코”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "a4df3f2e540c35974dac8e307bd71d920ffea30d6a202fc5668e35fd4970c5dc",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/a5246a614fff0750": {
+    "text": "맞아, “코”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "74714338c86c28ca974c49ef7f774c68c81fe2a516066b41840430e674b91197",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/a6c598623efb08da": {
+    "text": "“토” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "beb3d709842a84b5b860b6f6bdcb7e1dd65b98cdb1976634ecb6976a6fa8827d",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/5737d479a219daad": {
+    "text": "토끼는 “토”로 시작해. “토”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "d404ec31ca1f56c6e2dd0c2d120bcde99ccb2e29df4509a77339e1340a4dd1ef",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/6e17819826c2dc06": {
+    "text": "맞아, “토”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "92ee813930502e13a4eb1f5716ec5e7b08a60c0d22e95750f0086fad7fd1a460",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/0f2c1b5cbfde1f1c": {
+    "text": "“포” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "eb3dc88ab72ef5263166eb362c36132bab6babad0828d2d5992e0ca39412ecb9",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/2ed3cd6c8590ef1b": {
+    "text": "포도는 “포”로 시작해. “포”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "bf83ec8e70d0b74eb4aa335279253936d54334127f9ff0c440d35367790df8c8",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/c2e0168b0fd58826": {
+    "text": "맞아, “포”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "7996910db69fb39a74aa6f3630c9c1eda8305f531dba2ccb1635f06c3f5d941c",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/75afed38ee7610d1": {
+    "text": "“하” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "af5cde3b1cca52e21fd162cb53f364e539a5c4529bfb39db5faf82de9c9475f2",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/bec2b4e8ed38fbc0": {
+    "text": "하마는 “하”로 시작해. “하”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "cdb999795cd37212ed8c8ad7b57105ab97f36d9499f90c78351dfc6786f41c2c",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/66a11e00b4dc9f35": {
+    "text": "맞아, “하”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "4c48accbcab56c33bce56ed90114d0f0cf2b3768c03a308d3ab40ff21a0890c3",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/510ebb1971b9d96c": {
+    "text": "정말 잘했어. 우리 잠깐 쉬었다 하자.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "87f8e85e2394988fd98ea9be44faf7e20272da80164e926b1dbf7800178e19fc",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/6443d8333af7eddd": {
+    "text": "우와, 멋지다! 한글 마법을 해냈네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "9957fe740dc7bd9810e581b299de418bdc09e021efb136cf1f98df0447f6e6a9",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/acb4b8e88797f9db": {
+    "text": "이제 내 목소리가 들리지?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "684f44bab32ca941cb9bfe40725c6340a09dd7810a6591d08eaae9a65a627555",
+    "origin": "existing-recording-baseline"
+  },
+  "sohee/hangul/dc8df76a90771a48": {
+    "text": "우리 같이 한글 마법을 시작해 볼까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "023c9b0d522f2eb011797bbe9678141bf01fdde7345fc1e124bf373b43d7758d",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/blocks-ga": {
+    "text": "가방의 첫 글자, 가를 만들어 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "23c247b5477ebb04b842df1d87fca94cbd5abd30860bc884824013e93098f34d",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/blocks-na": {
+    "text": "나비의 첫 글자, 나를 만들어 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "39a79be12ccdc82d8e00c8d901fd39e9289e1577c1a38d470f8853d598136a0d",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/blocks-mo": {
+    "text": "모자의 첫 글자, 모를 만들어 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "23489c536d743bd75fa786ab8393f0a2bd4c3323a3a1f9a3f3d7670aa3ba960f",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/blocks-gu": {
+    "text": "구두의 첫 글자, 구를 만들어 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "3e87630629b6f8c0ce13b972e31f5360702d90c88681e71fddcfe7051bd3b871",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/blocks-to": {
+    "text": "토끼의 첫 글자, 토를 만들어 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "8643dff6e186cedabd4b9a5b4d1462f0aab227c3438ca7f2a8b16b72d87a53c7",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/blocks-bu": {
+    "text": "부엉이의 첫 글자, 부를 만들어 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "549d6092df99fe79f37d293d1a5c8a8ad2899b58dc54f778168bbaf4c658c2a6",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/word-nabi": {
+    "text": "나비. 나 다음에 비를 놓아 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "fe6e5239d01c09c17dd84d7cb0e79671aae9d45b8b49a3f9c1398642a5e4fc0e",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/word-sagwa": {
+    "text": "사과. 사 다음에 과를 놓아 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "f5fca8b3defd943cb137f4a5359c1037853de2b57c163ace1d2903435c42e88a",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/word-podo": {
+    "text": "포도. 포 다음에 도를 놓아 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "e166db57a14c192c5742d614fdb87a74f024615a0ad9a55046cf672ff23dc691",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/word-hama": {
+    "text": "하마. 하 다음에 마를 놓아 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "a01e4bca04dddf4444796ebf83ef5050f29e87b465784bcc6b160655929ba73e",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/word-tokki": {
+    "text": "토끼. 토 다음에 끼를 놓아 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "b4e647f4ea6bdc4e8e04d1a5d8386673bb781c46aa4e48de1c805efd3fa26f80",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/word-moja": {
+    "text": "모자. 모 다음에 자를 놓아 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "1b550ace4bbc5403cf68ad86cf6db04d3263ad0eb8c2e782b9bae7613fd794f1",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/more": {
+    "text": "별이 더 많은 쪽은 어디일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "9ed043aecec814f6dbc7bb16aea973bd83d2d8b364d110e2fc5d74cb95b865ee",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/less": {
+    "text": "별이 더 적은 쪽은 어디일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "f28dc2a2b60d0e1883562cb9dcb8cdda7a703ae5d43d2f4101e171130d965889",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/combine-11": {
+    "text": "한 개와 한 개를 합치면 몇 개일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "40c20ee532e303344ff32629978f642c5979326d30665c7bf3e9991e0c1a58ff",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/combine-12": {
+    "text": "한 개와 두 개를 합치면 몇 개일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "594e965c975dab54a75014c4756a91dd34401c0e2799760da0d5a73734d48aea",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/combine-22": {
+    "text": "두 개와 두 개를 합치면 몇 개일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "838ecccc439e2914b6c9654338d637a6941814c667a66860a6d3e55d617877b1",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/combine-23": {
+    "text": "두 개와 세 개를 합치면 몇 개일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "3f4844137c2e8ab718c001a4f4bcb0e3f35af4532cd8832e7014db1d5b39ab7d",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/combine-31": {
+    "text": "세 개와 한 개를 합치면 몇 개일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "07deb25e1bd69b54591df0e62f05d57640772edbe0811b9f75ac4f308feac934",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/shadow": {
+    "text": "위의 그림과 같은 모양의 그림자를 찾아 줘.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "94ec736959a65113afdcf021479098f560a549968bbe2c0ef417044ccdad82e4",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/story-balloon": {
+    "text": "바람을 불면 풍선은 어떻게 될까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "e2146a1e7c00417f13eaf98f47b6aff0bbe3aa1be501330915496b5260e2d8d0",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/story-seed": {
+    "text": "씨앗에 물을 주고 기다리면 어떻게 될까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "bbbca80229d72ac7d56b6d65a134c0581293a169adb5009767ab7856556bf886",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/story-rain": {
+    "text": "비가 내리면 땅은 어떻게 될까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ca9b1678ca48b906423a8cc10bea11ab48bbc86b2244f6763dcf15240e354b44",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/story-ice": {
+    "text": "얼음을 따뜻한 곳에 놓으면 어떻게 될까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "9cf9e5980854a6f0c1d8ea4357718aec5823bc1cf545b400d8f9e491aaeac012",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/story-shirt": {
+    "text": "젖은 옷을 햇볕에 널면 어떻게 될까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "e0c59e757a08ff85fd88878a435decb7429b82287fa1a728ec5d81834c2d927d",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/tool-umbrella": {
+    "text": "비를 안 맞으려면 무엇이 필요할까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "a2b66eb1775191c21961f2b071a7a0f140247eb43a9a3485bae80e0ddcfb070d",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/tool-torch": {
+    "text": "어두운 곳을 비추려면 무엇이 필요할까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "4c36629bcb5777af5e976aa05072d2d40fc13431a95d16def045046095a5df4f",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/tool-scissors": {
+    "text": "종이를 자르려면 무엇이 필요할까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "e2bedaa21ebb04b1258015d8f9dfeabf01b6d426a243d217bfa2bc8af71bff1f",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/tool-watering": {
+    "text": "목마른 꽃에 물을 주려면 무엇이 필요할까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "022b6a796af1b65c7f33e7187afd1e7aa1fc97f3a33933bfaa80d67f48e4b053",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/tool-soap": {
+    "text": "더러운 손을 씻으려면 무엇이 필요할까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "3a4db7eeaed8b89b982eca97f4d5e9c31279ed1b9d0962a54e404ce6ba195ef6",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/battle/puzzle": {
+    "text": "선과 색이 이어지는 그림 조각을 찾아 줘.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "bf6a32fabcdc683c67bbe0d03887ad0c4f146d5cd9bf94392eddd1e76e7c3f25",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/park/count": {
+    "text": "별이 몇 개인지 세어 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ed66baff1190c8cb5e2d5e99345e32204fe28b2242194635771f133242b59d1c",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/park/number": {
+    "text": "기차에 숫자 하나가 빠졌네. 어떤 숫자일까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "12e02c56616d98c8d962febcd073962ebdcd3f3fb55cfeceb28a9694de1d5459",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/park/pattern": {
+    "text": "다음에는 무엇이 올까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "3511a3dc16eac70d09d3a300a514ea5ccf918b9e322464aa9fbb6c74b4c6f9af",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/park/clues": {
+    "text": "내가 말하는 동물이 누군지 맞혀 볼까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "e845f10ad482aec31a025c80662974cbce4ba9730a96ff6b3cf42a1de55a2f38",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/park/basket": {
+    "text": "여기 있는 것들과 같은 무리를 찾아봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "cae712dd8bb4878ca0cd387a06a4e82ed535c368ca92e38b7a146b625d490247",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/park/path": {
+    "text": "별을 만나려면 어디로 가야 할까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "04aaae155fc4a5045819db722d45bc7639dc9ed674a04196d6fa11150a27e261",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/park/win": {
+    "text": "별이 다섯 개야! 정말 잘했어.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "31a6e4749c56c9bfe767e4696019e24cadc0bd64d753cf88ce2d5423cd7083ce",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/park/retry": {
+    "text": "한 번 더 해 볼까? 천천히 해도 돼.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "31902b271bb092e2b018de65f0f92f6e953aaca4531f317b0c033daba3b0dd4c",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/park/right": {
+    "text": "그래, 맞았어! 별 하나를 모았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "90f23c174365baba6538e91e1acf15bbbe218b494209265cfe7877d8150727a8",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/park/rabbit": {
+    "text": "귀가 길고 당근을 좋아해.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "7b0d7c808b635aceaaad3b6ac35ba34a4a88fc169c7fff510b6f288651fe2bf7",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/park/cat": {
+    "text": "야옹 하고 울고 수염이 있어.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "7f0c7d5d38e5454bf59db319de830ba7273b62e9250d775d31d68085b24feecf",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/park/duck": {
+    "text": "꽥꽥 울고 물에서 헤엄쳐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "e0b824198fb56d89af44f615895463fe8105315daebc31c9b956b1df44a8fa85",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/park/elephant": {
+    "text": "코가 길고 귀가 아주 커.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "75fc2b4e936491519d234b72fa1d6db4d20463989128d5a59c434270e0bbbb6e",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/park/cow": {
+    "text": "음매 하고 울고 우유를 줘.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "81c583bc5b9b01c25a73bbf5aa761c9202f02f1fba27823ee42360c4997fd95f",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/park/bee": {
+    "text": "붕붕 날며 꽃에서 꿀을 모아.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "7ba5ee33f51fed175f37562ae269aabe064c6f54511b6ee7e54b2c7660b19a51",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/83f04a6838c78fab": {
+    "text": "“가” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "785ac6f61417a530156bd168e256b871c280aaa16ed83bdd95d36071db9389db",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/9aea33d205092786": {
+    "text": "가방은 “가”로 시작해. “가”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "f5c7c9d0cb7765b0484ebad521bf30a1aec9d73954e3a0ee95dfbd2691f33a82",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/8858e23d1a995e36": {
+    "text": "맞아, “가”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "54c7eb727e3dabaf4956315e62f773c917e10178d7d51a22035232b27b80e1da",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/646b974c4141f305": {
+    "text": "“나” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "2862f344adf51a0f29f4ba0fdd9d7c9d0366f6e5b1161b0101cd36b2b348111f",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/105abe40a0b6e452": {
+    "text": "나비는 “나”로 시작해. “나”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ae24d0bd8ca8e2e3f7f1d85d083b6bfaff623dfcd65e86d1c38badfc493b4b8a",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/a08fa76d83fe1e1f": {
+    "text": "맞아, “나”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "c4ff370bd6dc16da282dd816b0ca05b0d35fbe21311d17c7efaefa65317671d7",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/fd0945e789170ddf": {
+    "text": "“다” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "8d35687d2b717717c392501d8602f3543e7481799350c175b5b45776de4a5a1a",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/b310bfd9f0cbbaca": {
+    "text": "다리는 “다”로 시작해. “다”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "eb41ebc1ad3ffaaa82c545c4cb77812ed97afc0865848e4749ae96eb09997b58",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/1d9bdc8c0550cbb7": {
+    "text": "맞아, “다”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ad5497495e734e60c3bc245548345b15221b89aee051c9622bc2aeecafd17ad9",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/58c197d86d354010": {
+    "text": "“라” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "79b5b1c3aa3524eb25c4f2248218959f9051ac7ceab9c53849a1d66f36397f58",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/c6aa703343c81bda": {
+    "text": "라디오는 “라”로 시작해. “라”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "7517685b661ff8c7fe08f760c52333c2724cf007245d59b7006fcdbc56026421",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/258aa9685b1e1e30": {
+    "text": "맞아, “라”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "edc077473241e701837c66355e295872d98e9dc80023d82e9d26c02516cc8b5e",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/7ea8206fa2a01649": {
+    "text": "“마” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "dcb9324ba4f1e123180a256046b5044bbdbe6f08e384bacae162a061ef0c9cef",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/313bb29920686e7d": {
+    "text": "마차는 “마”로 시작해. “마”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "9d1b34ff758d596fd5e7bbe14da1982cbf94e2e904093b372ba789987e0fa353",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/6e3014211357cfc7": {
+    "text": "맞아, “마”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ae7ef4ee0641d4c10fb83489ce78930aed2e2ca682f97920893b4b1bf419b485",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/d856a39af2f3d313": {
+    "text": "“바” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "20d67bb1ab9907cfdd21170e323dffa5f870558405996b45a258d01a055ede25",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/67a4f82a25da43b3": {
+    "text": "바나나는 “바”로 시작해. “바”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "d554d1ad8061b953e0469f06946d43eb364cb1b2dfb45155c0c2ce65495a4f8d",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/4964d070c4030a76": {
+    "text": "맞아, “바”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "5149f51b606d47674995ca952a907b9f29ce39470213854c0dfd00a90285135b",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/86059f15780d82fb": {
+    "text": "“사” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "781fb4d855bb1b6a35b92925f38652e60fca4d2a460abdfb5ea54b229d31b797",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/3e921960d510f7eb": {
+    "text": "사과는 “사”로 시작해. “사”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "a625777c629f18f6ee80807a2141086598599c9d7116ebddaaccba0c58e68b32",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/87eb3db77d064e5d": {
+    "text": "맞아, “사”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "f677522799270ca6253067a6be761a265aeab8db3f0af91d27daf4d8c63d06c5",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/22f0c89d369d910c": {
+    "text": "“아” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "84ab15ba41c12f4d3cda13032e0008e3e0609cb28b5951e588f468c409f0c7e6",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/e45a717eae17cc3a": {
+    "text": "아기는 “아”로 시작해. “아”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "2952536ed9cbfb1f42fc2579a4506bdb86ad88ce613aa556451289a01fc72453",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/7fe513bb39978a8a": {
+    "text": "맞아, “아”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "8e618fe92216f6680d40774ef3269d44f3a4970b202b594d439c54cbf901e4fb",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/a8457b4ac43f00bf": {
+    "text": "“자” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "48f0ec6f06755fd2816ebcb1d5276164655d09f28365323d368ba6fc7d1e8c47",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/f1bb14cf89b7d7fa": {
+    "text": "자동차는 “자”로 시작해. “자”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "b198265563734780e7091b8877e7e48514348cf163f64a0447d5f571c6f6d3f0",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/6a33a795b604190d": {
+    "text": "맞아, “자”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "c522a37305546a1fd7efa9c75a766119bf4adbb587168668ff11d563c633d8e1",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/88b8ef86d5d6b87d": {
+    "text": "“차” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "2039ed94e363135d7c6ff40bf5845e7ca4e235014fa0881c835e591f81bcb3af",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/1620bc39c936448a": {
+    "text": "차는 “차”로 시작해. “차”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "cfa3b9d4cdb556f799df6002066e3fe5307f1cb8e59c4c68bb78c79f6b07bbdb",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/e7f8b87134711f20": {
+    "text": "맞아, “차”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "acb419db3a614d787f3b16895f8954e8177eec9946871c5c481b1501ce9c3329",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/a62c24d7e6291b8d": {
+    "text": "“코” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "73c68fbe9c38f3f6d2bc9ea40cceda78e25415aaeb4f83143f0859c17e3fef7f",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/e1e364427abf0001": {
+    "text": "코는 “코”로 시작해. “코”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "93c25d6aa35ce3532f54fe696a12d7ea25a86b323d85be1915eeb426a70cc36a",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/a5246a614fff0750": {
+    "text": "맞아, “코”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "e3192ed32ce22ad95929f96bccd65fb276877f3ee5aa96b15d32282551a35b90",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/a6c598623efb08da": {
+    "text": "“토” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "43c229c7225aebf53d0231ed9097552ff2a1a7fa31ef0bc69aec5066bd02c2db",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/5737d479a219daad": {
+    "text": "토끼는 “토”로 시작해. “토”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "26b63b0e75d51af66630e9673a22d75ea86243d6231a1dd4e1143dfee4b9f812",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/6e17819826c2dc06": {
+    "text": "맞아, “토”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "f129b235759ee661a85566fcd92499b934d40cf32a01be0901f8606cc0b774bf",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/0f2c1b5cbfde1f1c": {
+    "text": "“포” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ba1e725463c036e6b06fa73f36720cb6b5e1f58a1e2c42f4568fcc1359584e71",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/2ed3cd6c8590ef1b": {
+    "text": "포도는 “포”로 시작해. “포”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "05c07821ff778693a4fcb028b9887f040bd962e00a56aa3d324f385b56c3b97a",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/c2e0168b0fd58826": {
+    "text": "맞아, “포”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "36780b17b449be5778c38967de5ac6e024326aab1b135bf1da654ffde287c13d",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/75afed38ee7610d1": {
+    "text": "“하” 하고 읽어 봐. 똑같은 글자가 어디 있을까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "84188dab047827434b542ee124da796516a257981bb79d48d4e0038ae807a6af",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/bec2b4e8ed38fbc0": {
+    "text": "하마는 “하”로 시작해. “하”를 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "65362ae6cd9825da2455219dfee6197482918e4a07fabf05f91e1366006b2136",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/66a11e00b4dc9f35": {
+    "text": "맞아, “하”! 잘 찾았네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ebf965e898e66c4f66c45fc67db9687d457cdc006d142a367b39b6f1ac3cb1b0",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/510ebb1971b9d96c": {
+    "text": "정말 잘했어. 우리 잠깐 쉬었다 하자.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "da48a617e2a3acbd7af9309bb489ff2a312d5b092ca99f44bc297fd1a99e880d",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/6443d8333af7eddd": {
+    "text": "우와, 멋지다! 한글 마법을 해냈네.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "b7b74d2d3065375ae91c6178fb829720b32c0a6bc1a8ee2899c2ea4751c210fc",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/acb4b8e88797f9db": {
+    "text": "이제 내 목소리가 들리지?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "92095cd0d6243607109817616b520e2866a049121157f6551a5fb7d205e7c277",
+    "origin": "existing-recording-baseline"
+  },
+  "vivian/hangul/dc8df76a90771a48": {
+    "text": "우리 같이 한글 마법을 시작해 볼까?",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "fe650af7aa3a229e53760ffb2032452831535e7037898c4493fea2bf8a6c622d",
+    "origin": "existing-recording-baseline"
+  }
+}

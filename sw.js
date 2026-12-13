@@ -24,6 +24,12 @@ async function prepare() {
   preparing = (async () => {
     if (await ready()) return;
     const cache = await caches.open(CACHE);
+    const previous = (await caches.keys()).filter(key => key.startsWith(PREFIX) && key !== CACHE);
+    async function matches(response, expected) {
+      if (!response || !response.ok || response.type === 'opaque') return false;
+      const digest = await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer());
+      return [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, '0')).join('') === expected;
+    }
     let next = 0;
     let failure;
     async function load() {
@@ -31,11 +37,13 @@ async function prepare() {
         const asset = PARK_OFFLINE.assets[next++];
         try {
           const url = new URL(asset.path, ROOT).href;
-          const response = await fetch(url, { cache: 'reload', credentials: 'same-origin' });
-          if (!response.ok || response.type === 'opaque') throw new Error('Unavailable asset');
-          const digest = await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer());
-          const hash = [...new Uint8Array(digest)].map(v => v.toString(16).padStart(2, '0')).join('');
-          if (hash !== asset.sha256) throw new Error('Release changed during download');
+          let response;
+          for (const name of previous) {
+            const candidate = await (await caches.open(name)).match(url);
+            if (await matches(candidate, asset.sha256)) { response = candidate; break; }
+          }
+          if (!response) response = await fetch(url, { cache: 'reload', credentials: 'same-origin' });
+          if (!(await matches(response, asset.sha256))) throw new Error('Release changed during download');
           await cache.put(url, response);
         } catch (error) { failure = error; }
       }

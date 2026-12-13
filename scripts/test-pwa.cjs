@@ -15,6 +15,8 @@ const games = catalog.games;
 (async () => {
   const overrides = new Map();
   const server = createServer(overrides);
+  const requests = [];
+  server.on('request', request => requests.push(new URL(request.url, 'http://test').pathname));
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}/kids-game/`;
   const browser = await chromium.launch({ headless: true });
@@ -108,10 +110,35 @@ const games = catalog.games;
     const updatedIndex = read('index.html').toString().replace('</head>', '<meta name="pwa-test-release" content="verified-update-fixture"></head>');
     next.version += '-next';
     next.assets.find(asset => asset.path === 'index.html').sha256 = hash(updatedIndex);
+    await page.evaluate(async () => {
+      const name = (await caches.keys()).find(name => name.startsWith('kids-park:'));
+      await (await caches.open(name)).put(Park.url('shared/icons/icon-192.png'), new Response('damaged cached icon'));
+    });
+    requests.length = 0;
     overrides.set('index.html', updatedIndex);
     overrides.set('precache-manifest.js', 'const PARK_OFFLINE = ' + JSON.stringify(next) + ';');
     await page.evaluate(async () => { await (await navigator.serviceWorker.ready).update(); });
-    await page.waitForFunction(async () => Boolean((await navigator.serviceWorker.ready).waiting), { timeout: 90000 });
+    const deadline = Date.now() + 90000;
+    let updateReady = false;
+    while (!updateReady && Date.now() < deadline) {
+      updateReady = await page.evaluate(async version => {
+        const worker = (await navigator.serviceWorker.ready).waiting;
+        if (!worker) return false;
+        return new Promise(resolve => {
+          const channel = new MessageChannel();
+          const timer = setTimeout(() => { channel.port1.close(); resolve(false); }, 1000);
+          channel.port1.onmessage = event => { clearTimeout(timer); channel.port1.close(); resolve(event.data.ready && event.data.version === version); };
+          worker.postMessage({ type: 'PARK_STATUS' }, [channel.port2]);
+        });
+      }, next.version);
+      if (!updateReady) await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    check(updateReady, 'target release finished saving before measuring downloads');
+    const assetPaths = new Set(next.assets.map(asset => '/kids-game/' + asset.path));
+    const downloaded = requests.filter(url => assetPaths.has(url));
+    check(downloaded.includes('/kids-game/index.html'), 'changed HTML downloaded: ' + JSON.stringify(requests));
+    check(downloaded.includes('/kids-game/shared/icons/icon-192.png'), 'damaged cache downloaded again');
+    check(downloaded.every(url => ['/kids-game/index.html', '/kids-game/shared/icons/icon-192.png'].includes(url)), 'verified unchanged assets reused without downloading');
     check(!(await page.evaluate(async () => (await (await fetch('index.html')).text()).includes('verified-update-fixture'))), 'active release never mixes updated HTML');
     const other = await context.newPage();
     await other.goto(base + 'games/numbers/train/');

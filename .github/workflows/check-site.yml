@@ -19,6 +19,8 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium --only-shell
       - run: pnpm check
       - run: pnpm test:authoring
+      - run: pnpm test:content
+      - run: python scripts/test_voice_generation.py
       - run: pnpm test:smoke
       - uses: actions/upload-artifact@v4
         if: failure()

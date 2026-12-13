@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const { ROOT, readCatalog, gameDirectory } = require('./catalog.cjs');
 function checkSite(root = ROOT) {
   const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -45,6 +46,8 @@ function checkSite(root = ROOT) {
   const lines = Object.entries(context.lines);
   assert.ok(lines.length, 'No narration scripts');
   let voices = 0;
+  const voiceSettings = JSON.parse(read('config/voice-generation.json'));
+  const recordings = JSON.parse(read('config/voice-recordings.json'));
   for (const speaker of ['sohee', 'vivian']) for (const [key, words] of lines) {
     assert.match(key, /^[a-z0-9-]+\/[a-z0-9-]+$/);
     assert.ok(typeof words === 'string' && words.trim(), `Empty narration: ${key}`);
@@ -52,6 +55,11 @@ function checkSite(root = ROOT) {
     const bytes = fs.readFileSync(file);
     assert.equal(bytes.subarray(0, 4).toString(), 'OggS', file);
     assert.ok(bytes.length > 1000, file);
+    const recording = recordings[speaker + '/' + key];
+    assert.ok(recording, 'Missing recording history: ' + speaker + '/' + key);
+    assert.equal(recording.text, words, 'Narration script changed: ' + key);
+    assert.deepEqual(recording.settings, voiceSettings, 'Narration settings changed: ' + key);
+    assert.equal(recording.audio_sha256, crypto.createHash('sha256').update(bytes).digest('hex'), 'Recording changed: ' + key);
     voices++;
   }
   const manifest = JSON.parse(read('manifest.webmanifest'));

@@ -30,7 +30,10 @@ const BattleArt = (() => {
     flower: '<path fill="none" stroke="#5d9a80" stroke-width="9" d="M80 72v80m0-21-28-22m28 6 25-25"/><g fill="#f4afc3"><circle cx="80" cy="27" r="23"/><circle cx="49" cy="52" r="23"/><circle cx="62" cy="85" r="23"/><circle cx="101" cy="84" r="23"/><circle cx="113" cy="48" r="23"/></g><circle fill="#ffd477" cx="81" cy="56" r="21"/>',
     paper: '<path fill="#fff8df" d="M35 14h66l29 30v103H35Z"/><path fill="#c9d9df" d="M101 14v30h29"/><path fill="none" d="M51 68h61M51 89h61M51 110h38"/>',
   };
-  const drawing = (name) => shapes[name] || shapes.star;
+  const drawing = (name) => {
+    if (!Object.hasOwn(shapes, name)) throw new Error('없는 문제 그림: ' + name);
+    return shapes[name];
+  };
   function icon(name, shadow = false) {
     return '<svg class="object-art' + (shadow ? ' shadow-art' : '') + '" viewBox="0 0 160 160" aria-hidden="true"><g stroke="#3d5361" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">' + drawing(name) + '</g></svg>';
   }
@@ -73,6 +76,7 @@ const BattleArt = (() => {
     house: '<rect width="240" height="240" fill="#d3eaf0"/><path d="M30 102h181v138H30Z" fill="#f6d58f" stroke="#7d6a55" stroke-width="6"/><path d="M9 110 119 12l112 98Z" fill="#d79cac" stroke="#7d6a55" stroke-width="6"/><path d="M139 158h48v82h-48Z" fill="#9fc2c4" stroke="#7d6a55" stroke-width="5"/><path d="M53 128h55v55H53Z" fill="#d6edf3" stroke="#7d6a55" stroke-width="5"/><path d="M80 128v55m-27-27h55" stroke="#7d6a55" stroke-width="4"/><circle cx="178" cy="201" r="5" fill="#f6d58f"/>',
   };
   function puzzle(name, crop) {
+    if (!Object.hasOwn(pictures, name)) throw new Error('없는 퍼즐 그림: ' + name);
     const x = crop === undefined ? 0 : (crop % 2) * 120;
     const y = crop === undefined ? 0 : Math.floor(crop / 2) * 120;
     const size = crop === undefined ? 240 : 120;
