@@ -8,13 +8,14 @@ from pathlib import Path
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--ffmpeg', required=True, type=Path)
+parser.add_argument('--group', default='battle')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[1]
 report = []
 source = (root / 'shared/voice/sohee/lines.js').read_text(encoding='utf-8-sig')
 lines = json.loads(source[source.index('{'):source.rindex('}') + 1])
-keys = sorted(key for key in lines if key.startswith('battle/'))
-assert keys, 'No battle narration scripts'
+keys = sorted(key for key in lines if key.startswith(args.group + '/'))
+assert keys, 'No narration scripts in group ' + args.group
 for speaker in ('sohee', 'vivian'):
     for key in keys:
         file = root / 'shared/voice' / speaker / (key + '.ogg')

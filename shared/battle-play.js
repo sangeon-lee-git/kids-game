@@ -28,6 +28,15 @@
   settings.setAttribute('aria-labelledby', 'settingsTitle');
   settings.innerHTML = '<h2 id="settingsTitle">보호자 설정</h2><label>목소리<select id="voiceSelect"><option value="sohee">소희 · 밝은 목소리</option><option value="vivian">Vivian · 경쾌한 목소리</option><option value="device">기기 한국어 음성</option></select></label><button class="small" id="voicePreview">목소리 미리 듣기</button><label>액션 연출<select id="motionSelect"><option value="strong">박진감 있게</option><option value="gentle">부드럽게</option></select></label><p>틀려도 감점은 없어요. 같은 단계에서 두 번 틀리면 정답에 테두리가 생겨요.</p><button class="primary" id="apply">적용하고 새로 시작</button><button class="small" id="settingsClose">돌아가기</button>';
   document.body.append(result, settings);
+  const story = game.reward ? StoryRewards.create(game.reward, hero) : null;
+  if (story) {
+    document.body.classList.add('story-mode');
+    main.querySelector('.lesson').before(story.root);
+    result.querySelector('.result-stars').remove();
+    result.querySelector('h2').textContent = story.theme.end;
+    result.querySelector('p').textContent = hero.name + ', 함께 해냈어!';
+    at('again').textContent = '한 번 더 놀기';
+  }
   at('heroName').textContent = hero.name;
   at('heroSprite').src = hero.image;
   at('arena').setAttribute('aria-label', hero.name + '와 구름이의 마법 대전');
@@ -56,6 +65,7 @@
   }
   function combat(guard) {
     clearEffects();
+    if (story) { Park.tone(guard ? [392, 294] : [523, 659, 784]); return; }
     const heroBox = at('hero'), rivalBox = at('rival');
     const heroMiddle = heroBox.offsetTop + heroBox.offsetHeight / 2;
     const rivalMiddle = rivalBox.offsetTop + rivalBox.offsetHeight / 2;
@@ -119,7 +129,7 @@
     setPhase('defending');
     lockChoices(true);
     combat(true);
-    at('feedback').textContent = mistakes >= 2 ? '반짝 방패! 테두리가 반짝이는 답을 살펴봐.' : '반짝 방패! 괜찮아, 다시 골라 봐.';
+    at('feedback').textContent = story ? (mistakes >= 2 ? '반짝이는 테두리를 살펴봐!' : '괜찮아, 다시 골라 봐.') : mistakes >= 2 ? '반짝 방패! 테두리가 반짝이는 답을 살펴봐.' : '반짝 방패! 괜찮아, 다시 골라 봐.';
     Park.narrate([['retry', '천천히 다시 해 보자.']]);
     if (mistakes >= 2) [...at('choices').children].find(b => b.dataset.key === String(correctKey))?.classList.add('hint');
     later(() => {
@@ -134,6 +144,16 @@
     lockChoices(true);
     meter();
     combat(false);
+    if (story) {
+      story.update(completed);
+      at('feedback').textContent = story.theme.lines[completed];
+      Park.narrate([story.voice(completed)]);
+      setPhase('between');
+      at('next').textContent = completed === 5 ? story.theme.resultButton : '다음 문제 →';
+      at('next').hidden = false;
+      at('next').focus({ preventScroll: true });
+      return;
+    }
     at('feedback').textContent = '★ 맞았어! 구름 에너지가 한 칸 줄었어.';
     Park.narrate([['right', '맞았어! 별 하나를 모았어.']]);
     later(() => {
@@ -182,7 +202,7 @@
     at('next').hidden = true;
     at('board').replaceChildren();
     at('board').className = 'activity-board board-' + game.id;
-    at('feedback').textContent = '답을 고르면 마법이 나가요.';
+    at('feedback').textContent = story ? '천천히 답을 골라 봐!' : '답을 고르면 마법이 나가요.';
     at('bubble').textContent = '준비됐니? 함께 마법을 써 보자!';
     const q = deck[round];
     at('board').dataset.question = q.id;
@@ -197,7 +217,8 @@
       }, isPlaying: () => phase === 'playing' });
     meter();
     at('question').focus({ preventScroll: true });
-    speak();
+    if (story && round === 0) Park.narrate([story.voice(0), activeVoice]);
+    else speak();
   }
   function start() {
     clearEffects();
@@ -205,6 +226,7 @@
     setPhase('starting');
     completed = 0;
     round = 0;
+    if (story) { story.update(0); story.root.hidden = false; result.querySelector('.story-finale')?.remove(); }
     step++;
     lockChoices(true);
     at('next').hidden = true;
@@ -212,7 +234,7 @@
     if (settings.open) settings.close();
     at('arena').classList.toggle('gentle', gentle());
     meter();
-    ParkCountdown.show(area.name + ' · 마법 대전', () => {
+    ParkCountdown.show(story ? story.theme.title : area.name + ' · 마법 대전', () => {
       deck = activity.deck();
       ActivityValidation.deck(deck, true);
       deck = deck.slice(0, 5);
@@ -223,9 +245,10 @@
     setPhase('result');
     Park.write('clear.' + game.id, '1');
     at('learned').replaceChildren(...deck.map(q => el('span', 'learned-item', q.label)));
+    if (story) { result.querySelector('h2').after(story.result()); story.root.hidden = true; }
     result.showModal();
     at('resultTitle').focus();
-    Park.narrate([['win', '별 다섯 개를 모았어!']]);
+    Park.narrate(story ? [story.voice(5)] : [['win', '별 다섯 개를 모았어!']]);
   }
   at('next').onclick = () => {
     if (phase !== 'between') return;

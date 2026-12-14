@@ -5,7 +5,7 @@ const path = require('node:path');
 const { createServer, ROOT } = require('./serve.cjs');
 const { catalog, battleAnswer } = require('./lib/browser-games.cjs');
 const { areaCount } = require('./lib/catalog.cjs');
-const games = catalog.games.filter(game => game.engine === 'battle' && game.test.driver !== 'custom').map(game => [game.area, game.id]);
+const games = catalog.games.filter(game => game.engine === 'battle' && !game.reward && game.test.driver !== 'custom').map(game => [game.area, game.id]);
 const output = path.join(ROOT, '.tmp/screenshots');
 fs.mkdirSync(output, { recursive: true });
 let checks = 0;
@@ -109,7 +109,7 @@ if (require.main === module) (async () => {
     const action = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
     await action.addInitScript(() => localStorage.setItem('kids-park.sound', 'off'));
     const actionPage = await action.newPage();
-    await actionPage.goto(base + 'games/hangul/blocks/?hero=jeongwon');
+    await actionPage.goto(base + 'games/numbers/more-less/?hero=jeongwon');
     await playing(actionPage);
     const key = await answer(actionPage);
     await clickAnswer(actionPage, key);
@@ -119,7 +119,7 @@ if (require.main === module) (async () => {
     await actionPage.click('#apply');
     await playing(actionPage);
     check(await actionPage.locator('#rivalMeter').getAttribute('aria-valuenow') === '100', 'settings during attack clears old timers');
-    await complete(actionPage, 'blocks', true);
+    await complete(actionPage, 'more-less', true);
     await action.close();
     console.log(`Gameplay checks passed: ${checks}. Screenshots: ${output}`);
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }

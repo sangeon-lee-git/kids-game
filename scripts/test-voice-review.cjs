@@ -48,8 +48,11 @@ const storage = 'kids-park.voice-review.v1';
     assert.equal(await page.locator('.clip:visible').count(), 1);
     await page.fill('#search', '없는 문장 000');
     assert.equal(await page.locator('.clip:visible').count(), 0);
-    await page.fill('#search', ''); await page.selectOption('#group', 'hangul');
-    assert.equal(await page.locator('.clip:visible').count(), Object.keys(lines).filter(k => k.startsWith('hangul/')).length);
+    await page.fill('#search', '');
+    for (const group of new Set(Object.keys(lines).map(key => key.split('/')[0]))) {
+      await page.selectOption('#group', group);
+      assert.equal(await page.locator('.clip:visible').count(), Object.keys(lines).filter(k => k.startsWith(group + '/')).length);
+    }
     await page.selectOption('#group', ''); await page.selectOption('#filter', 'fix');
     assert.equal(await page.locator('.clip:visible').count(), 1);
     const downloadPromise = page.waitForEvent('download');

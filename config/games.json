@@ -32,7 +32,8 @@
       "engine": "battle",
       "test": {
         "driver": "battle-choice"
-      }
+      },
+      "reward": "robot"
     },
     {
       "id": "word-pieces",
@@ -116,7 +117,8 @@
       "engine": "battle",
       "test": {
         "driver": "battle-choice"
-      }
+      },
+      "reward": "puzzle"
     },
     {
       "id": "battle",
@@ -164,7 +166,8 @@
       "engine": "lesson",
       "test": {
         "driver": "lesson"
-      }
+      },
+      "reward": "train"
     },
     {
       "id": "pattern",
@@ -205,14 +208,15 @@
     {
       "id": "trail",
       "area": "thinking",
-      "name": "별 보물 길찾기",
-      "description": "발판을 따라 별까지 한 칸씩 걸어요.",
+      "name": "친구와 집으로 길찾기",
+      "description": "발판을 따라 친구와 함께 집으로 돌아와요.",
       "skill": "공간 탐색",
       "art": "<span class=\"big-symbol\">🧭</span><i>✦</i>",
       "engine": "lesson",
       "test": {
         "driver": "lesson"
-      }
+      },
+      "reward": "rescue"
     }
   ]
 }

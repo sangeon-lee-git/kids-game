@@ -1,0 +1,71 @@
+.story-reward{--travel:65px;--mist:.8;max-width:720px;margin:10px auto 18px;padding:12px 16px;border:2px solid #d6c29b;border-radius:22px;background:#fffaf0;color:#564638;box-shadow:0 6px 0 #5439160c;font-family:inherit}
+.story-top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:16px}
+.story-count{font-size:14px;white-space:nowrap;background:#f0e7d5;padding:3px 10px;border-radius:30px}
+.story-art{overflow:hidden;border-radius:16px;margin-top:8px}
+.story-art svg{width:100%;max-height:230px;display:block}
+.story-caption{font-size:16px;font-weight:700;text-align:center;margin:8px 0 0;min-height:1.5em}
+.story-steps{display:flex;justify-content:center;gap:8px;list-style:none;margin:8px 0 0;padding:0}
+.story-steps li{width:30px;height:26px;display:grid;place-items:center;border-radius:10px;background:#ebe5da;color:#8a8070;font-size:18px}
+.story-steps li.done{background:#d6eacc;color:#376047}
+.story-reward .finish-spark{opacity:0}
+.story-reward[data-stage="5"] .finish-spark{opacity:1}
+.story-reward svg g{transition:transform 1s ease,opacity .8s ease}
+.robot-form{transform:translateY(34px)}
+.robot-body{transform:translateY(18px)}
+.robot-leg{opacity:0;transform:translateY(-35px) scaleY(.6);transform-origin:300px 140px}
+.robot-arm{opacity:0;transform:translateY(55px)}
+.robot-wheel.left{transform:translateX(-12px)}
+.robot-wheel.right{transform:translateX(12px)}
+.robot-face{opacity:0;transform:translateY(40px)}
+.story-robot:not([data-stage="0"]) .robot-wheel.left{transform:translate(-30px,-30px)}
+.story-robot:not([data-stage="0"]) .robot-wheel.right{transform:translate(30px,-30px)}
+.story-robot:is([data-stage="2"],[data-stage="3"],[data-stage="4"],[data-stage="5"]) .robot-leg{opacity:1;transform:none}
+.story-robot:is([data-stage="2"],[data-stage="3"],[data-stage="4"],[data-stage="5"]) .robot-form{transform:none}
+.story-robot:is([data-stage="3"],[data-stage="4"],[data-stage="5"]) .robot-body{transform:none}
+.story-robot:is([data-stage="4"],[data-stage="5"]) .robot-arm{opacity:1;transform:none}
+.story-robot[data-stage="5"] .robot-face{opacity:1;transform:none}
+.puzzle-piece{opacity:0;transform:translateY(-12px)}
+.story-puzzle:not([data-stage="0"]) .piece-1,.story-puzzle:is([data-stage="2"],[data-stage="3"],[data-stage="4"],[data-stage="5"]) .piece-2,.story-puzzle:is([data-stage="3"],[data-stage="4"],[data-stage="5"]) .piece-3,.story-puzzle:is([data-stage="4"],[data-stage="5"]) .piece-4,.story-puzzle[data-stage="5"] .piece-5{opacity:1;transform:none}
+.traveller{transform:translate(var(--travel),180px)}
+.story-fog{opacity:var(--mist)}
+.rescued-friend{opacity:1}
+.story-rescue[data-stage="0"] .rescued-friend{opacity:0}
+.story-rescue:not([data-stage="0"]) .waiting-friend{opacity:0}
+.story-finale{width:100%;box-sizing:border-box;animation:story-arrival 2.5s ease-out}
+.story-finale.story-robot .robot-arm.right{transform-origin:364px 90px;animation:story-wave 2.5s ease-in-out}
+.story-finale .butterfly{animation:story-flutter 2.5s ease-in-out}
+.story-finale .story-steps{display:none}
+.story-mode #arena,.story-mode .arena{display:none!important}
+.story-mode .battle-dialog{max-height:92dvh;overflow:auto}
+.story-mode .battle-dialog .result-hero{height:84px;width:84px;object-fit:contain}
+.story-mode .victory{max-width:760px}
+.story-mode .victory .result-portraits img{max-height:100px}
+.story-mode #progress{font-size:15px}
+.story-mode .story-heading{text-align:center}
+.story-mode #roundLabel{font-size:14px}
+.story-mode .story-reward.gentle *{animation:none!important;transition:none!important}
+@keyframes story-arrival{from{opacity:.55;transform:scale(.97)}
+to{opacity:1;transform:none}
+}
+@keyframes story-wave{25%,65%{transform:rotate(-35deg)}
+45%,85%{transform:rotate(-12deg)}
+}
+@keyframes story-flutter{50%{transform:translate(370px,52px)}
+100%{transform:translate(400px,78px)}
+}
+@media(prefers-reduced-motion:reduce){.story-reward,.story-reward *{transition:none!important;animation:none!important}
+}
+@media(max-width:500px){.story-reward{padding:9px 10px;border-radius:16px;margin:8px 0 12px}
+.story-art svg{max-height:150px}
+.story-top{font-size:14px}
+.story-caption{font-size:14px}
+.story-steps{gap:6px}
+.story-steps li{width:26px;height:22px;font-size:16px}
+.story-mode .story-finale{margin:8px auto}
+.story-mode .battle-dialog{padding:18px 14px}
+.story-mode .intro{margin-bottom:6px}
+}
+
+
+.story-puzzle[data-stage="5"] .puzzle-outline{stroke:none}
+

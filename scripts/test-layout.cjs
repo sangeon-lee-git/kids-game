@@ -30,7 +30,7 @@ const games = catalog.games.map(game => [game.area, game.id]);
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     for (const width of [390,1280]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(base + 'games/hangul/blocks/?hero=dogyeom');
+      await page.goto(base + 'games/numbers/more-less/?hero=dogyeom');
       await page.waitForSelector('body[data-phase="playing"]');
       const key = await answer(page);
       await page.locator('#choices button').evaluateAll((buttons,key) => buttons.find(b => b.dataset.key === key).click(), key);

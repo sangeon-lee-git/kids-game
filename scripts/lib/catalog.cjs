@@ -25,6 +25,10 @@ function readCatalog(root = ROOT) {
     assert.ok(Object.hasOwn(catalog.areas, game.area), `${game.id}: unknown area ${game.area}`);
     for (const key of ['name', 'description', 'skill', 'art']) assert.ok(typeof game[key] === 'string' && game[key].trim(), `${game.id}: missing ${key}`);
     assert.ok(Object.hasOwn(drivers, game.engine), `${game.id}: unknown engine ${game.engine}`);
+    if (game.reward) {
+      assert.ok(['robot', 'puzzle', 'train', 'rescue'].includes(game.reward), `${game.id}: unsupported reward ${game.reward}`);
+      assert.ok(['battle', 'lesson'].includes(game.engine), `${game.id}: story rewards require battle or lesson engine`);
+    }
     assert.ok(drivers[game.engine].includes(game.test?.driver), `${game.id}: unsupported test driver ${game.test?.driver}`);
     if (game.test.driver === 'custom') assert.match(game.test.file || '', /^[a-z][a-z0-9-]*\.cjs$/, `${game.id}: custom test must be a local .cjs file`);
   }

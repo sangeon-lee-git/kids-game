@@ -30,7 +30,8 @@ const GameCatalog = {
       "description": "자음과 모음을 합쳐 글자 마법을 쏴요.",
       "skill": "글자 만들기",
       "art": "<span class=\"big-symbol\">ㄱㅏ</span><i>✦</i>",
-      "engine": "battle"
+      "engine": "battle",
+      "reward": "robot"
     },
     {
       "id": "word-pieces",
@@ -93,7 +94,8 @@ const GameCatalog = {
       "description": "빠진 그림을 완성해 필살기를 날려요.",
       "skill": "부분과 전체",
       "art": "<span class=\"big-symbol\">🧩</span><i>✧</i>",
-      "engine": "battle"
+      "engine": "battle",
+      "reward": "puzzle"
     },
     {
       "id": "battle",
@@ -129,7 +131,8 @@ const GameCatalog = {
       "description": "비어 있는 기차 칸에 숫자를 태워요.",
       "skill": "수의 순서",
       "art": "<span class=\"big-symbol\">🚂</span><i>✦</i>",
-      "engine": "lesson"
+      "engine": "lesson",
+      "reward": "train"
     },
     {
       "id": "pattern",
@@ -161,11 +164,12 @@ const GameCatalog = {
     {
       "id": "trail",
       "area": "thinking",
-      "name": "별 보물 길찾기",
-      "description": "발판을 따라 별까지 한 칸씩 걸어요.",
+      "name": "친구와 집으로 길찾기",
+      "description": "발판을 따라 친구와 함께 집으로 돌아와요.",
       "skill": "공간 탐색",
       "art": "<span class=\"big-symbol\">🧭</span><i>✦</i>",
-      "engine": "lesson"
+      "engine": "lesson",
+      "reward": "rescue"
     }
   ]
 };
