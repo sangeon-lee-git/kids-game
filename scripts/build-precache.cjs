@@ -17,7 +17,7 @@ walk('shared');
 const assets = files.sort().map(name => {
   const file = path.join(root, name);
   let bytes = fs.readFileSync(file);
-  if (/\.(html|js|css|svg|webmanifest)$/.test(name) && bytes.includes(Buffer.from('\r\n'))) {
+  if (/\.(html|js|css|svg|json|webmanifest)$/.test(name) && bytes.includes(Buffer.from('\r\n'))) {
     if (process.argv.includes('--check')) throw new Error('Use LF line endings before generating the offline release: ' + name);
     bytes = Buffer.from(bytes.toString('utf8').replace(/\r\n/g, '\n'));
     fs.writeFileSync(file, bytes);
