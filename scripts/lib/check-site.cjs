@@ -45,6 +45,12 @@ function checkSite(root = ROOT) {
   vm.runInContext(read('shared/voice/sohee/lines.js') + ';globalThis.lines = SoheeLines;', context);
   const lines = Object.entries(context.lines);
   assert.ok(lines.length, 'No narration scripts');
+  vm.runInContext(read('shared/story-rewards-data.js') + ';globalThis.storyThemes=StoryRewardThemes;', context);
+  for (const game of catalog.games.filter(game => game.reward)) {
+    const theme = context.storyThemes[game.reward];
+    assert.ok(theme && theme.lines.length === 6 && theme.icons.length === 5, `${game.id}: invalid story theme`);
+    theme.lines.forEach((text, i) => assert.equal(context.lines[`story/${game.reward}-${i}`], text, `${game.id}: story script mismatch`));
+  }
   let voices = 0;
   const voiceSettings = JSON.parse(read('config/voice-generation.json'));
   const recordings = JSON.parse(read('config/voice-recordings.json'));

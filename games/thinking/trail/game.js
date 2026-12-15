@@ -15,8 +15,8 @@ const directions = [
   { key: 1, icon: '➡', label: '오른쪽' },
 ];
 const activity = {
-  question: '별까지 가려면 어느 쪽으로 갈까?',
-  voice: 'path',
+  question: '깃발까지 가려면 어느 쪽으로 갈까?',
+  voice: 'path-flag',
   deck: () => Park.shuffled(routes),
   show(route, { board, feedback, el, choices, success, optionalHint, hero }) {
     const grid = el('div', 'path-grid');
@@ -36,7 +36,7 @@ const activity = {
           cell.append(img);
         } else if (n === route.at(-1)) {
           cell.classList.add('goal');
-          cell.textContent = '★';
+          cell.textContent = '⚑';
         } else
           cell.textContent = route.includes(n)
             ? route.indexOf(n) < step

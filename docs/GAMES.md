@@ -18,4 +18,4 @@
 | 추론 | [알록달록 꽃길](../games/inference/pattern/DESIGN.md) | [놀이 실행](../games/inference/pattern/index.html) | 규칙 찾기 |
 | 추론 | [꼬마 동물 탐정](../games/inference/detective/DESIGN.md) | [놀이 실행](../games/inference/detective/index.html) | 단서 듣기 |
 | 사고력 | [쏙쏙 바구니](../games/thinking/basket/DESIGN.md) | [놀이 실행](../games/thinking/basket/index.html) | 분류하기 |
-| 사고력 | [별 보물 길찾기](../games/thinking/trail/DESIGN.md) | [놀이 실행](../games/thinking/trail/index.html) | 공간 탐색 |
+| 사고력 | [친구와 집으로 길찾기](../games/thinking/trail/DESIGN.md) | [놀이 실행](../games/thinking/trail/index.html) | 공간 탐색 |

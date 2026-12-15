@@ -26,6 +26,11 @@ document.querySelector('.player').src = hero.image;
 document.querySelector('.pet').src = hero.petImage;
 document.querySelector('.pet').alt = hero.pet + ' 애착인형';
 document.querySelector('.party-token span').textContent = hero.name;
+const story = game.reward ? StoryRewards.create(game.reward, hero) : null;
+if (story) {
+  document.body.classList.add('story-mode');
+  document.querySelector('.machine').before(story.root);
+}
 let deck, round, locked, mistakes, hintKey, audioLines;
 function promptVoice() {
   Park.narrate(audioLines);
@@ -34,6 +39,13 @@ Park.soundButton(at('sound'), promptVoice);
 at('listen').onclick = promptVoice;
 function progress() {
   at('progress').replaceChildren();
+  if (story) {
+    const stage = round + Number(locked);
+    at('progress').textContent = stage + ' / 5';
+    at('progress').setAttribute('aria-label', '완료한 단계 ' + stage + '개, 전체 5개');
+    story.update(stage);
+    return;
+  }
   for (let i = 0; i < deck.length; i++)
     at('progress').append(
       el('span', i < round + Number(locked) ? 'earned' : '', '★')
@@ -66,10 +78,10 @@ function success() {
     .forEach((b) => (b.disabled = true));
   progress();
   Park.tone([523, 659, 784]);
-  Park.narrate([['right', '맞았어! 별 하나를 모았어.']]);
-  at('feedback').textContent = '★ 맞았어! 별 하나를 모았어.';
+  Park.narrate(story ? [story.voice(round + 1)] : [['right', '맞았어! 별 하나를 모았어.']]);
+  at('feedback').textContent = story ? story.theme.lines[round + 1] : '★ 맞았어! 별 하나를 모았어.';
   at('next').textContent =
-    round === deck.length - 1 ? '별 모아 보기' : '다음 놀이 ▶';
+    round === deck.length - 1 ? (story ? story.theme.resultButton : '별 모아 보기') : '다음 놀이 ▶';
   at('next').hidden = false;
   at('next').focus({ preventScroll: true });
 }
@@ -127,6 +139,7 @@ function renderRound() {
     [activity.voice, activity.question],
     ...(q.voice ? [q.voice] : []),
   ];
+  if (story && round === 0) audioLines.unshift(story.voice(0));
   at('prompt').textContent = activity.question;
   activity.show(q, {
     board: at('board'),
@@ -145,7 +158,7 @@ function renderRound() {
 function victory() {
   Park.write('clear.' + game.id, '1');
   Park.tone([523, 659, 784, 1046]);
-  Park.narrate([['win', '해냈어! 별 다섯 개를 모았어.']]);
+  Park.narrate(story ? [story.voice(5)] : [['win', '해냈어! 별 다섯 개를 모았어.']]);
   const panel = document.querySelector('.machine');
   panel.hidden = true;
   at('next').hidden = true;
@@ -159,6 +172,12 @@ function victory() {
     hero.name +
     ', 해냈어!</h2><p>별 다섯 개를 모았어요.</p><button class="action" id="again">한 번 더 놀기</button> ' + ParkHome.link();
   screen.append(result);
+  if (story) {
+    story.root.hidden = true;
+    result.querySelector('.victory-stars').replaceWith(story.result());
+    result.querySelector('h2').textContent = story.theme.end;
+    result.querySelector(':scope > p').textContent = hero.name + ', 함께 해냈어!';
+  }
   result.querySelector('h2').focus();
   at('again').onclick = () => {
     result.remove();
@@ -167,6 +186,7 @@ function victory() {
   };
 }
 function start() {
+  if (story) { story.update(0); story.root.hidden = false; }
   ParkCountdown.show(area.name + ' 구역', () => {
     deck = activity.deck();
     ActivityValidation.deck(deck);
@@ -178,6 +198,7 @@ function start() {
 }
 at('next').onclick = () => {
   if (!locked) return;
+  if (round >= deck.length) return;
   if (++round === deck.length) victory();
   else renderRound();
 };

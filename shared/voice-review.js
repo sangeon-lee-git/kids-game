@@ -3,7 +3,7 @@
   const at = id => document.getElementById(id);
   const storageKey = 'kids-park.voice-review.v1';
   const speakers = { sohee: '소희', vivian: 'Vivian' };
-  const groups = { battle: '대전', park: '공통 학습', hangul: '한글' };
+  const groups = { battle: '대전', park: '공통 학습', hangul: '한글', story: '이야기 보상' };
   const states = { pending: '미점검', ok: '확인 완료', fix: '수정 필요' };
   let records = {}, metadata, active;
   const rows = [];

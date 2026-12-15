@@ -38,6 +38,16 @@ pnpm game:init --area numbers --id number-bridge --approved
 
 ## 4. 브라우저 검사 방식
 
+### 이야기 보상을 사용하는 게임
+
+등록 항목에 `reward`를 지정하면 별·대전 공격 대신 다섯 단계 이야기 무대를 사용한다. `robot`(자동차의 로봇 변신), `puzzle`(풍경 완성), `train`(기차 여행), `rescue`(친구와 귀가)를 지원하며 `battle`·`lesson` 진행 방식에서 사용할 수 있다. 기존 등록 항목에 적용할 수 있고 완료 기록도 유지된다.
+
+문제의 정답 판정은 게임 코드가 담당하고, 공통 진행기가 한 문제 완료마다 이야기 단계를 한 번 올린다. 여러 번 움직여야 하는 길찾기는 경로를 끝냈을 때 `success()`를 호출한다. 중간 이동에서는 이야기 단계를 올리지 않는다. 시작·단계 변화·완료·초기화는 `shared/story-rewards.js`, 단계 문구와 아이콘은 `shared/story-rewards-data.js`, 그림 동작은 `shared/story-rewards.css`에서 관리한다. 실행 HTML에 필요한 파일은 `pnpm build:games`가 자동으로 넣는다.
+
+새 이야기 유형을 만들 때는 먼저 기획 승인을 받고 여섯 장면(시작+다섯 완료), 다섯 진행 아이콘, 결과 문구·버튼과 SVG를 작성한다. `scripts/lib/catalog.cjs`의 지원 목록과 `StoryRewards.create()`의 그림 선택도 함께 확장한다. 단계 대사는 `story/<유형>-0`부터 `-5`까지이며 `lines.js`와 일치해야 한다. 두 화자의 녹음을 생성한 뒤 `pnpm test:stories`, `pnpm test:content`, `pnpm check`, `pnpm test:pwa`로 확인한다. 기존 대전 공격 연출 검사는 `pnpm test:games`, 이야기 연출의 오답·다섯 단계·연속 클릭·중간 이동·재시작 검사는 `pnpm test:stories`에서 담당한다.
+
+### 문제 데이터와 음성
+
 문제 데이터는 `pnpm test:content`로 전체 문제를 확인한다. 공통 대전에는 최소 다섯 문제와 고유 ID·안내 문장·결과 이름·음성 키·정답이 필요하다. 보기 키는 중복되지 않아야 하며 정답이 보기 안에 있어야 한다. 등록되지 않은 그림 키와 음성 키는 오류로 표시된다. 임의로 생성하는 문제는 생성 가능한 범위의 예외 상황도 게임별 검사에서 확인한다.
 
 대본을 변경한 뒤 `python scripts/voice_generation.py --check`로 갱신할 녹음을 찾는다. 실제 생성에는 `--engine`, `--model`, `--ffmpeg` 경로를 제공하며, 특정 묶음만 생성하려면 `--group battle`처럼 지정한다. 두 화자의 대본·설정·파일 해시가 일치하는 녹음은 건너뛴다. 모델이나 화자·인코딩 설정은 `config/voice-generation.json`에 기록한다. `config/voice-recordings.json`의 기존 녹음 이력은 도입 시점의 대본과 파일을 기준으로 연결한 초기 기록이며, 이후 생성 완료 때 자동 갱신한다.
