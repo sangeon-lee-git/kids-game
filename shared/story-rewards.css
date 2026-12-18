@@ -97,6 +97,15 @@ to{opacity:1;transform:none}
 .story-mode .victory-stars{display:none}
 .story-mode #result .card{max-height:92dvh;overflow:auto;max-width:760px}
 .story-mode #result .victory-party img{max-height:90px}
+.story-dino-hatch[data-stage="1"] .dino-egg{transform:rotate(-7deg);transform-origin:300px 180px;animation:dino-wiggle .8s ease-in-out}
+.story-dino-hatch[data-stage="4"] .dino-egg{transform:translateY(22px)}
+.story-dino-hatch[data-stage="5"] .dino-egg,.story-dino-hatch[data-stage="5"] .dino-peek{opacity:0}
+.story-dino-hatch[data-stage="5"] .dino-born,.story-zoo[data-stage="5"] .zoo-finale{animation:scene-dance 2.4s ease-in-out}
+.story-rainbow[data-stage="5"] .rainbow-bird{animation:rainbow-fly 2.8s ease-in-out}
+.story-airplane[data-stage="5"] .airplane-flight{transform:translate(-24px,-34px) rotate(8deg);transform-origin:300px 120px;animation:airplane-takeoff 2.6s ease-in-out}
+@keyframes dino-wiggle{25%{transform:rotate(-8deg);transform-origin:300px 180px}75%{transform:rotate(8deg);transform-origin:300px 180px}}
+@keyframes rainbow-fly{50%{transform:translate(-80px,-20px)}100%{transform:none}}
+@keyframes airplane-takeoff{from{transform:none}to{transform:translate(-24px,-34px) rotate(8deg)}}
 .story-learned{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;padding:0;margin:12px 0 18px}
 .story-learned li{background:#e3efcf;border-radius:12px;padding:6px 12px;color:#294f40;font-weight:700}
 @keyframes rocket-departure{0%,45%{transform:none}100%{transform:translate(70px,-65px) scale(.65)}}

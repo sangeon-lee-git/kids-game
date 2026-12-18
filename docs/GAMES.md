@@ -19,3 +19,7 @@
 | 추론 | [꼬마 동물 탐정](../games/inference/detective/DESIGN.md) | [놀이 실행](../games/inference/detective/index.html) | 단서 듣기 |
 | 사고력 | [쏙쏙 바구니](../games/thinking/basket/DESIGN.md) | [놀이 실행](../games/thinking/basket/index.html) | 분류하기 |
 | 사고력 | [친구와 집으로 길찾기](../games/thinking/trail/DESIGN.md) | [놀이 실행](../games/thinking/trail/index.html) | 공간 탐색 |
+| 영어 | [알파벳 공룡](../games/english/alphabet-dino/DESIGN.md) | [놀이 실행](../games/english/alphabet-dino/index.html) | 알파벳 글자 이름 |
+| 영어 | [영어 동물 친구](../games/english/animal-listen/DESIGN.md) | [놀이 실행](../games/english/animal-listen/index.html) | 동물 이름 듣기 |
+| 영어 | [무지개 색깔](../games/english/rainbow-colors/DESIGN.md) | [놀이 실행](../games/english/rainbow-colors/index.html) | 색 이름 듣기 |
+| 영어 | [영어 단어 여행](../games/english/word-flight/DESIGN.md) | [놀이 실행](../games/english/word-flight/index.html) | 생활 단어 연결 |

@@ -290,7 +290,7 @@ a:focus-visible,
 }
 .areas {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
   gap: 9px;
 }
 .area {
@@ -308,7 +308,9 @@ a:focus-visible,
 .area span {
   display: grid;
   place-items: center;
-  width: 25px;
+  min-width: 25px;
+  width: auto;
+  padding: 0 3px;
   height: 25px;
   font-size: 19px;
   border: 1px solid currentColor;
@@ -656,7 +658,8 @@ a:focus-visible,
     border-radius: 9px;
   }
   .area span {
-    width: 20px;
+    width: auto;
+    min-width: 20px;
     height: 21px;
     font-size: 16px;
   }

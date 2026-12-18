@@ -20,6 +20,11 @@ const GameCatalog = {
       "name": "사고력",
       "symbol": "◆",
       "color": "#c5b4ff"
+    },
+    "english": {
+      "name": "영어",
+      "symbol": "ABC",
+      "color": "#a9d6f7"
     }
   },
   "games": [
@@ -182,6 +187,46 @@ const GameCatalog = {
       "art": "<span class=\"big-symbol\">🧭</span><i>✦</i>",
       "engine": "lesson",
       "reward": "rescue"
+    },
+    {
+      "id": "alphabet-dino",
+      "area": "english",
+      "name": "알파벳 공룡",
+      "description": "같은 알파벳을 찾아 공룡 알을 부화시켜요.",
+      "skill": "알파벳 글자 이름",
+      "art": "<span class=\"big-symbol\">🦕</span><i>✦</i>",
+      "engine": "battle",
+      "reward": "dino-hatch"
+    },
+    {
+      "id": "animal-listen",
+      "area": "english",
+      "name": "영어 동물 친구",
+      "description": "영어를 듣고 동물원 친구들을 찾아요.",
+      "skill": "동물 이름 듣기",
+      "art": "<span class=\"big-symbol\">🐶</span><i>✦</i>",
+      "engine": "battle",
+      "reward": "zoo"
+    },
+    {
+      "id": "rainbow-colors",
+      "area": "english",
+      "name": "무지개 색깔",
+      "description": "영어 색깔 이름을 듣고 무지개를 만들어요.",
+      "skill": "색 이름 듣기",
+      "art": "<span class=\"big-symbol\">🌈</span><i>✦</i>",
+      "engine": "battle",
+      "reward": "rainbow"
+    },
+    {
+      "id": "word-flight",
+      "area": "english",
+      "name": "영어 단어 여행",
+      "description": "그림과 영어 단어를 연결해 비행기로 여행해요.",
+      "skill": "생활 단어 연결",
+      "art": "<span class=\"big-symbol\">✈️</span><i>✦</i>",
+      "engine": "battle",
+      "reward": "airplane"
     }
   ]
 };

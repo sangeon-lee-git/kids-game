@@ -1,0 +1,24 @@
+.english-target{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:105px;min-height:95px;padding:10px;background:#fff5d5;border:2px solid #c5af83;border-radius:18px;font-size:60px;line-height:1.1}
+.english-target small{font-size:17px;margin-top:6px;font-weight:700;text-align:center}
+.english-swatch{display:block;width:78px;height:58px;max-width:100%;border:2px solid #64594455;border-radius:12px;margin:auto}
+.english-animal{font-size:clamp(40px,10vw,75px);display:grid;place-items:center;height:100%}
+.board-rainbow-colors .english-target .english-swatch{width:80px;height:55px}
+body[data-game="rainbow-colors"] .choice-picture{height:62px;display:grid;place-items:center}
+body[data-game="word-flight"] .choice-symbol{font-size:clamp(16px,4.5vw,30px);overflow-wrap:anywhere}
+.english-choice-audio{display:grid;grid-template-columns:repeat(var(--choice-count,3),minmax(0,1fr));gap:15px;margin-top:8px}
+.english-choice-audio button{min-height:44px;padding:4px 2px;font-size:14px}
+.english-review{min-height:44px;display:inline-flex;gap:6px;align-items:center;border:1px solid #a1bf8d;font:inherit;font-weight:700}
+.english-review .english-swatch{width:23px;height:23px;border-radius:5px}
+.english-review-icon{font-size:24px}
+@media(max-width:500px){.english-choice-audio{gap:8px}.english-choice-audio button{font-size:12px}.english-target{min-height:85px;font-size:52px}}
+@media(max-width:500px){
+  .story-mode #battleResult{padding:10px 12px 12px}
+  .story-mode #battleResult .result-hero{height:62px;width:62px}
+  #battleResult h2{margin:6px 0;font-size:24px}
+  #battleResult .story-finale{margin:6px auto;padding:8px 10px}
+  #battleResult .story-finale .story-art svg{max-height:110px}
+  #battleResult .learned{margin:8px 0;gap:5px}
+  #battleResult .english-review{margin:2px;padding:6px 9px;font-size:15px}
+  #battleResult p{margin:8px 0}
+  #battleResult>.park-home{margin:6px}
+}

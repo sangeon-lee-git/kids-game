@@ -55,7 +55,7 @@ const games = catalog.games;
     }
     check(await page.evaluate(async () => {
       for (const speaker of ['sohee','vivian']) {
-        for (const key of ['battle/story-balloon', ...Park.games.map(game => game.reward).filter(Boolean).map(kind => 'story/' + kind + '-5')]) {
+        for (const key of ['battle/story-balloon', ...Park.games.map(game => game.reward).filter(Boolean).map(kind => 'story/' + kind + '-5'), ...Object.keys(SoheeLines).filter(key => key.startsWith('english/'))]) {
           const response = await fetch(Park.url('shared/voice/' + speaker + '/' + key + '.ogg?v=voices3'));
           if (!response.ok || (await response.arrayBuffer()).byteLength < 1000) return false;
         }
@@ -72,11 +72,13 @@ const games = catalog.games;
       Park.write('voice', 'device');
       Park.narrate([['combine-11', '한 개와 한 개를 합치면?', 'battle']]);
       Park.hush();
+      Park.narrate([['dog', 'Dog', 'english']]);
+      Park.hush();
       Park.write('sound', 'off');
       window.Audio = OriginalAudio;
       return calls;
     });
-    check(routed.length === 1 && routed[0].includes('/sohee/battle/'), 'offline device voice falls back to saved Sohee');
+    check(routed.length === 2 && routed[0].includes('/sohee/battle/') && routed[1].includes('/sohee/english/'), 'offline device voice falls back to saved Korean and English recordings');
     await page.goto(base + 'unknown-page/');
     check((await page.locator('h1').textContent()).includes('놀이공원'), 'offline unknown route has a useful fallback');
     await page.goto(base);

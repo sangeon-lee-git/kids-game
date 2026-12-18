@@ -1,0 +1,9 @@
+{
+  "sohee/english/letter-t": { "synthesis_text": "Tee.", "seed": 328 },
+  "sohee/english/letter-u": { "synthesis_text": "You.", "seed": 328 },
+  "sohee/english/hat": { "seed": 328 },
+  "vivian/english/letter-o": { "synthesis_text": "Oh.", "seed": 328 },
+  "vivian/english/letter-v": { "synthesis_text": "Vee.", "seed": 328 },
+  "vivian/english/duck": { "seed": 328 },
+  "vivian/english/apple": { "seed": 328 }
+}
