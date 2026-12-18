@@ -10,7 +10,7 @@
 pnpm game:new --area numbers --id number-bridge --name "숫자 다리 대전"
 ```
 
-구역은 `hangul`, `numbers`, `inference`, `thinking` 중에서 고른다. 게임 ID는 영문 소문자·숫자·하이픈으로 만들고 전체 게임에서 중복되지 않게 한다. 그림·안내 문장·아이의 조작·정답과 오답 반응·검토할 장면을 기획서에 적어 사용자에게 보여 준다. **사용자 승인 후** 다음 단계로 간다.
+구역은 `hangul`, `numbers`, `inference`, `thinking`, `english` 중에서 고른다. 게임 ID는 영문 소문자·숫자·하이픈으로 만들고 전체 게임에서 중복되지 않게 한다. 그림·안내 문장·아이의 조작·정답과 오답 반응·검토할 장면을 기획서에 적어 사용자에게 보여 준다. **사용자 승인 후** 다음 단계로 간다.
 
 ## 2. 승인된 게임의 기본 코드 생성
 
@@ -40,7 +40,7 @@ pnpm game:init --area numbers --id number-bridge --approved
 
 ### 이야기 보상을 사용하는 게임
 
-등록 항목에 `reward`를 지정하면 다섯 단계 이야기 무대를 사용한다. `robot`·`puzzle`·`train`·`rescue` 외에 `forest`·`book`·`friends`·`balloon`·`spaceship`·`rocket`·`theater`·`animation`·`garden`·`safari`·`repair`·`picnic`을 지원한다. 유형별 문구는 `shared/story-rewards-data.js`에서 확인한다. `battle`·`lesson` 진행기에 자동 연결되며, 기존 한글 두 게임도 같은 연출기를 사용한다. 기존 등록 항목의 완료 기록은 유지된다.
+등록 항목에 `reward`를 지정하면 다섯 단계 이야기 무대를 사용한다. 지원 유형과 문구는 `shared/story-rewards-data.js`에서 확인한다. 영어 게임의 연출은 `dino-hatch`, `zoo`, `rainbow`, `airplane`이다. `battle`·`lesson` 진행기에 자동 연결되며, 기존 한글 두 게임도 같은 연출기를 사용한다. 기존 등록 항목의 완료 기록은 유지된다.
 
 문제의 정답 판정은 게임 코드가 담당하고, 공통 진행기가 한 문제 완료마다 이야기 단계를 한 번 올린다. 여러 번 움직여야 하는 길찾기는 경로를 끝냈을 때 `success()`를 호출한다. 중간 이동에서는 이야기 단계를 올리지 않는다. 시작·단계 변화·완료·초기화는 `shared/story-rewards.js`, 단계 문구와 아이콘은 `shared/story-rewards-data.js`, 그림 동작은 `shared/story-rewards.css`에서 관리한다. 실행 HTML에 필요한 파일은 `pnpm build:games`가 자동으로 넣는다.
 
@@ -49,6 +49,8 @@ pnpm game:init --area numbers --id number-bridge --approved
 완성한 문제를 그림에 남기려면 게임의 `activity.storyDetail(q)`에서 `{label, icon}`을 반환한다. 낱말 책과 동물 지도는 이 값을 안전한 텍스트로 표시한다. 진행기는 정답 확정 때만 이를 전달한다. `StoryRewards.create(kind, hero, {total})`의 `total`은 기본 5이며 카드처럼 2~3단위인 게임은 실제 완료 수를 `update(n)`에 전달한다. `voice(n)`은 그 완료 수에 맞는 대사를 고르고 `result()`는 수집한 내용과 최종 장면을 복제한다. 새 판은 `update(0)`으로 초기화한다.
 
 ### 문제 데이터와 음성
+
+영어 구역은 `EnglishActivity.create(mode, source)`를 사용할 수 있다. `letters`는 알파벳 범위를, `animals`·`colors`는 듣기 문제를, `words`는 그림과 보기별 발음 듣기를 제공한다. 각 항목을 `[영어 단어, 그림 또는 색상, 한글 뜻]`으로 등록한다. 영어 학습 녹음은 `english/<키>`를 사용하며 이 그룹은 영어 생성 설정 및 `en-US` 기기 음성을 적용한다. 나머지 그룹은 기존 한국어 설정을 유지한다. 짧은 발음의 개별 합성 입력이나 시드 조정은 `config/english-pronunciation.json`에 화자/음성 키별로 기록한다. 학습용 영어 녹음은 한국어 이야기 보상 녹음과 함께 PWA에 포함되며, `scripts/test-english-games.cjs`에서 발음 연결과 설정·복습을 검사한다.
 
 문제 데이터는 `pnpm test:content`로 전체 문제를 확인한다. 공통 대전에는 최소 다섯 문제와 고유 ID·안내 문장·결과 이름·음성 키·정답이 필요하다. 보기 키는 중복되지 않아야 하며 정답이 보기 안에 있어야 한다. 등록되지 않은 그림 키와 음성 키는 오류로 표시된다. 임의로 생성하는 문제는 생성 가능한 범위의 예외 상황도 게임별 검사에서 확인한다.
 

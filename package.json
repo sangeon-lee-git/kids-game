@@ -20,7 +20,7 @@
     "icons": "node scripts/build-icons.cjs",
     "test:content": "node scripts/test-content.cjs",
     "test:voices": "node scripts/test-voice-review.cjs",
-    "test:stories": "node scripts/test-story-rewards.cjs && node scripts/test-legacy-stories.cjs",
+    "test:stories": "node scripts/test-story-rewards.cjs && node scripts/test-legacy-stories.cjs && node scripts/test-english-games.cjs",
     "voice:check": "python scripts/voice_generation.py --check",
     "images:optimize": "node scripts/optimize-images.cjs"
   },

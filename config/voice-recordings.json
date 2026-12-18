@@ -11338,5 +11338,4611 @@
     },
     "audio_sha256": "6a7e3b4962efaa56a9973c56f2bde82bd68c7d174ec2dd48ef9e31591eea9cc6",
     "origin": "generated"
+  },
+  "sohee/story/dino-hatch-0": {
+    "text": "알파벳을 찾아 공룡 알을 깨워 보자!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "cf4b0b2849ae33c245b4134b18e3d0f5a92d96d7e450b872f0edc6ffa838e075",
+    "origin": "generated"
+  },
+  "sohee/story/dino-hatch-1": {
+    "text": "알이 살짝 흔들렸어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ecb48d486568551c0667d1a57018104b9de2cb67898ff453add9990f8d94b851",
+    "origin": "generated"
+  },
+  "sohee/story/dino-hatch-2": {
+    "text": "작은 금이 생겼어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "c2caa61ccaebe7bbad7538ac19a3ce342445465603ddcbe683c02b96b637bbac",
+    "origin": "generated"
+  },
+  "sohee/story/dino-hatch-3": {
+    "text": "금이 점점 커졌어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "0613a31c8365bb62d63d0e5d9e700f2f3bb9c1538635109178e5c4949eee8226",
+    "origin": "generated"
+  },
+  "sohee/story/dino-hatch-4": {
+    "text": "공룡 얼굴이 보여!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "de39948f7e94caf0664a831612be3b935b2665008ad8044ea6acc3259abf830a",
+    "origin": "generated"
+  },
+  "sohee/story/dino-hatch-5": {
+    "text": "공룡이 태어났어! 반가워!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "6d4bd6f53b9e6656eeec58428f1d2259d0885f3cf95aaa04bad14080c16479f3",
+    "origin": "generated"
+  },
+  "sohee/story/zoo-0": {
+    "text": "영어를 듣고 동물 친구를 찾아 보자!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "bc4676d24c30891e72e7a921658404bd501b20595ce6e41b3d6f13fdfc9ac2a0",
+    "origin": "generated"
+  },
+  "sohee/story/zoo-1": {
+    "text": "첫 친구가 왔어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "1eace176760ecc44ff8d4c143a7557ef4f1a1ecd06f36959087e25dca4bcbe3f",
+    "origin": "generated"
+  },
+  "sohee/story/zoo-2": {
+    "text": "두 번째 친구도 왔어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "fa6331b625903ce03733972032f87c1a21c883ee7fb3ac80248886cc91744b2b",
+    "origin": "generated"
+  },
+  "sohee/story/zoo-3": {
+    "text": "동물 친구들이 모이고 있어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ac36457bd08b0ecc27a63c327b67d2080c0d85dffbed065e5f8ce9a3d4f0c443",
+    "origin": "generated"
+  },
+  "sohee/story/zoo-4": {
+    "text": "한 친구만 더 찾아 줘!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "20f7644008c9a4877abc9c1ecfc2ed606dd1dda0e64a97a85b8f619a182d2748",
+    "origin": "generated"
+  },
+  "sohee/story/zoo-5": {
+    "text": "동물원이 문을 열었어! 친구들과 인사하자!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "e5eea863a446d065f4c38e5bf3c81fae91d143dab547a36b3aef6280fc9063fd",
+    "origin": "generated"
+  },
+  "sohee/story/rainbow-0": {
+    "text": "영어 색깔을 듣고 하늘에 색을 선물하자!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "79fee9f047ae96a25db525552770f0b64f85191ce5df886777ceebf9bdccdff5",
+    "origin": "generated"
+  },
+  "sohee/story/rainbow-1": {
+    "text": "첫 번째 색이 생겼어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "62167d25c958e51399f97e88c28dd70fc27d6955cd666b70674be29bb25eab52",
+    "origin": "generated"
+  },
+  "sohee/story/rainbow-2": {
+    "text": "색깔이 하나 더 생겼어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "719f560b8599de8026cf460762f9b2b0a77bcf44ec279e63d1ae9eaebb8d871c",
+    "origin": "generated"
+  },
+  "sohee/story/rainbow-3": {
+    "text": "무지개가 밝아지고 있어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "c53d31eb6b91c15f401a7b9845012cccd2d948cc9400a9463cfcced1dd7d9a26",
+    "origin": "generated"
+  },
+  "sohee/story/rainbow-4": {
+    "text": "거의 완성됐어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "760acb888120ff6f344680b6a7458f255952446f99968c7ac786e1ce031f42fe",
+    "origin": "generated"
+  },
+  "sohee/story/rainbow-5": {
+    "text": "무지개가 완성됐어! 새가 날아온다!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "38399713c6f9d53b91e6cbccc18363fead6184501ce070eb4198a34f86fdef38",
+    "origin": "generated"
+  },
+  "sohee/story/airplane-0": {
+    "text": "영어 단어를 맞혀서 비행기를 만들어 보자!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "fcdead4629dbfdf8033a5be87158ef0d6893798cee85babdd892a687fe9832fb",
+    "origin": "generated"
+  },
+  "sohee/story/airplane-1": {
+    "text": "비행기 몸통이 완성됐어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "6b78f1b8f16dba5d1d90e6c76a9f34b3c6f38e5c7ad0b883cf4f32cec8808f0d",
+    "origin": "generated"
+  },
+  "sohee/story/airplane-2": {
+    "text": "날개가 생겼어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "3a54a4593ed03263d6c6b47abc173853f37cd978c344d5f1754b3a5c71092690",
+    "origin": "generated"
+  },
+  "sohee/story/airplane-3": {
+    "text": "꼬리가 붙었어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "e7200fbf6de9342b43e276680807e5edc950e7b8dec42c0f2a8d128e3f2fb420",
+    "origin": "generated"
+  },
+  "sohee/story/airplane-4": {
+    "text": "조종석과 엔진이 완성됐어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "0570b527cbe08f53f0e997bbe7f66d3969f04888fe2185fcb91df9d801173e22",
+    "origin": "generated"
+  },
+  "sohee/story/airplane-5": {
+    "text": "비행기 완성! 구름 위로 날아가자!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "b9b1c78dad535eca09cc3c15e4a160ba9c38d73863536858ae9f82881374dab3",
+    "origin": "generated"
+  },
+  "sohee/english/letter-a": {
+    "text": "A",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "c765d222e3c2d6602926973121a2711f3bc7cef54807cb4d79d3bf036cf1d0de",
+    "origin": "generated"
+  },
+  "sohee/english/letter-b": {
+    "text": "B",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "af6cc36d7ebd91a09aa959c0d16629b6858a03a925bace873990f15fbdbaa301",
+    "origin": "generated"
+  },
+  "sohee/english/letter-c": {
+    "text": "C",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "6c63224f277cd46732978b9c20828b192329abcccd460ccd157c31978847fac6",
+    "origin": "generated"
+  },
+  "sohee/english/letter-d": {
+    "text": "D",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "3a153185271b45bc33ac77976cc0d879b4337eded9536b7a1e7c0e87a2317b4f",
+    "origin": "generated"
+  },
+  "sohee/english/letter-e": {
+    "text": "E",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "8583cb29aebbd5996def379d2d955f1d3bb83a6cdbeda0b777c17ab734f7ba81",
+    "origin": "generated"
+  },
+  "sohee/english/letter-f": {
+    "text": "F",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "10b23c72908e93b55c4b94048747ec057a5632cb2756e971a81aa200ac0df5ff",
+    "origin": "generated"
+  },
+  "sohee/english/letter-g": {
+    "text": "G",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "e48c725aa12bbce40012e648cb26f85481881ff2d6f187327692c02e7e0057cd",
+    "origin": "generated"
+  },
+  "sohee/english/letter-h": {
+    "text": "H",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "022d74095995413818eede8ce455ae76bb16ab9463f252ec7a3f03e265b659f7",
+    "origin": "generated"
+  },
+  "sohee/english/letter-i": {
+    "text": "I",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "8d074c8e560e3ee5afcef464688f45e404e05d39e95b1382a45a11536984f7ac",
+    "origin": "generated"
+  },
+  "sohee/english/letter-j": {
+    "text": "J",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "7d8bd8a0cdd3a25441245325fe326f3dad66706cdfbb01572fbe4ea174fab8e2",
+    "origin": "generated"
+  },
+  "sohee/english/letter-k": {
+    "text": "K",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "1733ec81a3ac4fed9b29691dfed05d9c050128ba51adb7745eb28dd31e4296f3",
+    "origin": "generated"
+  },
+  "sohee/english/letter-l": {
+    "text": "L",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "4c126d0732478486611ac6f8e21dbd6071d2d57d58b28204625ec1a96567afac",
+    "origin": "generated"
+  },
+  "sohee/english/letter-m": {
+    "text": "M",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "30421cc500d6c348df2bc957842e01c29b413ec8834b4f82db083ae22337bc9a",
+    "origin": "generated"
+  },
+  "sohee/english/letter-n": {
+    "text": "N",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "d69cffb699f88da3d2a515e2578a6f087288593bb17055c5c8d53a0119fc592f",
+    "origin": "generated"
+  },
+  "sohee/english/letter-o": {
+    "text": "O",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "bbaab22012dd144c11d5190c6529e82724b0ad8442568ac57de7f7c7a730bbb1",
+    "origin": "generated"
+  },
+  "sohee/english/letter-p": {
+    "text": "P",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "db93e393cc6a93e54215fe3f34fa28e3cb974e06bb041aac1f0eb4d63b21305e",
+    "origin": "generated"
+  },
+  "sohee/english/letter-q": {
+    "text": "Q",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "3ecf6b8bb429284d929f5a36967e5cc5165f7b707ee6b0399f0b60fb93bcb290",
+    "origin": "generated"
+  },
+  "sohee/english/letter-r": {
+    "text": "R",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "aab60c5c02ea79e0ac31eab2217fec8a7e8af8f14907857fbff0cbfa89fc6d85",
+    "origin": "generated"
+  },
+  "sohee/english/letter-s": {
+    "text": "S",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "e000e5f20bb07e38081be3f1203747cbf52525c5f6fe6761b916853bd0b19810",
+    "origin": "generated"
+  },
+  "sohee/english/letter-t": {
+    "text": "T",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 328,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": ".",
+      "synthesis_text": "Tee."
+    },
+    "audio_sha256": "babaa542275fa0d927317add9d102981f255ee847e067e564d558aa0e6015ec5",
+    "origin": "generated"
+  },
+  "sohee/english/letter-u": {
+    "text": "U",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 328,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": ".",
+      "synthesis_text": "You."
+    },
+    "audio_sha256": "8a5a1c92d48857f07cad21cfbf9fbe8c95a6c19cb6dd028f6312d79997ed5292",
+    "origin": "generated"
+  },
+  "sohee/english/letter-v": {
+    "text": "V",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "afa4a2485990fe702ad60ffd442ac3edac9741eb5a604eb206c6fa0f5cef954b",
+    "origin": "generated"
+  },
+  "sohee/english/letter-w": {
+    "text": "W",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "ffbbc4bf562ef2f1720a013f14c87a0884579f2cf22c8d97d210f1eb220a450d",
+    "origin": "generated"
+  },
+  "sohee/english/letter-x": {
+    "text": "X",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "5d1933ba304893859f73c86a5419f2844e94204856690d55c7a0b18c0f63d132",
+    "origin": "generated"
+  },
+  "sohee/english/letter-y": {
+    "text": "Y",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "b4c53a411038a821b803010f1430747bbb2bd93ef49e7c39a06bc7436cb17395",
+    "origin": "generated"
+  },
+  "sohee/english/letter-z": {
+    "text": "Z",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "ca01aef7e1571f5117f16a52daff9f8e72798b27e0a43542342046b00dcf79d0",
+    "origin": "generated"
+  },
+  "sohee/english/dog": {
+    "text": "Dog",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "ff6adaf7982f2b0fcbb021c6485845f6dc2827a752a870d137e4449686e4e042",
+    "origin": "generated"
+  },
+  "sohee/english/cat": {
+    "text": "Cat",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "f1f9e70d18e5964ed61b49b48796b695e31fe2071ad79709826947faa1472195",
+    "origin": "generated"
+  },
+  "sohee/english/rabbit": {
+    "text": "Rabbit",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "f498d5f924e2190e33b824aa193aceaf0e029233b8592ef74297eb257a02d540",
+    "origin": "generated"
+  },
+  "sohee/english/duck": {
+    "text": "Duck",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "c1eb7adb7a16bca7b19cc3f703242872c4759b3b4ca9f24e130512ebb45611c3",
+    "origin": "generated"
+  },
+  "sohee/english/bear": {
+    "text": "Bear",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "9c6a3bbbc6e29fe56e0c50f83e5876e8c60eda1d95cfbfcd856695ebd2818a9f",
+    "origin": "generated"
+  },
+  "sohee/english/lion": {
+    "text": "Lion",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "433941753afc82e45776ac2804f711500e97d92b9709e77736d2daceda264f34",
+    "origin": "generated"
+  },
+  "sohee/english/elephant": {
+    "text": "Elephant",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "f04333113a5c6ae3218fce614955078e038ce8c73789b4cbf90274734011c130",
+    "origin": "generated"
+  },
+  "sohee/english/monkey": {
+    "text": "Monkey",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "1415b3d82081d54a2d46d570bb8cc0fde761f1676b2ab0faea44695fee9f1992",
+    "origin": "generated"
+  },
+  "sohee/english/red": {
+    "text": "Red",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "7e6ab0af594e300a40f64ef4d70a7b37fafb05460d8818013059126a6638880b",
+    "origin": "generated"
+  },
+  "sohee/english/yellow": {
+    "text": "Yellow",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "59ac4520c651ca6dd52f141017062d65c404d5b868705c3bdb581a3a1cece432",
+    "origin": "generated"
+  },
+  "sohee/english/blue": {
+    "text": "Blue",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "6094430d302a70d2e39f9cc27f9d0013698fa56aaee24125090b645aafecc5b8",
+    "origin": "generated"
+  },
+  "sohee/english/green": {
+    "text": "Green",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "bbb39b87b33588e0559bc6057a230a7d2f8bc30d1532759f0da9924de505ffc5",
+    "origin": "generated"
+  },
+  "sohee/english/orange": {
+    "text": "Orange",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "55c853152cb83274831cd51c0103ac28e83bcf636867d4e1ecec430faa6ca815",
+    "origin": "generated"
+  },
+  "sohee/english/purple": {
+    "text": "Purple",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "9b18117c2bd0d2ecd54b4177e8e19257622475592f7a9f3e98eb6c70afbea5cf",
+    "origin": "generated"
+  },
+  "sohee/english/pink": {
+    "text": "Pink",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "d2471a763a08ef3fdbcfe1098afd56e05f11ca54189fcf4fae5d5f230b2d898f",
+    "origin": "generated"
+  },
+  "sohee/english/apple": {
+    "text": "Apple",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "36ba5891162b49914021321f493f374d23cec3bfbf95a08f1674cdd104f13bf1",
+    "origin": "generated"
+  },
+  "sohee/english/banana": {
+    "text": "Banana",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "9471d7dfd08060bbe90dac0952f21206f73d7624a8c0d5f772a07ee35192c8d9",
+    "origin": "generated"
+  },
+  "sohee/english/ball": {
+    "text": "Ball",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "f361e40b95acd01a18a23f3ef8b5e1cc5ce678ab48586018eb7811880d08f805",
+    "origin": "generated"
+  },
+  "sohee/english/car": {
+    "text": "Car",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "88a7bd52493afbe041b7e960cfc998a3d63505cc8fce54f48e1ecde1869a4482",
+    "origin": "generated"
+  },
+  "sohee/english/bus": {
+    "text": "Bus",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "3b66e1e686a6c95e34f88620e5dc56a7174fec0fac29c4744e5b2d87474ab761",
+    "origin": "generated"
+  },
+  "sohee/english/book": {
+    "text": "Book",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "f43f02f139cac2b9297b582e5b3780d2c2dbfb7d3631a5b5667476c8658f83d1",
+    "origin": "generated"
+  },
+  "sohee/english/cup": {
+    "text": "Cup",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "f388b6009c99c48a9a4190d7ff8fd9b14512c2b153345f1b1bf4a4019395ec9e",
+    "origin": "generated"
+  },
+  "sohee/english/hat": {
+    "text": "Hat",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 328,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "91cff5c72d193b12bdf681a44aff058053cba5f5228e3811f69436447ef80f69",
+    "origin": "generated"
+  },
+  "sohee/english/key": {
+    "text": "Key",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "3e05bf392ca6cee261a67989653c8872e863ab203c3292277bdc4ec3a7b739e1",
+    "origin": "generated"
+  },
+  "sohee/english/star": {
+    "text": "Star",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "8f4ea795cd4dc4ee9b302a8e3c988cd35b0c601d5596e3277c14b7404d9ad322",
+    "origin": "generated"
+  },
+  "vivian/story/dino-hatch-0": {
+    "text": "알파벳을 찾아 공룡 알을 깨워 보자!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "e27c57b59b9bff8ac3aae498343cae62ad339f11c39328c743636711371699fb",
+    "origin": "generated"
+  },
+  "vivian/story/dino-hatch-1": {
+    "text": "알이 살짝 흔들렸어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "b71a10b602078fa52c05b0d25ba764c8865d208dc5453014ccef563e63df8cf6",
+    "origin": "generated"
+  },
+  "vivian/story/dino-hatch-2": {
+    "text": "작은 금이 생겼어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "50a7cf30e8837f58cfb5c062ecb3d6884a030c1fb4a6e17c7673477947ab6389",
+    "origin": "generated"
+  },
+  "vivian/story/dino-hatch-3": {
+    "text": "금이 점점 커졌어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "04550a0033cc36f5a02735a2041276a7073d2610993856a819fa29355e376858",
+    "origin": "generated"
+  },
+  "vivian/story/dino-hatch-4": {
+    "text": "공룡 얼굴이 보여!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "f02dd4fcd14bf034f473eaab00bd772e425c9cdb7eb59f5e2cfc69b145de58ab",
+    "origin": "generated"
+  },
+  "vivian/story/dino-hatch-5": {
+    "text": "공룡이 태어났어! 반가워!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "f3f55324ae8ffeee876299c04fe462e9422dc804898b0e4d1936d1eb4e5d236e",
+    "origin": "generated"
+  },
+  "vivian/story/zoo-0": {
+    "text": "영어를 듣고 동물 친구를 찾아 보자!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "fd0497a1d644d6b90dce0370a469b4462c56f2b4d3ec5b76502c0a2578b48141",
+    "origin": "generated"
+  },
+  "vivian/story/zoo-1": {
+    "text": "첫 친구가 왔어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "cc1c863f6c23deb5c5d88191b2fb37701f0bbf3f7e52ede8c3cd49582ef358fe",
+    "origin": "generated"
+  },
+  "vivian/story/zoo-2": {
+    "text": "두 번째 친구도 왔어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "07963fdaa641e7207708fc1c1fec3a7d6715e0c0a38c7331ede11cc914632180",
+    "origin": "generated"
+  },
+  "vivian/story/zoo-3": {
+    "text": "동물 친구들이 모이고 있어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "90bf5abf3aa65cd75607f296c249a7d68b4ad2a1cf668ad7fa8b49e15912d22a",
+    "origin": "generated"
+  },
+  "vivian/story/zoo-4": {
+    "text": "한 친구만 더 찾아 줘!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "bf6a68bc40dac78a1cc5981edcfb91b80a45b7f2c93111101d54e38fe4384e57",
+    "origin": "generated"
+  },
+  "vivian/story/zoo-5": {
+    "text": "동물원이 문을 열었어! 친구들과 인사하자!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "9053ec9a22a84374a7a53ea78a9a54a1b757859b3d7fb736a80ce3bca6343f52",
+    "origin": "generated"
+  },
+  "vivian/story/rainbow-0": {
+    "text": "영어 색깔을 듣고 하늘에 색을 선물하자!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "a23ebb2eac5f925ada54e58ae26f1397691b6735b66eec7896a0af972c8d3882",
+    "origin": "generated"
+  },
+  "vivian/story/rainbow-1": {
+    "text": "첫 번째 색이 생겼어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "6209029e31e3d21fc9ccce57b2c6226e3a6c19b3995cda215f5a1d1c912c6c1c",
+    "origin": "generated"
+  },
+  "vivian/story/rainbow-2": {
+    "text": "색깔이 하나 더 생겼어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "13b41e5b019c8838437f684b7e424ed22e6646db2ac43769513c4312b26fce79",
+    "origin": "generated"
+  },
+  "vivian/story/rainbow-3": {
+    "text": "무지개가 밝아지고 있어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "29f29169487594a7b291be5fb527312c3aa45b9f37f1c063204c71e63362fbed",
+    "origin": "generated"
+  },
+  "vivian/story/rainbow-4": {
+    "text": "거의 완성됐어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "396dd73d44961a0a8f660d5cac71a010c1c858d15193e0f162b6b4cb69cef6e6",
+    "origin": "generated"
+  },
+  "vivian/story/rainbow-5": {
+    "text": "무지개가 완성됐어! 새가 날아온다!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "189886de91749163461dcbadc83231f48647bf76da11adf0f3f051f44573eb8d",
+    "origin": "generated"
+  },
+  "vivian/story/airplane-0": {
+    "text": "영어 단어를 맞혀서 비행기를 만들어 보자!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "6a1015a39b5e4ed36e27fe3fbc26e6647513fcdfd1f76ac0af2522c0cba9e5db",
+    "origin": "generated"
+  },
+  "vivian/story/airplane-1": {
+    "text": "비행기 몸통이 완성됐어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "c3d421f55cf79ed05757ccc908c5f887dac40358a6f9bc79c1b440d61bf2bea9",
+    "origin": "generated"
+  },
+  "vivian/story/airplane-2": {
+    "text": "날개가 생겼어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "dde1fd2b0526f96afe9fd18ee7e4d75ebc0fa5474e50b3d1b075324a2c26c980",
+    "origin": "generated"
+  },
+  "vivian/story/airplane-3": {
+    "text": "꼬리가 붙었어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "0a2733c8bb5c1bd810808ceb0239f7af9397ca56c2a2b1b8ae2ec294a5d0e789",
+    "origin": "generated"
+  },
+  "vivian/story/airplane-4": {
+    "text": "조종석과 엔진이 완성됐어!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "c90d7f6aeecddfdd23097b3cedff0f312516c6d804cee4e9ff7d9c62aa6d9d09",
+    "origin": "generated"
+  },
+  "vivian/story/airplane-5": {
+    "text": "비행기 완성! 구름 위로 날아가자!",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "a858a72321ed628edf2242510554324ec186691c8e43e5756ac9f31c4280490b",
+    "origin": "generated"
+  },
+  "vivian/english/letter-a": {
+    "text": "A",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "0cd554051111c9ecff888c9bfc2246a227c388f288e5970e45fea9941b91b237",
+    "origin": "generated"
+  },
+  "vivian/english/letter-b": {
+    "text": "B",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "233b00be0f9d91a89bd892975a2f4313aa0e53ecf31e6f183c29b2c9d395217a",
+    "origin": "generated"
+  },
+  "vivian/english/letter-c": {
+    "text": "C",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "d02c451f71c228425f511658ac48a466a0e3e2cbeb731c7f1a1866a77cacb923",
+    "origin": "generated"
+  },
+  "vivian/english/letter-d": {
+    "text": "D",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "6284759c731a971032c1e578a2c71ece07d6054bb8c91d9606f64d55939c0907",
+    "origin": "generated"
+  },
+  "vivian/english/letter-e": {
+    "text": "E",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "82ea363b7b9664d06746494b84199626713176698988b0a45c0516874f3c7a66",
+    "origin": "generated"
+  },
+  "vivian/english/letter-f": {
+    "text": "F",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "1f0769e03853eea24ff5192cfde4123d93c811b386c76fec51d0ce43a2938349",
+    "origin": "generated"
+  },
+  "vivian/english/letter-g": {
+    "text": "G",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "3512d9c98f946030a50461b127edb3717cc4fd288f34f3d1af6c2763891438b7",
+    "origin": "generated"
+  },
+  "vivian/english/letter-h": {
+    "text": "H",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "a0c040af82ef730aa903cb05cb580c5d66fc1a062581d288210a041047d0bfd3",
+    "origin": "generated"
+  },
+  "vivian/english/letter-i": {
+    "text": "I",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "1d2a8a60539119741248661e31ec8235f40b03da8b824d469b3bb91d0e1e69df",
+    "origin": "generated"
+  },
+  "vivian/english/letter-j": {
+    "text": "J",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "bcde5fd2744d5fa45d50e0e658c6201c64aa409d5e98c50766a4c0cbce4c15b7",
+    "origin": "generated"
+  },
+  "vivian/english/letter-k": {
+    "text": "K",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "96e1fb3fd2d06194156c7ac17473fefcada1ca5f3368802f099fe584c40c4952",
+    "origin": "generated"
+  },
+  "vivian/english/letter-l": {
+    "text": "L",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "01fd8ce1a2e609c3e3af231365f767bc0c2a7ec08ff67f91c421be33ddf852c3",
+    "origin": "generated"
+  },
+  "vivian/english/letter-m": {
+    "text": "M",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "e1853cfdb82c1e7b2b6b39abd8d806c8757306843306e279cecee7cbe92b3929",
+    "origin": "generated"
+  },
+  "vivian/english/letter-n": {
+    "text": "N",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "a0436b63ca9ca181ece40695bd4a299e860e7da6ee4e614090ce641de89ead41",
+    "origin": "generated"
+  },
+  "vivian/english/letter-o": {
+    "text": "O",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 328,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": ".",
+      "synthesis_text": "Oh."
+    },
+    "audio_sha256": "cfa8cae3df0b7643b77a1cbff6e0b216b909c101eeb5bab5a08469c27d799758",
+    "origin": "generated"
+  },
+  "vivian/english/letter-p": {
+    "text": "P",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "26a15c5f3cee03444cc0045cfef258bffaff0d3094157a920293888c6fda6fdf",
+    "origin": "generated"
+  },
+  "vivian/english/letter-q": {
+    "text": "Q",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "71c8e1dce1ee462ce09ecc6b694dba2cfc81c6906038c69f9594fb5c8e7bb50e",
+    "origin": "generated"
+  },
+  "vivian/english/letter-r": {
+    "text": "R",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "3bcd2d6db907c30131234a091a802db7897c2cf2f14577458bcce8ded911830b",
+    "origin": "generated"
+  },
+  "vivian/english/letter-s": {
+    "text": "S",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "cc64e66e22dba10fd430692b32d5cbaa0ed3e460e47ee3366b2eb27aab0dd12b",
+    "origin": "generated"
+  },
+  "vivian/english/letter-t": {
+    "text": "T",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "01d58c276cd3005d1a765f2e5acf890cb2490899290dd92240ea6ed6ad0d1b48",
+    "origin": "generated"
+  },
+  "vivian/english/letter-u": {
+    "text": "U",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "f5d181542068c717e1b2512fa5f8e06f06abc2edb7d2e02adf52abc0e57d5798",
+    "origin": "generated"
+  },
+  "vivian/english/letter-v": {
+    "text": "V",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 328,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": ".",
+      "synthesis_text": "Vee."
+    },
+    "audio_sha256": "d52c3d970b5edacff35ba29ad13c85c93a9f6c18f574d25dd33b8fa4883bfd2c",
+    "origin": "generated"
+  },
+  "vivian/english/letter-w": {
+    "text": "W",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "8f2035ad53cb39658e3b3c19e122748fd569e0a297ecaf6d6b58c2c995beae83",
+    "origin": "generated"
+  },
+  "vivian/english/letter-x": {
+    "text": "X",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "32f99e26b30de9864279aa367fec4fba37f0c8620fb7e1665183cd955ae1edd6",
+    "origin": "generated"
+  },
+  "vivian/english/letter-y": {
+    "text": "Y",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "7a2301c6150af6cc633ddc686d9176cbcdbc69bc9e5bb4621070543df33d68cc",
+    "origin": "generated"
+  },
+  "vivian/english/letter-z": {
+    "text": "Z",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "369665334bb9a6a191ecb5877c70914af70c8fca1df369fdbd61c192adf4bfb3",
+    "origin": "generated"
+  },
+  "vivian/english/dog": {
+    "text": "Dog",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "636707113da3092f9044594826a00bc94c2dbb0fd7f17550e93c3a83f039c0c2",
+    "origin": "generated"
+  },
+  "vivian/english/cat": {
+    "text": "Cat",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "5f13affbb261e48d38f8ea2438b28f23be6bd965e95e30774e46e74fab54053e",
+    "origin": "generated"
+  },
+  "vivian/english/rabbit": {
+    "text": "Rabbit",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "aff5c7fc5b9c7a0a919ef2d368d3da59b59f9e482dc85ea2854a9b63bffd7b0b",
+    "origin": "generated"
+  },
+  "vivian/english/duck": {
+    "text": "Duck",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 328,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "68ea42a5b7eb1eb3e42e7d4db5e0552c73737e1d7564551d82f91a26c7deaefb",
+    "origin": "generated"
+  },
+  "vivian/english/bear": {
+    "text": "Bear",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "d0c0b45bac379974f8dd300be9d6d2165b58caf62144573bd7b0a677c407dced",
+    "origin": "generated"
+  },
+  "vivian/english/lion": {
+    "text": "Lion",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "35ff47d6630fdc15c15b1ba5ad3a89e4b2ab0a3cb268de155cd43f38fef57bbe",
+    "origin": "generated"
+  },
+  "vivian/english/elephant": {
+    "text": "Elephant",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "e70fe463828464964800c1d9c8402522a85482e2090788fe12376a9c5747b2e4",
+    "origin": "generated"
+  },
+  "vivian/english/monkey": {
+    "text": "Monkey",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "9819b615baafe3622e51fcd66717150def3758d602633e93be955bfd342485f6",
+    "origin": "generated"
+  },
+  "vivian/english/red": {
+    "text": "Red",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "06c4ba5be19df870eb314f166f7c3a2ca5bb668fe02f758b46ea5543d46d5ad0",
+    "origin": "generated"
+  },
+  "vivian/english/yellow": {
+    "text": "Yellow",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "be7e19b5defd8dc4a5520d4a6ddd604fa88f03cc352a624789af61e646cbf9b8",
+    "origin": "generated"
+  },
+  "vivian/english/blue": {
+    "text": "Blue",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "b02137fe16f039b2db11d4f9ba7171f834d6512d023a836fe8e936953ed991c3",
+    "origin": "generated"
+  },
+  "vivian/english/green": {
+    "text": "Green",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "cdcbf282da54ad47d88ef005b24be8e6c596fa015e1c7e2355ceeefc8c6ee152",
+    "origin": "generated"
+  },
+  "vivian/english/orange": {
+    "text": "Orange",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "64b03b8317e01f32943ed5448ef86169df75b8ffdd66da6251f7e37d08cae7a2",
+    "origin": "generated"
+  },
+  "vivian/english/purple": {
+    "text": "Purple",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "70fbda6091b877477dd8de48355e901773524d97e39d6ed8a32a300a54854cae",
+    "origin": "generated"
+  },
+  "vivian/english/pink": {
+    "text": "Pink",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "e8a57600b0aa4214468ccf963dd55ed45ebdb0b48a49d8a97ceba91aa8b4e78a",
+    "origin": "generated"
+  },
+  "vivian/english/apple": {
+    "text": "Apple",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 328,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "14bbc0a82396b1fad2fc2b2516f0d9ff6153f31c2c153aadc6f0a786d88572a8",
+    "origin": "generated"
+  },
+  "vivian/english/banana": {
+    "text": "Banana",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "32ba2e335734d402f92dff85edda1e6022db22b41418abde5fffb95016cf687b",
+    "origin": "generated"
+  },
+  "vivian/english/ball": {
+    "text": "Ball",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "4b2d042d55d104316c41605653a4bc242320362459c1a2d5ede917940039e262",
+    "origin": "generated"
+  },
+  "vivian/english/car": {
+    "text": "Car",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "04ae30e3cdc0e81a86f9a3cca1665c8e3700086c6e9ff7207fad92181f71142c",
+    "origin": "generated"
+  },
+  "vivian/english/bus": {
+    "text": "Bus",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "0a68239f565e232de6f111587fd4fe89e1dc04f2a318e97b58d429601fdf78d2",
+    "origin": "generated"
+  },
+  "vivian/english/book": {
+    "text": "Book",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "75ab83902c534c6c6c9dff168ca5380be2b91c2b81fb486892d7dfcc04d987e5",
+    "origin": "generated"
+  },
+  "vivian/english/cup": {
+    "text": "Cup",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "9f3100b1282386d660d201f85e0f385676f284672a5be3820ff35a28075e5f95",
+    "origin": "generated"
+  },
+  "vivian/english/hat": {
+    "text": "Hat",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "d09182e40b8612e047dda141e4d6620ca9f5909951c978f5bd0ee226314adef7",
+    "origin": "generated"
+  },
+  "vivian/english/key": {
+    "text": "Key",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "dd68a9accda377fd0cf2430aa5d610a521ee6033f1aef5f802346d79b110256b",
+    "origin": "generated"
+  },
+  "vivian/english/star": {
+    "text": "Star",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "en",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "73da4b5333c25bdbe263fa0ac7dd6dd06e861d56306c198131f48188906bfe65",
+    "origin": "generated"
   }
 }

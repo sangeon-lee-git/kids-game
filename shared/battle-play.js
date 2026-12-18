@@ -28,6 +28,7 @@
   settings.setAttribute('aria-labelledby', 'settingsTitle');
   settings.innerHTML = '<h2 id="settingsTitle">보호자 설정</h2><label>목소리<select id="voiceSelect"><option value="sohee">소희 · 밝은 목소리</option><option value="vivian">Vivian · 경쾌한 목소리</option><option value="device">기기 한국어 음성</option></select></label><button class="small" id="voicePreview">목소리 미리 듣기</button><label>액션 연출<select id="motionSelect"><option value="strong">박진감 있게</option><option value="gentle">부드럽게</option></select></label><p>틀려도 감점은 없어요. 같은 단계에서 두 번 틀리면 정답에 테두리가 생겨요.</p><button class="primary" id="apply">적용하고 새로 시작</button><button class="small" id="settingsClose">돌아가기</button>';
   document.body.append(result, settings);
+  activity.addSettings?.(settings);
   const story = game.reward ? StoryRewards.create(game.reward, hero) : null;
   if (story) {
     document.body.classList.add('story-mode');
@@ -62,6 +63,7 @@
   function lockChoices(locked) {
     for (const button of at('choices').querySelectorAll('button')) button.disabled = locked;
     for (const button of at('board').querySelectorAll('button')) button.disabled = locked;
+    for (const button of at('choiceAudio')?.querySelectorAll('button') || []) button.disabled = locked;
   }
   function combat(guard) {
     clearEffects();
@@ -118,9 +120,9 @@
     at('dots').setAttribute('aria-label', '맞힌 문제 ' + completed + '개, 전체 5개');
   }
   function speak() { if (activeVoice) Park.narrate([activeVoice]); }
-  function question(text, key) {
+  function question(text, key, group = 'battle', words = text) {
     at('question').textContent = text;
-    activeVoice = [key, text, 'battle'];
+    activeVoice = [key, words, group];
   }
   function wrong() {
     if (phase !== 'playing') return;
@@ -130,8 +132,11 @@
     lockChoices(true);
     combat(true);
     at('feedback').textContent = story ? (mistakes >= 2 ? '반짝이는 테두리를 살펴봐!' : '괜찮아, 다시 골라 봐.') : mistakes >= 2 ? '반짝 방패! 테두리가 반짝이는 답을 살펴봐.' : '반짝 방패! 괜찮아, 다시 골라 봐.';
-    Park.narrate([['retry', '천천히 다시 해 보자.']]);
-    if (mistakes >= 2) [...at('choices').children].find(b => b.dataset.key === String(correctKey))?.classList.add('hint');
+    Park.narrate([['retry', '천천히 다시 해 보자.'], ...(activeVoice?.[2] === 'english' ? [activeVoice] : [])]);
+    if (mistakes >= 2) {
+      [...at('choices').children].find(b => b.dataset.key === String(correctKey))?.classList.add('hint');
+      activity.revealHint?.(deck[round], at('board'));
+    }
     later(() => {
       clearEffects(); setPhase('playing'); lockChoices(false);
       if (!settings.open && focusTarget?.isConnected) focusTarget.focus({ preventScroll: true });
@@ -147,7 +152,8 @@
     if (story) {
       story.update(completed, activity.storyDetail?.(deck[round]));
       at('feedback').textContent = story.theme.lines[completed];
-      Park.narrate([story.voice(completed)]);
+      activity.reveal?.(deck[round], at('board'));
+      Park.narrate([...(activeVoice?.[2] === 'english' ? [activeVoice] : []), story.voice(completed)]);
       setPhase('between');
       at('next').textContent = completed === 5 ? story.theme.resultButton : '다음 문제 →';
       at('next').hidden = false;
@@ -172,7 +178,9 @@
     mistakes = 0;
     at('choices').replaceChildren();
     at('choices').style.setProperty('--choice-count', options.length);
-    for (const option of shuffle ? Park.shuffled(options) : options) {
+    const arranged = shuffle ? Park.shuffled(options) : options;
+    at('choiceAudio')?.remove();
+    for (const option of arranged) {
       const button = el('button', 'choice');
       button.type = 'button';
       button.dataset.key = option.key;
@@ -194,6 +202,19 @@
       };
       at('choices').append(button);
     }
+    if (arranged.some(option => option.listen)) {
+      const audioRow = el('div', 'english-choice-audio');
+      audioRow.id = 'choiceAudio';
+      audioRow.style.setProperty('--choice-count', arranged.length);
+      for (const option of arranged) {
+        const audio = el('button', 'small', '🔊 듣기');
+        audio.type = 'button';
+        audio.setAttribute('aria-label', option.label + ' 발음 듣기');
+        audio.onclick = () => { if (phase === 'playing' && thisStep === step && !settings.open) Park.narrate([option.listen]); };
+        audioRow.append(audio);
+      }
+      at('choices').after(audioRow);
+    }
   }
   function render() {
     clearEffects();
@@ -206,7 +227,7 @@
     at('bubble').textContent = '준비됐니? 함께 마법을 써 보자!';
     const q = deck[round];
     at('board').dataset.question = q.id;
-    question(q.prompt, q.voice);
+    question(q.prompt, q.voice, q.voiceGroup, q.voiceText);
     activity.show(q, { board: at('board'), el, choices, win, question, feedback: at('feedback'),
       picture: (markup, label, className = 'picture-card') => {
         const card = el('div', className);
@@ -244,7 +265,10 @@
   function finish() {
     setPhase('result');
     Park.write('clear.' + game.id, '1');
-    at('learned').replaceChildren(...deck.map(q => el('span', 'learned-item', q.label)));
+    at('learned').replaceChildren(...deck.map(q => {
+      if (!activity.review) return el('span', 'learned-item', q.label);
+      return activity.review(q, el);
+    }));
     if (story) { result.querySelector('h2').after(story.result()); story.root.hidden = true; }
     result.showModal();
     at('resultTitle').focus();
@@ -259,10 +283,14 @@
   result.addEventListener('cancel', e => e.preventDefault());
   at('listen').onclick = speak;
   Park.soundButton(at('sound'), speak);
+  at('sound').addEventListener('click', () => {
+    if (phase === 'playing' || phase === 'defending') activity.refreshPrompt?.(deck[round], at('board'));
+  });
   at('settings').onclick = () => {
     Park.hush();
     at('voiceSelect').value = Park.voiceChoice();
     at('motionSelect').value = Park.read('battle.motion') === 'gentle' ? 'gentle' : 'strong';
+    activity.openSettings?.(settings);
     settings.showModal();
   };
   at('voicePreview').onclick = () => Park.narrate([activeVoice || ['count', '별이 몇 개인지 세어 봐.']], { voice: at('voiceSelect').value, preview: true });
@@ -271,6 +299,7 @@
   at('apply').onclick = () => {
     Park.write('voice', at('voiceSelect').value);
     Park.write('battle.motion', at('motionSelect').value);
+    activity.applySettings?.(settings);
     start();
   };
   window.addEventListener('pagehide', () => { clearEffects(); Park.hush(); });

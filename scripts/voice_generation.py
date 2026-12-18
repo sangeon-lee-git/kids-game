@@ -19,6 +19,15 @@ def load_inputs(root):
 def digest(file):
     return hashlib.sha256(file.read_bytes()).hexdigest()
 
+def settings_for(settings, key, speaker=None, root=None):
+    if key.startswith('english/'):
+        english = {**settings, 'language': 'en', 'max_tokens': 48, 'terminal_punctuation': '.', 'style': 'Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.'}
+        file = root / 'config/english-pronunciation.json' if root else None
+        if speaker and file and file.exists():
+            english.update(json.loads(file.read_text(encoding='utf-8')).get(speaker + '/' + key, {}))
+        return english
+    return settings
+
 def pending(root, lines, settings, records, group=None):
     result = []
     for speaker in settings['speakers']:
@@ -27,7 +36,7 @@ def pending(root, lines, settings, records, group=None):
                 continue
             file = root / 'shared/voice' / speaker / (key + '.ogg')
             old = records.get(speaker + '/' + key, {})
-            if (old.get('text') != text or old.get('settings') != settings or
+            if (old.get('text') != text or old.get('settings') != settings_for(settings, key, speaker, root) or
                     not file.exists() or old.get('audio_sha256') != digest(file)):
                 result.append((speaker, key, text))
     return result
@@ -39,18 +48,19 @@ def generate(root, engine, model, ffmpeg, group=None):
     work_root = root / '.tmp/voices'
     work_root.mkdir(parents=True, exist_ok=True)
     for speaker, key, text in pending(root, lines, settings, records, group):
+        line_settings = settings_for(settings, key, speaker, root)
         with tempfile.TemporaryDirectory(dir=work_root) as directory:
             work = Path(directory)
             requests, waves = work / 'requests', work / 'waves'
             requests.mkdir()
             waves.mkdir()
-            (requests / 'line.txt').write_text(text, encoding='utf-8')
+            (requests / 'line.txt').write_text(line_settings.get('synthesis_text', text + line_settings.get('terminal_punctuation', '')), encoding='utf-8')
             command = [str(engine), '--task', 'tts', '--family', 'qwen3_tts',
                        '--backend', 'cpu', '--threads', '4', '--model', str(model),
                        '--batch-text-dir', str(requests), '--out-dir', str(waves),
-                       '--language', settings['language'], '--seed', str(settings['seed']),
+                       '--language', line_settings['language'], '--seed', str(line_settings['seed']),
                        '--request-option', 'voice_id=' + speaker,
-                       '--instruct', settings['style'], '--max-tokens', str(settings['max_tokens'])]
+                       '--instruct', line_settings['style'], '--max-tokens', str(line_settings['max_tokens'])]
             subprocess.run(command, check=True, timeout=1200, stdout=subprocess.DEVNULL)
             preset = settings['speakers'][speaker]
             encoding = settings['encoding']
@@ -70,7 +80,7 @@ def generate(root, engine, model, ffmpeg, group=None):
             destination.parent.mkdir(parents=True, exist_ok=True)
             output.replace(destination)
             records[speaker + '/' + key] = {
-                'text': text, 'settings': settings, 'audio_sha256': digest(destination),
+                'text': text, 'settings': line_settings, 'audio_sha256': digest(destination),
                 'origin': 'generated'
             }
             temporary = root / 'config/voice-recordings.json.tmp'

@@ -26,7 +26,7 @@ function readCatalog(root = ROOT) {
     for (const key of ['name', 'description', 'skill', 'art']) assert.ok(typeof game[key] === 'string' && game[key].trim(), `${game.id}: missing ${key}`);
     assert.ok(Object.hasOwn(drivers, game.engine), `${game.id}: unknown engine ${game.engine}`);
     if (game.reward) {
-      assert.ok(['robot', 'puzzle', 'train', 'rescue', 'forest', 'book', 'friends', 'balloon', 'spaceship', 'rocket', 'theater', 'animation', 'garden', 'safari', 'repair', 'picnic'].includes(game.reward), `${game.id}: unsupported reward ${game.reward}`);
+      assert.ok(['robot', 'puzzle', 'train', 'rescue', 'forest', 'book', 'friends', 'balloon', 'spaceship', 'rocket', 'theater', 'animation', 'garden', 'safari', 'repair', 'picnic', 'dino-hatch', 'zoo', 'rainbow', 'airplane'].includes(game.reward), `${game.id}: unsupported reward ${game.reward}`);
       assert.ok(['battle', 'lesson', 'hangul-battle', 'hangul-pairs'].includes(game.engine), `${game.id}: unsupported story engine`);
     }
     assert.ok(drivers[game.engine].includes(game.test?.driver), `${game.id}: unsupported test driver ${game.test?.driver}`);

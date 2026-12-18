@@ -60,7 +60,27 @@ const StoryScenes = (() => {
     }).join('');
     return hill+clouds+part(1,'<path d="M170 150H430L490 208H110Z" fill="#efb2aa"/><path d="M155 169H449m-317 20h337m-254-39-12 58m95-58v58m90-58 12 58" stroke="#fff1d8" stroke-width="5"/>')+part(2,icon(251,183,'🥪',38))+part(3,icon(342,186,'🧺',45)+icon(343,157,'🍎',24))+part(4,icon(390,180,'🧃',38))+part(5,heroImage(hero,138,86,65)+animal(452,136,'#f7e6c6',true)+icon(290,140,'♫',26))+items;
   }
-  const scenes = {forest,book,friends,balloon,spaceship,rocket,theater,animation,garden,safari,repair,picnic};
+  function dinoHatch() {
+    const egg = '<ellipse cx="300" cy="119" rx="58" ry="72" fill="#ffefd0" stroke="#c4a77f" stroke-width="4"/><ellipse cx="275" cy="93" rx="12" ry="15" fill="#dbb3aa"/><ellipse cx="323" cy="138" rx="15" ry="12" fill="#dbb3aa"/>';
+    const dino = '<path d="M247 160q-30-2-44-22 7 37 49 42" fill="#7bbf91"/><ellipse cx="298" cy="154" rx="60" ry="44" fill="#92cfa2"/><path d="M293 120 305 72q7-23 31-23l28 5q22 9 15 29-8 18-36 14l-8 45" fill="#92cfa2"/><ellipse cx="344" cy="66" rx="5" ry="6" fill="#405b4a"/><circle cx="365" cy="78" r="3" fill="#405b4a"/><path d="M345 87q12 5 24-1" fill="none" stroke="#405b4a" stroke-width="3"/><ellipse cx="267" cy="193" rx="20" ry="10" fill="#659f7e"/><ellipse cx="329" cy="193" rx="20" ry="10" fill="#659f7e"/><path d="m246 117-8-18 25 9m12-13 2-19 14 19" fill="#f0b781"/>';
+    return hill+clouds+'<ellipse cx="300" cy="187" rx="115" ry="18" fill="#d9b485"/><g class="dino-egg">'+egg+part(2,'<path d="M260 69 285 90 275 105 310 122" stroke="#886b5b" stroke-width="4" fill="none"/>')+part(3,'<path d="M310 122l22-22 15 15 13-21M310 122l-10 24 35 14" stroke="#886b5b" stroke-width="4" fill="none"/>')+'</g>'+part(4,'<g class="dino-peek"><ellipse cx="300" cy="91" rx="39" ry="35" fill="#92cfa2"/><circle cx="289" cy="79" r="4" fill="#405b4a"/><circle cx="316" cy="79" r="4" fill="#405b4a"/><path d="M290 99q12 7 26 0" stroke="#405b4a" stroke-width="3" fill="none"/></g>')+part(5,`<g class="dino-born">${dino}<path d="M218 180l22-11 21 19m78-8 22-15 24 14" stroke="#fff0d5" stroke-width="9" fill="none"/></g>`);
+  }
+  function zoo(hero) {
+    const enclosures=Array.from({length:5},(_,i)=>{
+      const x=72+i*114;
+      return `<rect x="${x-48}" y="80" width="96" height="112" rx="15" fill="#f6e7b2" stroke="#b89b75" stroke-width="3"/>`+part(i+1,`<text data-detail-icon="${i}" x="${x}" y="139" text-anchor="middle" font-size="46">🐾</text><text data-detail-label="${i}" x="${x}" y="168" text-anchor="middle" font-size="15" fill="#514960"></text>`);
+    }).join('');
+    return hill+clouds+'<path d="M28 65 55 22H545L572 65Z" fill="#e5a9a2"/><rect x="35" y="55" width="530" height="12" fill="#ac987a"/>'+text(300,52,'ZOO',24)+enclosures+part(5,`<g class="zoo-finale">${heroImage(hero,270,140,46)}${icon(551,43,'♫',24)}</g>`);
+  }
+  function rainbow() {
+    const colors=['#e96a66','#eea961','#f5d875','#72b98a','#6ba0da','#ae89ce','#9673c9'];
+    const arcs=colors.map((color,i)=>part(Math.min(i+1,5),`<path d="M${150+i*18} 179a${150-i*18} ${150-i*18} 0 0 1 ${300-i*36} 0" fill="none" stroke="${color}" stroke-width="17"/>`)).join('');
+    return hill+clouds+arcs+part(5,'<g class="rainbow-bird">'+icon(510,76,'🐦',42)+'</g>');
+  }
+  function airplane(hero) {
+    return hill+clouds+'<g class="airplane-flight">'+part(1,'<path d="M110 138Q128 107 190 106H451Q484 110 489 138Q475 159 435 159H174Q124 159 110 138Z" fill="#fff1d7" stroke="#8a9ab0" stroke-width="4"/>')+part(2,'<path d="M260 128 365 71 387 85 324 139 393 194 365 202 248 153Z" fill="#87badb" stroke="#6c98b7" stroke-width="3"/>')+part(3,'<path d="M416 105 447 51 469 56 484 126" fill="#e9a1a0" stroke="#b87f86" stroke-width="3"/>')+part(4,'<path d="M138 137q8-20 42-20h21v20Z" fill="#8ed1df"/>'+[240,279,318,357].map(x=>`<circle cx="${x}" cy="129" r="8" fill="#90cbda"/>`).join('')+'<rect x="308" y="153" width="76" height="23" rx="11" fill="#e5ac7b" stroke="#b89270" stroke-width="3"/>')+part(5,heroImage(hero,153,101,30))+'</g>'+part(5,'<path d="M478 152q35 6 91-4m-71 20 51 6" stroke="#fff" stroke-width="7" stroke-linecap="round"/>');
+  }
+  const scenes = {forest,book,friends,balloon,spaceship,rocket,theater,animation,garden,safari,repair,picnic,'dino-hatch':dinoHatch,zoo,rainbow,airplane};
   function render(kind,hero,total) {
     const content = kind==='friends'?friends(total):scenes[kind](hero);
     return `<svg viewBox="0 0 600 220" aria-hidden="true" focusable="false"><rect width="600" height="220" rx="20" fill="#cceaf0"/>${content}</svg>`;

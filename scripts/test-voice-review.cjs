@@ -83,6 +83,13 @@ const storage = 'kids-park.voice-review.v1';
     await page.waitForFunction(() => window.reviewAudio[0]?.currentTime > 0);
     await page.click('#stop');
     assert.equal(await sohee.locator('select').inputValue(), 'ok');
+    await page.selectOption('#group', 'english');
+    const english = page.locator('.clip[data-key="english/dog"]');
+    for (const speaker of ['sohee', 'vivian']) {
+      await english.locator(`[data-speaker="${speaker}"] button`).click();
+      await page.waitForFunction(() => window.reviewAudio.at(-1)?.currentTime > 0);
+      await page.click('#stop');
+    }
     for (const width of [320, 390, 1024]) {
       await page.setViewportSize({ width, height: 844 });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'no horizontal overflow at ' + width);

@@ -16,7 +16,7 @@ const ActivityValidation = (() => {
       ids.add(question.id);
       for (const field of ['prompt', 'label', 'voice']) requireValue(typeof question[field] === 'string' && question[field].trim(), question.id + ': ' + field + ' 누락');
       requireValue(question.answer !== undefined && question.answer !== null, question.id + ': 정답 누락');
-      voice(question.voice, 'battle');
+      voice(question.voice, question.voiceGroup || 'battle');
     }
   }
   function choices(options, answer) {

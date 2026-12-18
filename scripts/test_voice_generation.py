@@ -7,6 +7,15 @@ from unittest.mock import patch
 import voice_generation as voice
 
 class GenerationTests(unittest.TestCase):
+    def test_english_settings_preserve_korean_recordings(self):
+        settings = {'language': 'ko', 'max_tokens': 220, 'style': 'Korean prompt'}
+        self.assertEqual(voice.settings_for(settings, 'story/robot-1'), settings)
+        english = voice.settings_for(settings, 'english/letter-a')
+        self.assertEqual(english['language'], 'en')
+        self.assertEqual(english['max_tokens'], 48)
+        self.assertEqual(english['terminal_punctuation'], '.')
+        self.assertEqual(settings['language'], 'ko')
+
     def test_changes_and_failed_generation_preserve_recording(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

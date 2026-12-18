@@ -26,7 +26,10 @@ for speaker in ('sohee', 'vivian'):
         rms = math.sqrt(sum(v * v for v in pcm) / len(pcm)) / 32768
         peak = max(abs(v) for v in pcm) / 32768
         clipped = sum(abs(v) >= 32760 for v in pcm)
-        assert 0.5 < seconds < 20, (file, seconds)
+        if args.group == 'english':
+            assert 0.3 < seconds < 4.5, (file, seconds)
+        else:
+            assert 0.5 < seconds < 20, (file, seconds)
         assert 0.008 < rms < 0.3, (file, rms)
         assert clipped == 0, (file, clipped)
         report.append({'speaker': speaker, 'key': file.stem, 'seconds': round(seconds, 2),

@@ -74,22 +74,23 @@ const Park = (() => {
           return;
         }
         const u = new SpeechSynthesisUtterance(SoheeLines[path] || words);
-        u.lang = 'ko-KR';
+        const english = group === 'english';
+        u.lang = english ? 'en-US' : 'ko-KR';
         u.rate = 0.96;
-        const korean = window.speechSynthesis
+        const voices = window.speechSynthesis
           .getVoices()
-          .filter((v) => /^ko(?:-|$)/i.test(v.lang));
+          .filter((v) => (english ? /^en(?:-|$)/i : /^ko(?:-|$)/i).test(v.lang));
         // Some devices have no Korean voice, including during voice loading.
         // The saved recording is immediately usable instead of silent speech.
-        if (!korean.length && onError) {
+        if (!voices.length && onError) {
           onError();
           return;
         }
         u.voice =
-          korean.find((v) =>
+          voices.find((v) => (!english || /^en-US$/i.test(v.lang)) &&
             /Natural|Neural|Premium|Enhanced|SunHi|Google/i.test(v.name)
           ) ||
-          korean[0] ||
+          (english && voices.find(v => /^en-US$/i.test(v.lang))) || voices[0] ||
           null;
         u.onend = () => play(i + 1);
         if (onError)

@@ -53,6 +53,7 @@ function checkSite(root = ROOT) {
   }
   let voices = 0;
   const voiceSettings = JSON.parse(read('config/voice-generation.json'));
+  const englishPronunciation = JSON.parse(read('config/english-pronunciation.json'));
   const recordings = JSON.parse(read('config/voice-recordings.json'));
   for (const speaker of ['sohee', 'vivian']) for (const [key, words] of lines) {
     assert.match(key, /^[a-z0-9-]+\/[a-z0-9-]+$/);
@@ -64,7 +65,8 @@ function checkSite(root = ROOT) {
     const recording = recordings[speaker + '/' + key];
     assert.ok(recording, 'Missing recording history: ' + speaker + '/' + key);
     assert.equal(recording.text, words, 'Narration script changed: ' + key);
-    assert.deepEqual(recording.settings, voiceSettings, 'Narration settings changed: ' + key);
+    const expected = key.startsWith('english/') ? { ...voiceSettings, language: 'en', max_tokens: 48, terminal_punctuation: '.', style: 'Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.', ...englishPronunciation[speaker + '/' + key] } : voiceSettings;
+    assert.deepEqual(recording.settings, expected, 'Narration settings changed: ' + key);
     assert.equal(recording.audio_sha256, crypto.createHash('sha256').update(bytes).digest('hex'), 'Recording changed: ' + key);
     voices++;
   }
