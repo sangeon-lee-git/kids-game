@@ -16,6 +16,8 @@ const animals = [
   voice: [key, text],
 }));
 const activity = {
+  reviewLabel: q => q.icon + ' ' + q.label,
+  storyDetail: q => ({ label: q.label, icon: q.icon }),
   question: '힌트를 보고 누구인지 찾아봐.',
   voice: 'clues',
   deck: () => Park.shuffled(animals),

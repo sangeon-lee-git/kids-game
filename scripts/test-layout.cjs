@@ -35,16 +35,11 @@ const games = catalog.games.map(game => [game.area, game.id]);
       const key = await answer(page);
       await page.locator('#choices button').evaluateAll((buttons,key) => buttons.find(b => b.dataset.key === key).click(), key);
       await page.waitForTimeout(370);
-      const contact = await page.evaluate(() => {
-        const hero = document.getElementById('hero').getBoundingClientRect();
-        const rival = document.getElementById('rival').getBoundingClientRect();
-        const effect = document.getElementById('impact').getBoundingClientRect();
-        return { gap: rival.left - hero.right, effectY: effect.top + effect.height / 2, rivalY: rival.top + rival.height / 2 };
-      });
-      assert.ok(Math.abs(contact.effectY - contact.rivalY) < 80, 'impact follows character height');
-      assert.ok(contact.gap < 80 && contact.gap > -220, 'rush stays near rival');
+      const illustration = await page.locator('.story-art').boundingBox();
+      assert.ok(illustration.width > 250 && illustration.x >= 0 && illustration.x + illustration.width <= width, 'story fits viewport');
+      assert.equal(await page.locator('.story-reward').getAttribute('data-stage'), '1');
       await page.screenshot({ path: path.join(folder, `attack-${width}.png`), fullPage: true });
     }
-    console.log(`Layout checks passed: ${games.length} games at 320, 390, 768 and 1280px; attack placement at two sizes.`);
+    console.log(`Layout checks passed: ${games.length} games at 320, 390, 768 and 1280px; animated story placement at two sizes.`);
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

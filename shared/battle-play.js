@@ -145,7 +145,7 @@
     meter();
     combat(false);
     if (story) {
-      story.update(completed);
+      story.update(completed, activity.storyDetail?.(deck[round]));
       at('feedback').textContent = story.theme.lines[completed];
       Park.narrate([story.voice(completed)]);
       setPhase('between');

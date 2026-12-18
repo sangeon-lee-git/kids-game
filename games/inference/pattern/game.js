@@ -9,6 +9,7 @@ const flowers = {
   '🌼': '들꽃',
 };
 const activity = {
+  reviewLabel: q => [...q.row, q.answer].join(' '),
   question: '다음에는 무엇이 올까?',
   voice: 'pattern',
   deck() {

@@ -19,7 +19,7 @@ function buildGames({ root = ROOT, check = false } = {}) {
     const template = fs.readFileSync(path.join(root, 'templates/games', game.engine + '.html'), 'utf8');
     const css = [...engine.css, 'countdown', 'home-nav'];
     const scripts = ['voice/sohee/lines', 'characters/catalog', 'game-catalog', 'park', 'activity-validation', 'home-nav', 'countdown', ...engine.scripts];
-    if (game.reward) { css.push('story-rewards'); scripts.push('story-rewards-data', 'story-rewards'); }
+    if (game.reward) { css.push('story-rewards'); scripts.push('story-rewards-data', 'story-scenes', 'story-rewards'); }
     const styles = css.map(name => `    <link rel="stylesheet" href="../../../shared/${name}.css?v=authoring1">`).join('\n');
     const script = name => `    <script defer src="../../../shared/${name}.js?v=authoring1"></script>`;
     const javascript = [...scripts.map(script), '    <script defer src="game.js"></script>', ...engine.end.map(script), script('pwa')].join('\n');

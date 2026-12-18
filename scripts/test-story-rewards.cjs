@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createServer, ROOT } = require('./serve.cjs');
 const { catalog, battleAnswer, resultSelector } = require('./lib/browser-games.cjs');
-const games = catalog.games.filter(game => game.reward);
+const games = catalog.games.filter(game => game.reward && ['battle','lesson'].includes(game.engine));
 const artState = page => page.locator('.story-reward:not(.story-finale) .story-art').evaluate(node => [...node.querySelectorAll('g')].map(g => [getComputedStyle(g).opacity, getComputedStyle(g).transform]));
 async function ready(page, game) {
   await page.waitForFunction(() => !ParkCountdown.showing);
@@ -74,6 +74,9 @@ async function clickKey(page, game, key, duplicate = false) {
       const result = page.locator(resultSelector(game));
       assert.equal(await result.locator('.story-finale[data-stage="5"]').count(), 1);
       assert.equal(await result.locator('.result-stars,.victory-stars').count(), 0);
+      if (['count', 'pattern', 'detective', 'basket'].includes(game.id)) {
+        assert.equal(await result.locator('.story-learned li').count(), 5);
+      }
       assert.equal(await page.evaluate(id => Park.read('clear.' + id), game.id), '1');
       assert.ok(!(await result.textContent()).includes('별 다섯'));
       assert.equal(await page.evaluate(() => window.storySpoken.some(line => ['right', 'win'].includes(line[0]))), false, 'no star reward narration');

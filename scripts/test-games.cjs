@@ -5,7 +5,7 @@ const path = require('node:path');
 const { createServer, ROOT } = require('./serve.cjs');
 const { catalog, battleAnswer } = require('./lib/browser-games.cjs');
 const { areaCount } = require('./lib/catalog.cjs');
-const games = catalog.games.filter(game => game.engine === 'battle' && !game.reward && game.test.driver !== 'custom').map(game => [game.area, game.id]);
+const games = catalog.games.filter(game => game.engine === 'battle' && game.test.driver !== 'custom').map(game => [game.area, game.id]);
 const output = path.join(ROOT, '.tmp/screenshots');
 fs.mkdirSync(output, { recursive: true });
 let checks = 0;
@@ -37,15 +37,15 @@ async function complete(page, id, mistakes = true) {
     if (round === 0 && mistakes) await wrongTwice(page, key);
     await clickAnswer(page, key);
     if (catalog.games.find(game => game.id === id).test.driver === 'battle-steps') {
-      check(await page.locator('#rivalMeter').getAttribute('aria-valuenow') === String((5 - round) * 20), 'first letter never attacks');
+      check(await page.locator('#rivalMeter').getAttribute('aria-valuenow') === String((5 - round) * 20), 'first letter never completes the word');
       check(await page.locator('.word-slot.filled').count() === 1, 'one letter fills one slot');
       key = await answer(page);
       if (round === 0 && mistakes) await wrongTwice(page, key);
       await clickAnswer(page, key);
     }
-    if (round === 4) check((await page.locator('#combatLabel').textContent()).includes('필살'), 'fifth hit is finisher');
+    check(await page.locator('.story-reward:not(.story-finale)').getAttribute('data-stage') === String(round + 1), 'each complete answer advances the story once');
     await page.waitForSelector('body[data-phase="between"]');
-    check(await page.locator('#rivalMeter').getAttribute('aria-valuenow') === String((4 - round) * 20), 'one attack per correct question');
+    check(await page.locator('#rivalMeter').getAttribute('aria-valuenow') === String((4 - round) * 20), 'one completed question per correct answer');
     await page.click('#next');
   }
   await page.waitForSelector('#battleResult[open]');
@@ -74,7 +74,7 @@ if (require.main === module) (async () => {
         const star = page.locator('.count-star button').first();
         await star.click(); await star.click();
         check(await page.locator('.count-star.counted').count() === 1, 'stars count once');
-        check(await page.locator('#rivalMeter').getAttribute('aria-valuenow') === '100', 'counting alone does not attack');
+        check(await page.locator('#rivalMeter').getAttribute('aria-valuenow') === '100', 'counting alone does not finish a question');
       }
       await complete(page, id);
       check((await page.locator('.result-hero').getAttribute('src')).includes(hero), 'result hero');
@@ -113,12 +113,12 @@ if (require.main === module) (async () => {
     await playing(actionPage);
     const key = await answer(actionPage);
     await clickAnswer(actionPage, key);
-    check(await actionPage.locator('#hero').evaluate(e => e.classList.contains('attack')), 'full action attacks');
+    check(await actionPage.locator('.story-reward').getAttribute('data-stage') === '1', 'full motion advances the balloon');
     await actionPage.screenshot({ path: path.join(output, 'attack-desktop.png') });
     await actionPage.click('#settings');
     await actionPage.click('#apply');
     await playing(actionPage);
-    check(await actionPage.locator('#rivalMeter').getAttribute('aria-valuenow') === '100', 'settings during attack clears old timers');
+    check(await actionPage.locator('#rivalMeter').getAttribute('aria-valuenow') === '100', 'settings during story transition clears old timers');
     await complete(actionPage, 'more-less', true);
     await action.close();
     console.log(`Gameplay checks passed: ${checks}. Screenshots: ${output}`);

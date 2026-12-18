@@ -4,6 +4,23 @@ const hero = Park.characters[Park.hero];
 const isBattle = document.body.dataset.game === 'battle';
 const characterName = () => hero.name;
 const shuffle = Park.shuffled;
+let hangulStory;
+function resetStory(total = 5) {
+  hangulStory?.root.remove();
+  document.querySelectorAll('.story-finale,.victory-stars').forEach(node => node.remove());
+  const game = Park.games.find(game => game.id === document.body.dataset.game);
+  hangulStory = StoryRewards.create(game.reward, hero, { total });
+  document.body.classList.add('story-mode');
+  $(isBattle ? 'battleLesson' : 'memoryPanel').before(hangulStory.root);
+}
+function storySpeech(value) {
+  if (sound) Park.narrate([hangulStory.voice(value)]);
+}
+function storyResult() {
+  hangulStory.root.hidden = true;
+  $('resultTitle').after(hangulStory.result());
+  $('resultTitle').textContent = hangulStory.theme.end;
+}
 let mode = 'match',
   optionCount = 3,
   round = 1,
@@ -78,7 +95,7 @@ function launch(action) {
   $('parent').hidden = true;
   $('result').hidden = true;
   lockScene();
-  ParkCountdown.show(isBattle ? 'MAGIC ARENA' : 'LETTER PAIRS', () => {
+  ParkCountdown.show(isBattle ? '숲에 불빛을 밝혀요' : '동물 친구의 짝꿍 찾기', () => {
     action();
     const scene = $(isBattle ? 'arena' : 'memoryGrid');
     const effect = isBattle ? 'arrival' : 'dealing';

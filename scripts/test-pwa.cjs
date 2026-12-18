@@ -55,8 +55,10 @@ const games = catalog.games;
     }
     check(await page.evaluate(async () => {
       for (const speaker of ['sohee','vivian']) {
-        const response = await fetch(Park.url('shared/voice/' + speaker + '/battle/story-balloon.ogg?v=voices3'));
-        if (!response.ok || (await response.arrayBuffer()).byteLength < 1000) return false;
+        for (const key of ['battle/story-balloon', ...Park.games.map(game => game.reward).filter(Boolean).map(kind => 'story/' + kind + '-5')]) {
+          const response = await fetch(Park.url('shared/voice/' + speaker + '/' + key + '.ogg?v=voices3'));
+          if (!response.ok || (await response.arrayBuffer()).byteLength < 1000) return false;
+        }
       }
       return true;
     }), 'both narration voices available offline, including query strings');

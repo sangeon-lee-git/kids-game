@@ -32,7 +32,8 @@ const StoryRewards = (() => {
     const actor = rescue ? `<g class="traveller">${portrait(hero)}<g class="rescued-friend">${rabbit(42, -9, .6)}</g></g><g class="waiting-friend">${rabbit(147, 148, .6)}</g><g class="story-fog" fill="#faffff" opacity=".8"><ellipse cx="190" cy="104" rx="125" ry="35"/><ellipse cx="350" cy="120" rx="140" ry="36"/></g>` : `<g class="traveller"><rect x="-40" y="-50" width="54" height="45" rx="10" fill="#eaa06d" stroke="#8d685b" stroke-width="3"/><rect x="-38" y="-79" width="48" height="34" rx="8" fill="#79b2bd" stroke="#607e89" stroke-width="3"/><image href="${hero.image}" x="-36" y="-75" width="44" height="40" preserveAspectRatio="xMidYMid meet"/><path d="M-44-80H15" stroke="#f6ca77" stroke-width="9" stroke-linecap="round"/><rect x="12" y="-43" width="41" height="38" rx="8" fill="#eaa06d" stroke="#8d685b" stroke-width="3"/><path d="M35-45V-62" stroke="#607e89" stroke-width="12"/><circle cx="-25" cy="-4" r="11" fill="#526a7c"/><circle cx="27" cy="-4" r="11" fill="#526a7c"/><circle cx="-25" cy="-4" r="4" fill="#e3e5d9"/><circle cx="27" cy="-4" r="4" fill="#e3e5d9"/></g><g class="finish-spark">${rabbit(570, 158, .6)}</g>`;
     return svg(landscape + (rescue ? '' : house(38, 127, .5) + '<text x="38" y="107" text-anchor="middle" font-size="12" fill="#655240">역</text>') + track + actor, id);
   }
-  function create(kind, hero) {
+  function create(kind, hero, { total = 5 } = {}) {
+    if (!Number.isInteger(total) || total < 1 || total > 5) throw new Error('Invalid story total');
     const theme = StoryRewardThemes[kind];
     if (!theme) throw new Error('Unknown story reward: ' + kind);
     theme.lines.forEach((line, i) => { if (SoheeLines[`story/${kind}-${i}`] !== line) throw new Error('Story narration mismatch: ' + kind + '-' + i); });
@@ -40,23 +41,31 @@ const StoryRewards = (() => {
     root.className = 'story-reward story-' + kind;
     root.setAttribute('aria-label', theme.title);
     const id = 'story-' + ++serial;
-    root.innerHTML = `<div class="story-top"><strong>${theme.title}</strong><span class="story-count"></span></div><div class="story-art">${kind === 'robot' ? robot(id) : kind === 'puzzle' ? puzzle(id) : journey(id, hero, kind === 'rescue')}</div><ol class="story-steps">${theme.icons.map(icon => `<li aria-hidden="true">${icon}</li>`).join('')}</ol><p class="story-caption" role="status"></p>`;
-    let stage = -1;
-    function update(n) {
-      if (!Number.isInteger(n) || n < 0 || n > 5) throw new Error('Invalid story stage');
-      if (stage === n) return;
-      stage = n;
+    root.innerHTML = `<div class="story-top"><strong>${theme.title}</strong><span class="story-count"></span></div><div class="story-art">${StoryScenes.has(kind) ? StoryScenes.render(kind, hero, total) : kind === 'robot' ? robot(id) : kind === 'puzzle' ? puzzle(id) : journey(id, hero, kind === 'rescue')}</div><ol class="story-steps">${theme.icons.slice(0,total).map(icon => `<li aria-hidden="true">${icon}</li>`).join('')}</ol><p class="story-caption" role="status"></p>`;
+    let completed = -1;
+    let details = [];
+    function update(value, detail) {
+      if (!Number.isInteger(value) || value < 0 || value > total) throw new Error('Invalid story stage');
+      if (value === 0) details = [];
+      if (detail && value > 0) details[value - 1] = detail;
+      completed = value;
+      const n = Math.floor(value * 5 / total);
+      root.dataset.completed = String(value);
+      root.dataset.total = String(total);
       root.dataset.stage = String(n);
       root.classList.toggle('gentle', Park.read('battle.motion') === 'gentle');
       root.style.setProperty('--travel', (n === 0 ? 65 : [65, 105, 175, 285, 395, 505][n]) + 'px');
       root.style.setProperty('--mist', String(Math.max(0, (4 - n) / 5)));
-      root.querySelector('.story-count').textContent = n + ' / 5';
+      root.querySelector('.story-count').textContent = value + ' / ' + total;
       root.querySelector('.story-caption').textContent = theme.lines[n];
-      [...root.querySelector('.story-steps').children].forEach((item, i) => item.classList.toggle('done', i < n));
+      [...root.querySelector('.story-steps').children].forEach((item, i) => item.classList.toggle('done', i < value));
+      StoryScenes.update(root,n,value,details);
     }
-    function voice(n = stage) { return [kind + '-' + n, theme.lines[n], 'story']; }
+    function voice(value = completed) { const n = Math.floor(value * 5 / total); return [kind + '-' + n, theme.lines[n], 'story']; }
     function result() {
-      const final = create(kind, hero); final.update(5); final.root.classList.add('story-finale');
+      const final = create(kind, hero, { total });
+      for (let n = 1; n <= total; n++) final.update(n, details[n - 1]);
+      final.root.classList.add('story-finale');
       return final.root;
     }
     update(0);

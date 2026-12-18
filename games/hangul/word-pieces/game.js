@@ -1,5 +1,6 @@
 'use strict';
 const activity = {
+  storyDetail: q => ({ label: q.label, icon: { nabi:'🦋',sagwa:'🍎',podo:'🍇',hama:'🦛',tokki:'🐰',moja:'🧢' }[q.id] }),
   deck: () => Park.shuffled([
     ['nabi', '나비', 'butterfly', '토'], ['sagwa', '사과', 'apple', '나'],
     ['podo', '포도', 'grape', '사'], ['hama', '하마', 'hippo', '도'],

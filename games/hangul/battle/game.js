@@ -1,43 +1,6 @@
 'use strict';
-function combat(kind, turn = 0) {
-  resetEffects();
-  void $('arena').offsetWidth;
-  if (kind === 'guard') {
-    $('rival').classList.add('countering');
-    $('hero').classList.add('guarding');
-    $('counterShot').classList.add('active');
-    $('shield').classList.add('active');
-    $('combatLabel').textContent = '반짝 방패!';
-    $('combatLabel').classList.add('active');
-    sfx('whoosh');
-    later(() => sfx('block'), 370);
-    later(() => resetEffects(), 920);
-    return;
-  }
-  const move = turn % 3,
-    final = turn === 4;
-  $('hero').classList.add('attack');
-  if (move === 1) $('hero').classList.add('kick');
-  if (move === 2 || final) {
-    $('hero').classList.add('beam');
-    $('arena').classList.add('beam');
-  }
-  if (final) $('arena').classList.add('finisher');
-  $('rival').classList.add('hit');
-  $('energy').classList.add('fire');
-  $('impact').classList.add('burst');
-  $('impactText').textContent = final ? '콰앙!' : move === 1 ? '파앗!' : '팡!';
-  $('slash').classList.add('active');
-  $('arena').classList.add('shaking');
-  $('combatLabel').textContent = final
-    ? '필살! 별빛 파동!'
-    : ['반짝 돌진 펀치!', '빙글 별빛 킥!', '무지개 에너지파!'][move];
-  $('combatLabel').classList.add('active');
-  $('combo').textContent = '★ ' + (turn + 1) + ' HIT';
-  $('combo').classList.add('pulse');
-  sfx('whoosh');
-  later(() => sfx('impact'), 350);
-  if (final) later(() => sfx('block'), 500);
+function combat(kind) {
+  uiTone(kind === 'guard' ? 'pair' : 'win');
 }
 function prompt() {
   const q = deck[Math.min(index, deck.length - 1)];
@@ -71,12 +34,12 @@ function render() {
     mode === 'match'
       ? '첫걸음 · 같은 글자 찾기'
       : '한 걸음 더 · 그림 첫 글자 찾기';
-  $('roundLabel').textContent = '연습 대전 · ' + round + ' / 3';
+  $('roundLabel').textContent = '숲속 탐험 · ' + round + ' / 3';
   $('target').textContent = mode === 'match' ? q.s : q.emoji;
   $('target').setAttribute('aria-label', mode === 'match' ? q.s : q.word);
   $('question').textContent =
     mode === 'match' ? '같은 글자를 찾아줘!' : q.word + '의 첫 글자는?';
-  $('feedback').textContent = '글자 버튼을 누르면 마법이 나가요.';
+  $('feedback').textContent = '글자를 맞혀서 숲에 불빛을 밝혀요.';
   $('bubble').textContent = '글자 마법, 준비됐나요?';
   updateMeter();
   $('dots').replaceChildren();
@@ -134,14 +97,10 @@ function choose(letter, button) {
   button.classList.add('correct');
   [...$('choices').children].forEach((b) => (b.disabled = true));
   combat('strike', index);
-  $('bubble').textContent = [
-    '반짝 펀치! ✦',
-    '별빛 발차기! ✦',
-    '무지개 마법! ✦',
-  ][index % 3];
-  $('feedback').textContent = '맞았어! ' + q.s + '! 멋진 한글 마법이야.';
-  say('맞았어! ' + q.s + '! 멋지다!');
   index++;
+  hangulStory.update(index);
+  $('feedback').textContent = hangulStory.theme.lines[index];
+  storySpeech(index);
   updateMeter();
   $('dots').children[index - 1].classList.add('done');
   nextTimer = setTimeout(() => {
@@ -152,7 +111,7 @@ function choose(letter, button) {
     b.className = 'primary';
     b.style.cssText =
       'display:block;max-width:360px;margin:17px auto 0;font-size:17px;padding:14px';
-    b.textContent = index === 5 ? '대전 결과 보기 ★' : '다음 문제 →';
+    b.textContent = index === 5 ? hangulStory.theme.resultButton : '다음 문제 →';
     b.onclick = () => {
       if (phase !== 'between') return;
       if (index === 5) finish();
@@ -166,36 +125,31 @@ function choose(letter, button) {
     $('feedback').after(b);
     $('battleLesson').classList.add('waiting-next');
     if ($('parent').hidden) b.focus();
-  }, 1150);
+  }, 0);
 }
 function finish() {
   phase = 'result';
-  $('resultBadge').textContent = round + '번째 대전 완료';
+  $('resultBadge').textContent = round + '번째 숲속 탐험 완료';
   $('resultTitle').textContent =
     round >= 3 ? '이제 잠깐 쉬어 가요!' : '멋진 한글 히어로!';
   $('resultText').textContent =
     round >= 3
       ? '세 판이나 연습했어요! 몸을 쭉 펴고, 오늘 만난 글자를 함께 읽어 보세요.'
-      : '구름이와 다섯 번의 마법을 주고받았어요. 오늘 만난 글자를 함께 읽어 보세요!';
+      : '숲속 친구들이 모두 나왔어요. 오늘 만난 글자를 함께 읽어 보세요!';
   $('learned').textContent = deck.map((x) => x.s).join(' ');
   $('again').hidden = round >= 3;
+  storyResult();
+  if (round >= 3) $('resultTitle').textContent = '이제 잠깐 쉬어 가요!';
   openModal('result');
-  say(
-    round >= 3 ? '참 잘했어! 이제 잠깐 쉬자.' : '참 잘했어! 멋진 한글 히어로야.'
-  );
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-    for (let i = 0; i < 18; i++) {
-      const s = document.createElement('span');
-      s.className = 'spark';
-      s.textContent = ['✦', '★', '●'][i % 3];
-      s.style.left = Math.random() * 95 + '%';
-      s.style.color = ['#e8ba5e', '#d0e888', '#b9ade5'][i % 3];
-      s.style.animationDelay = Math.random() * 0.5 + 's';
-      $('result').append(s);
-      setTimeout(() => s.remove(), 2600);
-    }
+  if (sound) {
+    const lines = [hangulStory.voice(5)];
+    const rest = '참 잘했어! 이제 잠깐 쉬자.';
+    if (round >= 3) lines.push([clips[rest].slice(0, -4), rest, 'hangul']);
+    Park.narrate(lines);
+  }
 }
 const arenaPointer = (e) => {
+  if (hangulStory) return;
   if (
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
     $('arena').classList.contains('gentle')
@@ -215,6 +169,7 @@ $('arena').addEventListener('pointerleave', () => {
 function begin() {
   resetEffects();
   stopVoice();
+  resetStory();
   deck = shuffle(bank).slice(0, 5);
   index = 0;
   phase = 'playing';
@@ -222,7 +177,7 @@ function begin() {
   $('combo').textContent = '★ 0 HIT';
   render();
   $('listen').focus();
-  say(prompt());
+  if (sound) Park.narrate([hangulStory.voice(0), [clips[prompt()].slice(0, -4), prompt(), 'hangul']]);
 }
 $('listen').onclick = () => {
   if (deck.length) say(prompt());

@@ -47,6 +47,7 @@ const baskets = [
   ],
 ];
 const activity = {
+  reviewLabel: ([group]) => group,
   question: '같은 무리의 친구를 찾아봐.',
   voice: 'basket',
   deck: () => Park.shuffled(baskets),
@@ -72,7 +73,7 @@ const activity = {
     }));
     choices(options, target[1], (opt) => {
       samples.append(el('span', 'sample-tile', opt.icon));
-      success();
+      success({ label: opt.label, icon: opt.icon });
     });
   },
 };

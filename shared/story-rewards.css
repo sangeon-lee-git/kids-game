@@ -68,4 +68,42 @@ to{opacity:1;transform:none}
 
 
 .story-puzzle[data-stage="5"] .puzzle-outline{stroke:none}
+.scene-part{opacity:0;transform:translateY(8px)}
+.scene-part.revealed{opacity:1;transform:none}
+.friend-left{transform:translateX(-18px)}
+.friend-right{transform:translateX(18px)}
+.pair-heart{opacity:0}
+.met .friend-left{transform:translateX(25px)}
+.met .friend-right{transform:translateX(-25px)}
+.met .pair-heart{opacity:1}
+.balloon-traveller{transform:translate(var(--balloon-x),var(--balloon-y))}
+.balloon-envelope{transform:scale(.95);transform-origin:0 -15px}
+.story-balloon[data-stage="0"] .balloon-envelope{transform:scale(.35)}
+.story-theater:not([data-stage="5"]) .theater-actor{filter:brightness(.35)}
+.story-theater[data-stage="5"] .curtain-left{transform:translateX(-100px)}
+.story-theater[data-stage="5"] .curtain-right{transform:translateX(100px)}
+.launch-count{opacity:0}
+.story-rocket[data-stage="5"] .rocket-launch{transform:translate(70px,-65px) scale(.65);transform-origin:300px 160px;animation:rocket-departure 3.5s ease-in forwards}
+.story-rocket[data-stage="5"] .launch-count{animation:launch-numbers .5s step-end forwards}
+.story-rocket[data-stage="5"] .count-1{animation-delay:.5s}
+.story-rocket[data-stage="5"] .count-2{animation-delay:1s}
+.story-spaceship[data-stage="5"] .spaceship-launch{transform:translate(100px,-50px) scale(.65);transform-origin:300px 110px;animation:ship-departure 3s ease-in-out forwards}
+.story-friends[data-stage="5"] .met,.story-forest[data-stage="5"] .final-dance,.story-theater[data-stage="5"] .theater-actor{animation:scene-dance 2.4s ease-in-out}
+.story-book[data-stage="5"] .book-picture{animation:scene-dance 2.5s ease-in-out}
+.story-garden[data-stage="5"] .garden-butterflies{animation:garden-flight 3s ease-in-out}
+.story-repair[data-stage="5"] .carousel-horses{animation:carousel-turn 3s ease-in-out}
+.story-animation[data-stage="5"] .movie-frame{animation:movie-highlight 2.5s ease-in-out;animation-delay:calc(var(--frame,0)*.4s)}
+.frame-2{--frame:1}.frame-3{--frame:2}.frame-4{--frame:3}.frame-5{--frame:4}
+.story-mode .victory-stars{display:none}
+.story-mode #result .card{max-height:92dvh;overflow:auto;max-width:760px}
+.story-mode #result .victory-party img{max-height:90px}
+.story-learned{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;padding:0;margin:12px 0 18px}
+.story-learned li{background:#e3efcf;border-radius:12px;padding:6px 12px;color:#294f40;font-weight:700}
+@keyframes rocket-departure{0%,45%{transform:none}100%{transform:translate(70px,-65px) scale(.65)}}
+@keyframes launch-numbers{0%,90%{opacity:1}100%{opacity:0}}
+@keyframes ship-departure{0%,20%{transform:none}100%{transform:translate(100px,-50px) scale(.65);transform-origin:300px 110px}}
+@keyframes scene-dance{25%,75%{transform:translateY(-8px)}50%,100%{transform:none}}
+@keyframes garden-flight{50%{transform:translate(30px,-15px)}100%{transform:none}}
+@keyframes carousel-turn{25%{transform:translateX(15px)}75%{transform:translateX(-15px)}100%{transform:none}}
+@keyframes movie-highlight{40%{filter:brightness(1.15);transform:translateY(-3px)}100%{filter:none;transform:none}}
 

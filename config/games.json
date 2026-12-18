@@ -26,7 +26,7 @@
       "id": "blocks",
       "area": "hangul",
       "name": "글자 블록 대전",
-      "description": "자음과 모음을 합쳐 글자 마법을 쏴요.",
+      "description": "자음과 모음을 합쳐 자동차를 로봇으로 변신시켜요.",
       "skill": "글자 만들기",
       "art": "<span class=\"big-symbol\">ㄱㅏ</span><i>✦</i>",
       "engine": "battle",
@@ -39,79 +39,85 @@
       "id": "word-pieces",
       "area": "hangul",
       "name": "낱말 조각 대전",
-      "description": "두 글자를 순서대로 놓아 마법을 완성해요.",
+      "description": "두 글자로 낱말을 완성하며 이야기책을 채워요.",
       "skill": "낱말 순서",
       "art": "<span class=\"big-symbol\">가나</span><i>✧</i>",
       "engine": "battle",
       "test": {
         "driver": "battle-steps"
-      }
+      },
+      "reward": "book"
     },
     {
       "id": "more-less",
       "area": "numbers",
       "name": "별 무리 대전",
-      "description": "더 많고 적은 별 무리를 찾아 공격해요.",
+      "description": "더 많고 적은 별을 찾으며 열기구로 하늘 섬에 가요.",
       "skill": "수량 비교",
       "art": "<span class=\"big-symbol\">★★</span><i>✦</i>",
       "engine": "battle",
       "test": {
         "driver": "battle-compare"
-      }
+      },
+      "reward": "balloon"
     },
     {
       "id": "star-combine",
       "area": "numbers",
       "name": "별 합체 대전",
-      "description": "두 무리의 별을 합쳐 별빛 마법을 써요.",
+      "description": "두 별 무리의 수를 더해 우주선을 합체해요.",
       "skill": "수 합치기",
       "art": "<span class=\"big-symbol\">★＋</span><i>✦</i>",
       "engine": "battle",
       "test": {
         "driver": "battle-choice"
-      }
+      },
+      "reward": "spaceship"
     },
     {
       "id": "shadows",
       "area": "inference",
       "name": "그림자 대전",
-      "description": "같은 그림자를 찾아 구름이와 대전해요.",
+      "description": "같은 그림자를 찾아 동물 극장을 열어요.",
       "skill": "윤곽 추론",
       "art": "<span class=\"big-symbol\">☂</span><i>✦</i>",
       "engine": "battle",
       "test": {
         "driver": "battle-choice"
-      }
+      },
+      "reward": "theater"
     },
     {
       "id": "story-order",
       "area": "inference",
       "name": "이야기 순서 대전",
-      "description": "다음 장면을 찾아 이야기 마법을 써요.",
+      "description": "다음 장면을 맞혀 짧은 영화를 완성해요.",
       "skill": "원인과 결과",
       "art": "<span class=\"big-symbol\">🎈</span><i>✧</i>",
       "engine": "battle",
       "test": {
         "driver": "battle-choice"
-      }
+      },
+      "reward": "animation"
     },
     {
       "id": "tools",
       "area": "thinking",
       "name": "척척 도구 대전",
-      "description": "알맞은 도구로 문제를 풀고 공격해요.",
+      "description": "알맞은 도구를 골라 회전목마를 고쳐요.",
       "skill": "도구의 쓰임",
       "art": "<span class=\"big-symbol\">🔦</span><i>✦</i>",
       "engine": "battle",
       "test": {
         "driver": "battle-choice"
-      }
+      },
+      "reward": "repair"
     },
     {
       "id": "picture-pieces",
       "area": "thinking",
       "name": "그림 조각 대전",
-      "description": "빠진 그림을 완성해 필살기를 날려요.",
+      "description": "그림 조각을 맞혀 커다란 풍경을 완성해요.",
       "skill": "부분과 전체",
       "art": "<span class=\"big-symbol\">🧩</span><i>✧</i>",
       "engine": "battle",
@@ -124,37 +130,40 @@
       "id": "battle",
       "area": "hangul",
       "name": "숲속 별빛 대전",
-      "description": "한글을 골라 별빛 마법을 쏴요.",
+      "description": "같은 글자와 첫 글자를 찾아 숲에 불빛을 밝혀요.",
       "skill": "글자 익히기",
       "art": "<span class=\"wand\">★</span><i>✧</i><b>✦</b>",
       "engine": "hangul-battle",
       "test": {
         "driver": "hangul-battle"
-      }
+      },
+      "reward": "forest"
     },
     {
       "id": "pairs",
       "area": "hangul",
       "name": "한글 짝꿍 카드",
-      "description": "그림과 첫 글자가 같은 짝을 찾아요.",
+      "description": "글자와 그림의 짝을 찾아 동물 친구들을 만나게 해요.",
       "skill": "짝 기억하기",
       "art": "<span class=\"card-one\">가</span><span class=\"card-two\">★</span>",
       "engine": "hangul-pairs",
       "test": {
         "driver": "hangul-pairs"
-      }
+      },
+      "reward": "friends"
     },
     {
       "id": "count",
       "area": "numbers",
       "name": "반짝별 세기",
-      "description": "별을 하나씩 톡톡 눌러 세어요.",
+      "description": "별을 세어 로켓 발사를 준비해요.",
       "skill": "수 세기",
       "art": "<span class=\"big-symbol\">🌟</span><i>✦</i><b>✧</b>",
       "engine": "lesson",
       "test": {
         "driver": "lesson"
-      }
+      },
+      "reward": "rocket"
     },
     {
       "id": "train",
@@ -173,37 +182,40 @@
       "id": "pattern",
       "area": "inference",
       "name": "알록달록 꽃길",
-      "description": "반복되는 꽃길의 다음 모양을 찾아요.",
+      "description": "다음 무늬를 찾아 나비가 오는 꽃길을 만들어요.",
       "skill": "규칙 찾기",
       "art": "<span class=\"big-symbol\">🌷</span><i>✽</i>",
       "engine": "lesson",
       "test": {
         "driver": "lesson"
-      }
+      },
+      "reward": "garden"
     },
     {
       "id": "detective",
       "area": "inference",
       "name": "꼬마 동물 탐정",
-      "description": "두 가지 단서를 듣고 동물을 찾아요.",
+      "description": "단서로 찾은 동물들을 지도에 모아 기념사진을 찍어요.",
       "skill": "단서 듣기",
       "art": "<span class=\"big-symbol\">🔎</span><i>✦</i>",
       "engine": "lesson",
       "test": {
         "driver": "lesson"
-      }
+      },
+      "reward": "safari"
     },
     {
       "id": "basket",
       "area": "thinking",
       "name": "쏙쏙 바구니",
-      "description": "함께 담을 물건을 골라요.",
+      "description": "같은 무리의 물건을 찾으며 친구들과 소풍을 준비해요.",
       "skill": "분류하기",
       "art": "<span class=\"big-symbol\">🧺</span><i>✧</i>",
       "engine": "lesson",
       "test": {
         "driver": "lesson"
-      }
+      },
+      "reward": "picnic"
     },
     {
       "id": "trail",
