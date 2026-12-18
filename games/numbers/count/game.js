@@ -1,5 +1,6 @@
 'use strict';
 const activity = {
+  reviewLabel: count => String(count),
   question: '별이 몇 개인지 세어 봐.',
   voice: 'count',
   deck: () => Park.shuffled([1, 2, 3, 4, 5]),

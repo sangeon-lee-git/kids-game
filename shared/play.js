@@ -37,13 +37,13 @@ function promptVoice() {
 }
 Park.soundButton(at('sound'), promptVoice);
 at('listen').onclick = promptVoice;
-function progress() {
+function progress(detail) {
   at('progress').replaceChildren();
   if (story) {
     const stage = round + Number(locked);
     at('progress').textContent = stage + ' / 5';
     at('progress').setAttribute('aria-label', '완료한 단계 ' + stage + '개, 전체 5개');
-    story.update(stage);
+    story.update(stage, locked ? detail ?? activity.storyDetail?.(deck[round]) : undefined);
     return;
   }
   for (let i = 0; i < deck.length; i++)
@@ -66,7 +66,7 @@ function wrong() {
       .find((b) => b.dataset.key === String(hintKey))
       ?.classList.add('hint');
 }
-function success() {
+function success(detail) {
   if (locked) return;
   locked = true;
   at('board').classList.add('reward');
@@ -76,7 +76,7 @@ function success() {
   at('board')
     .querySelectorAll('button')
     .forEach((b) => (b.disabled = true));
-  progress();
+  progress(detail);
   Park.tone([523, 659, 784]);
   Park.narrate(story ? [story.voice(round + 1)] : [['right', '맞았어! 별 하나를 모았어.']]);
   at('feedback').textContent = story ? story.theme.lines[round + 1] : '★ 맞았어! 별 하나를 모았어.';
@@ -177,6 +177,13 @@ function victory() {
     result.querySelector('.victory-stars').replaceWith(story.result());
     result.querySelector('h2').textContent = story.theme.end;
     result.querySelector(':scope > p').textContent = hero.name + ', 함께 해냈어!';
+    const learned = deck.map(q => activity.reviewLabel?.(q)).filter(Boolean);
+    if (learned.length) {
+      const list = el('ul', 'story-learned');
+      list.setAttribute('aria-label', '오늘 배운 내용');
+      learned.forEach(label => list.append(el('li', '', label)));
+      result.querySelector('#again').before(list);
+    }
   }
   result.querySelector('h2').focus();
   at('again').onclick = () => {

@@ -18,7 +18,7 @@ pnpm game:new --area numbers --id number-bridge --name "숫자 다리 대전"
 pnpm game:init --area numbers --id number-bridge --approved
 ```
 
-기본 진행 방식은 `battle`이다. 기존 숫자·추론·사고력의 별 다섯 개 진행을 쓸 때는 `--engine lesson`을 지정한다. `--approved`는 앞서 받은 기획 승인을 확인하는 입력이며 승인 자체를 대신하지 않는다. 기존 실행 파일이나 등록된 ID는 덮어쓰지 않는다.
+기본 진행 방식은 `battle`이다. 기존 숫자·추론·사고력의 선택형 진행을 쓸 때는 `--engine lesson`을 지정한다. `--approved`는 앞서 받은 기획 승인을 확인하는 입력이며 승인 자체를 대신하지 않는다. 기존 실행 파일이나 등록된 ID는 덮어쓰지 않는다.
 
 생성 결과는 `game.js`, 등록 항목, 실행 `index.html`이다. 코드에는 동작하는 예제가 들어가므로 승인한 문제와 그림으로 바꾼다. 등록 항목의 설명·학습 항목·입장권 그림도 맞춘 뒤 `scaffold: true`를 제거한다. 이 표시가 남으면 배포 전 검사가 실패한다.
 
@@ -40,11 +40,13 @@ pnpm game:init --area numbers --id number-bridge --approved
 
 ### 이야기 보상을 사용하는 게임
 
-등록 항목에 `reward`를 지정하면 별·대전 공격 대신 다섯 단계 이야기 무대를 사용한다. `robot`(자동차의 로봇 변신), `puzzle`(풍경 완성), `train`(기차 여행), `rescue`(친구와 귀가)를 지원하며 `battle`·`lesson` 진행 방식에서 사용할 수 있다. 기존 등록 항목에 적용할 수 있고 완료 기록도 유지된다.
+등록 항목에 `reward`를 지정하면 다섯 단계 이야기 무대를 사용한다. `robot`·`puzzle`·`train`·`rescue` 외에 `forest`·`book`·`friends`·`balloon`·`spaceship`·`rocket`·`theater`·`animation`·`garden`·`safari`·`repair`·`picnic`을 지원한다. 유형별 문구는 `shared/story-rewards-data.js`에서 확인한다. `battle`·`lesson` 진행기에 자동 연결되며, 기존 한글 두 게임도 같은 연출기를 사용한다. 기존 등록 항목의 완료 기록은 유지된다.
 
 문제의 정답 판정은 게임 코드가 담당하고, 공통 진행기가 한 문제 완료마다 이야기 단계를 한 번 올린다. 여러 번 움직여야 하는 길찾기는 경로를 끝냈을 때 `success()`를 호출한다. 중간 이동에서는 이야기 단계를 올리지 않는다. 시작·단계 변화·완료·초기화는 `shared/story-rewards.js`, 단계 문구와 아이콘은 `shared/story-rewards-data.js`, 그림 동작은 `shared/story-rewards.css`에서 관리한다. 실행 HTML에 필요한 파일은 `pnpm build:games`가 자동으로 넣는다.
 
-새 이야기 유형을 만들 때는 먼저 기획 승인을 받고 여섯 장면(시작+다섯 완료), 다섯 진행 아이콘, 결과 문구·버튼과 SVG를 작성한다. `scripts/lib/catalog.cjs`의 지원 목록과 `StoryRewards.create()`의 그림 선택도 함께 확장한다. 단계 대사는 `story/<유형>-0`부터 `-5`까지이며 `lines.js`와 일치해야 한다. 두 화자의 녹음을 생성한 뒤 `pnpm test:stories`, `pnpm test:content`, `pnpm check`, `pnpm test:pwa`로 확인한다. 기존 대전 공격 연출 검사는 `pnpm test:games`, 이야기 연출의 오답·다섯 단계·연속 클릭·중간 이동·재시작 검사는 `pnpm test:stories`에서 담당한다.
+새 이야기 유형을 만들 때는 먼저 기획 승인을 받고 여섯 장면(시작+다섯 완료), 다섯 진행 아이콘, 결과 문구·버튼과 SVG를 작성한다. `scripts/lib/catalog.cjs`의 지원 목록과 `shared/story-scenes.js`의 장면 목록을 확장한다. 단계 대사는 `story/<유형>-0`부터 `-5`까지이며 `lines.js`와 일치해야 한다. 두 화자의 녹음을 생성한 뒤 `pnpm test:stories`, `pnpm test:content`, `pnpm check`, `pnpm test:pwa`로 확인한다. `pnpm test:games`는 학습 규칙과 설정을, `pnpm test:stories`는 장면 진행·오답·연속 클릭·중간 이동·재시작·카드 설정·세 판 뒤 쉬어 가기를 검사한다.
+
+완성한 문제를 그림에 남기려면 게임의 `activity.storyDetail(q)`에서 `{label, icon}`을 반환한다. 낱말 책과 동물 지도는 이 값을 안전한 텍스트로 표시한다. 진행기는 정답 확정 때만 이를 전달한다. `StoryRewards.create(kind, hero, {total})`의 `total`은 기본 5이며 카드처럼 2~3단위인 게임은 실제 완료 수를 `update(n)`에 전달한다. `voice(n)`은 그 완료 수에 맞는 대사를 고르고 `result()`는 수집한 내용과 최종 장면을 복제한다. 새 판은 `update(0)`으로 초기화한다.
 
 ### 문제 데이터와 음성
 
@@ -61,7 +63,7 @@ pnpm game:init --area numbers --id number-bridge --approved
 | `battle-choice` | 문제 ID에 대응하는 `answer`를 한 번 고르는 기본 대전 |
 | `battle-steps` | 낱말 조각처럼 `.word-slot.filled` 수에 따라 `answer` 배열을 순서대로 고르는 대전 |
 | `battle-compare` | 별 무리처럼 좌우 별 수가 바뀌는 수량 비교 대전 |
-| `lesson` | 공통 별 모으기 진행의 선택형 또는 여러 단계 선택 |
+| `lesson` | 공통 학습 진행의 선택형 또는 여러 단계 선택 |
 | `hangul-battle`, `hangul-pairs` | 기존 한글 대전과 카드 맞히기 |
 | `custom` | 위 방식으로 설명할 수 없는 새 조작 |
 

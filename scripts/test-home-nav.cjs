@@ -74,7 +74,7 @@ const catalog = readCatalog();
       await cancel.locator('span').click();
       await returned(area);
     }
-    // Exit during an attack, including by pressing the button's outer padding.
+    // Exit during a story transition, including by pressing the button's outer padding.
     await page.goto(base + 'games/hangul/blocks/');
     await page.waitForSelector('body[data-phase="playing"]');
     let stoppedBeforeNavigation = false;
@@ -96,7 +96,7 @@ const catalog = readCatalog();
     });
     const correct = await answer(page);
     await page.locator('#choices button').evaluateAll((buttons, key) => buttons.find(b => b.dataset.key === key).click(), correct);
-    assert.equal(await page.locator('body').getAttribute('data-phase'), 'attacking');
+    assert.equal(await page.locator('body').getAttribute('data-phase'), 'between');
     const home = page.locator('header .park-home');
     const box = await home.boundingBox();
     await page.mouse.move(box.x + 10, box.y + 10);
@@ -107,6 +107,6 @@ const catalog = readCatalog();
     await returned('hangul');
     assert.ok(stoppedBeforeNavigation, 'scheduled effects stop before waiting for the lobby response');
     assert.deepEqual(errors, []);
-    console.log(`Home navigation passed: ${games.length} headers at 320/1280px and countdown exits; picture/text/keyboard/edge activation, attack exit and saved preferences.`);
+    console.log(`Home navigation passed: ${games.length} headers at 320/1280px and countdown exits; picture/text/keyboard/edge activation, story transition exit and saved preferences.`);
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

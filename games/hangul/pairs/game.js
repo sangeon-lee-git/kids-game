@@ -24,6 +24,8 @@ function begin() {
     )
   ).slice(0, optionCount === 2 ? 2 : 3);
   deck = chosen;
+  resetStory(chosen.length);
+  storySpeech(0);
   memoryCards = shuffle(
     chosen.flatMap((q, i) => [
       { ...q, pair: i, kind: 'letter', open: false, matched: false },
@@ -90,7 +92,8 @@ function flipMemory(i) {
   if (a.pair === b.pair) {
     a.matched = b.matched = true;
     memoryPairs++;
-    rewardBurst('짝꿍 발견!');
+    hangulStory.update(memoryPairs);
+    storySpeech(memoryPairs);
     uiTone('pair');
     memorySelected = [];
     $('memoryStatus').textContent = a.s + '와 ' + a.word + '! 짝꿍을 찾았어요!';
@@ -109,8 +112,9 @@ function flipMemory(i) {
         $('learned').textContent = deck.map((q) => q.s).join(' ');
         $('again').hidden = false;
         $('again').textContent = '다시 섞어서 놀기 →';
+        storyResult();
         openModal('result');
-        say('참 잘했어! 멋진 한글 히어로야.');
+        storySpeech(memoryPairs);
       }, 950);
     }
     return;
@@ -140,32 +144,5 @@ $('memoryHint').onclick = () => {
     $('memoryStatus').textContent = '이제 짝꿍을 찾아볼까요?';
   }, 3200);
 };
-function rewardBurst(text = '짝꿍 발견!') {
-  if (reducedMotion()) return;
-  const toast = document.createElement('div');
-  toast.className = 'prize-popup';
-  toast.setAttribute('aria-hidden', 'true');
-  toast.textContent = '★ ' + text;
-  document.body.append(toast);
-  uiDelay(() => toast.remove(), 1100);
-  for (let i = 0; i < 7; i++) {
-    const star = document.createElement('span');
-    star.className = 'reward-star';
-    star.setAttribute('aria-hidden', 'true');
-    star.textContent = '✦';
-    star.style.setProperty('--sx', 43 + Math.random() * 14 + 'vw');
-    star.style.setProperty('--sy', '43vh');
-    star.style.setProperty('--dx', (i - 3) * 42 + 'px');
-    star.style.setProperty('--dy', -60 - Math.random() * 110 + 'px');
-    document.body.append(star);
-    uiDelay(() => star.remove(), 900);
-  }
-  {
-    $('memoryHero').classList.remove('hero-cheer');
-    void $('memoryHero').offsetWidth;
-    $('memoryHero').classList.add('hero-cheer');
-  }
-}
-
 $('memoryRestart').onclick = begin;
 startHangul();
