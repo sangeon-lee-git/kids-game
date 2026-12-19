@@ -1,11 +1,11 @@
 @font-face {
   font-family: 'Gamja Flower';
-  src: url('assets/fonts/GamjaFlower-Regular.woff2') format('woff2');
+  src: url('../../../shared/font/storybook/GamjaFlower-Regular.woff2') format('woff2');
   font-display: swap;
 }
 @font-face {
   font-family: 'Gowun Dodum';
-  src: url('assets/fonts/GowunDodum-Regular.woff2') format('woff2');
+  src: url('../../../shared/font/storybook/GowunDodum-Regular.woff2') format('woff2');
   font-display: swap;
 }
 
@@ -16,7 +16,7 @@ body[data-game="pattern"] {
   --pattern-green: #82934f;
   --pattern-paper: #fff4e5;
   color: var(--pattern-ink);
-  background: var(--pattern-paper) url('assets/paper.jpg') repeat;
+  background: var(--pattern-paper) url('../../../shared/storybook/paper.jpg') repeat;
   background-size: 600px 600px;
   font-family: 'Gowun Dodum', 'Malgun Gothic', sans-serif;
 }
@@ -83,7 +83,7 @@ body[data-game="pattern"] .header-actions {
 body[data-game="pattern"] .header-actions .small,
 body[data-game="pattern"] .battle-question .listen {
   border: 2px solid #8ea5b0;
-  background: #f5edda url('assets/paper.jpg') repeat;
+  background: #f5edda url('../../../shared/storybook/paper.jpg') repeat;
   color: var(--pattern-navy);
   border-radius: 26px 24px 25px 23px;
   min-height: 44px;
@@ -94,7 +94,7 @@ body[data-game="pattern"] .battle-question .listen {
 }
 body[data-game="pattern"] #settings::before { content: '⚙ '; font-size: 18px; }
 body[data-game="pattern"] .park-home {
-  background: var(--pattern-yellow) url('assets/paper.jpg') repeat;
+  background: var(--pattern-yellow) url('../../../shared/storybook/paper.jpg') repeat;
   background-blend-mode: multiply;
   border: 2px solid #dab05b;
   border-radius: 23px 26px 19px 22px;
@@ -104,7 +104,7 @@ body[data-game="pattern"] .park-home {
   width: 72px;
   height: 70px;
 }
-body[data-game="pattern"] .park-home img { content: url('assets/house.png'); width: 40px; height: 40px; }
+body[data-game="pattern"] .park-home img { content: url('../../../shared/storybook/house.png'); width: 40px; height: 40px; }
 
 body[data-game="pattern"] .lesson {
   display: block;
@@ -126,7 +126,7 @@ body[data-game="pattern"] .battle-question {
   gap: 10px;
   margin: 0;
   padding: 11px 12px 8px;
-  background: #f8deb1 url('assets/paper.jpg') repeat;
+  background: #f8deb1 url('../../../shared/storybook/paper.jpg') repeat;
   background-blend-mode: multiply;
   border-radius: 26px 24px 0 0;
 }
@@ -150,7 +150,7 @@ body[data-game="pattern"] .pattern-rule {
   box-sizing: border-box;
   width: 100%;
   padding: 0 12px 10px;
-  background: #f8deb1 url('assets/paper.jpg') repeat;
+  background: #f8deb1 url('../../../shared/storybook/paper.jpg') repeat;
   background-blend-mode: multiply;
   border-radius: 0 0 26px 22px;
   text-align: center;
@@ -164,7 +164,7 @@ body[data-game="pattern"] .pattern-rule {
   width: 58px;
   min-width: 0;
   aspect-ratio: 1;
-  background: #fff2db url('assets/paper.jpg') repeat;
+  background: #fff2db url('../../../shared/storybook/paper.jpg') repeat;
   border-radius: 16px 14px 17px 13px;
   border: 1px solid #e3cfa5;
 }
@@ -187,7 +187,7 @@ body[data-game="pattern"] .interaction-cell {
   min-height: 44px;
   aspect-ratio: 1.13;
   padding: 4px;
-  background: #f8dfad url('assets/paper.jpg') repeat;
+  background: #f8dfad url('../../../shared/storybook/paper.jpg') repeat;
   background-blend-mode: multiply;
   border: 2px solid #d8bc85;
   border-radius: 19% 17% 18% 15%;
@@ -265,7 +265,7 @@ body[data-game="pattern"] .interaction-arrows button {
   color: var(--pattern-navy);
   border: 2px solid #d7a842;
   border-radius: 51% 47% 50% 45%;
-  background: var(--pattern-yellow) url('assets/paper.jpg') repeat;
+  background: var(--pattern-yellow) url('../../../shared/storybook/paper.jpg') repeat;
   background-blend-mode: multiply;
   box-shadow: 0 3px 0 #c99b4090;
 }
@@ -284,7 +284,7 @@ body[data-game="pattern"] .interaction-arrows button:not(:disabled):active { tra
 body[data-game="pattern"] .choices:empty { display: none; }
 body[data-game="pattern"] .feedback { font-size: 17px; color: var(--pattern-ink); margin: 9px 0 0; min-height: 26px; text-align: center; }
 body[data-game="pattern"] .primary {
-  background: var(--pattern-yellow) url('assets/paper.jpg') repeat;
+  background: var(--pattern-yellow) url('../../../shared/storybook/paper.jpg') repeat;
   background-blend-mode: multiply;
   color: var(--pattern-ink);
   border: 2px solid #d7a842;
@@ -297,7 +297,7 @@ body[data-game="pattern"] .primary {
 body[data-game="pattern"] .story-reward {
   width: 100%;
   max-width: 480px;
-  background: #fcf2df url('assets/paper.jpg') repeat;
+  background: #fcf2df url('../../../shared/storybook/paper.jpg') repeat;
   background-size: 600px 600px;
   border: 1px solid #e3cfab;
   border-radius: 19px;
@@ -322,7 +322,7 @@ body[data-game="pattern"] .story-caption { color: #654931; font-size: 14px; }
 .garden-visitors > img:nth-child(2) { left: 52%; top: 0; transform: scaleX(-1); }
 .garden-visitors > .garden-hero { width: 20%; height: 90%; left: 72%; top: auto; bottom: 1%; }
 body[data-game="pattern"] .bottom { color: #70604a; font-size: 12px; gap: 10px; }
-body[data-game="pattern"] .battle-dialog { background: var(--pattern-paper) url('assets/paper.jpg') repeat; background-size: 600px 600px; border-color: #d2bc91; color: var(--pattern-ink); }
+body[data-game="pattern"] .battle-dialog { background: var(--pattern-paper) url('../../../shared/storybook/paper.jpg') repeat; background-size: 600px 600px; border-color: #d2bc91; color: var(--pattern-ink); }
 body[data-game="pattern"] .battle-dialog h2 { font: 400 34px/1.2 'Gamja Flower', 'Malgun Gothic', sans-serif; }
 body[data-game="pattern"] .battle-dialog .story-finale { max-width: 100%; }
 body[data-game="pattern"] .pattern-learned { display: flex; gap: 5px; background: #f4e7c7; padding: 6px; }

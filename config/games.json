@@ -193,7 +193,8 @@
         "driver": "interaction"
       },
       "reward": "train",
-      "interaction": "count-choice"
+      "interaction": "count-choice",
+      "stylesheet": "theme.css"
     },
     {
       "id": "pattern",
