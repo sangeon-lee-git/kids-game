@@ -102,7 +102,7 @@ const Interaction = (() => {
   }
 
   // A grid is an actual set of neighboring cells. A move changes position only if accepted.
-  function grid(ctx, {cells,columns,start,accept,onMove,description,onFinish,onWrong,showTrail=false,keyboard=false,wrongMessage='다음에 갈 곳을 살펴봐!'}) {
+  function grid(ctx, {cells,columns,start,accept,onMove,description,onFinish,onWrong,showTrail=false,preventRevisit=false,keyboard=false,wrongMessage='다음에 갈 곳을 살펴봐!'}) {
     const {board,el,isPlaying,feedback,hero}=ctx;
     const map=el('div','interaction-grid');map.style.setProperty('--grid-columns',columns);
     let position=start, mistakes=0, finished=false;
@@ -115,18 +115,19 @@ const Interaction = (() => {
     const arrows=el('div','interaction-arrows');
     const arrowButtons=directions.map(([delta,label,name,key])=>{const b=el('button','small',label);b.type='button';b.onclick=()=>move(position+delta);if(keyboard){b.setAttribute('aria-label',name+'으로 이동');b.dataset.direction=key;}return b;});
     const adjacent=index=>index>=0&&index<cells.length&&Math.abs(index%columns-position%columns)+Math.abs(Math.floor(index/columns)-Math.floor(position/columns))===1;
+    const canMove=index=>adjacent(index)&&!cells[index].blocked&&(!preventRevisit||!visited.has(index));
     function draw(){
-      buttons.forEach((b,i)=>{b.textContent=cells[i].text||'·';if(cells[i].art)b.innerHTML=cells[i].art;b.setAttribute('aria-label',cells[i].label||'길 '+(i+1));b.classList.toggle('current',i===position);b.classList.toggle('blocked',!!cells[i].blocked);b.classList.toggle('goal',!!cells[i].goal);b.classList.remove('hint');b.disabled=finished||!adjacent(i)||!!cells[i].blocked;
+      buttons.forEach((b,i)=>{b.textContent=cells[i].text||'·';if(cells[i].art)b.innerHTML=cells[i].art;b.setAttribute('aria-label',cells[i].label||'길 '+(i+1));b.classList.toggle('current',i===position);b.classList.toggle('blocked',!!cells[i].blocked);b.classList.toggle('goal',!!cells[i].goal);b.classList.remove('hint');b.disabled=finished||!canMove(i);
         if(i===position){const img=el('img','interaction-player');img.src=hero.image;img.alt=hero.name;b.append(img);}
-        if(showTrail){b.classList.toggle('visited',visited.has(i));b.setAttribute('aria-current',i===position?'true':'false');b.setAttribute('aria-label',(cells[i].label||'길 '+(i+1))+(i===position?' · 현재 위치':''));}
+        if(showTrail){b.classList.toggle('visited',visited.has(i));b.setAttribute('aria-current',i===position?'true':'false');b.setAttribute('aria-label',(cells[i].label||'길 '+(i+1))+(i===position?' · 현재 위치':visited.has(i)?' · 지나온 길':''));}
       });
-      arrowButtons.forEach((b,i)=>{b.classList.remove('hint');b.disabled=finished||!adjacent(position+directions[i][0])||!!cells[position+directions[i][0]]?.blocked;});
+      arrowButtons.forEach((b,i)=>{b.classList.remove('hint');b.disabled=finished||!canMove(position+directions[i][0]);});
       map.dataset.position=position;
     }
     function move(index){
-      if(finished||!isPlaying()||!adjacent(index)||cells[index].blocked)return;
+      if(finished||!isPlaying()||!canMove(index))return;
       const result=accept(index,position);
-      if(!result){mistakes++;feedback.textContent=wrongMessage;onWrong?.(mistakes);if(mistakes>=2){buttons.forEach((b,i)=>{if(adjacent(i)&&!cells[i].blocked&&description(i,position))b.classList.add('hint');});if(showTrail)arrowButtons.forEach((b,i)=>{const target=position+directions[i][0];if(!b.disabled&&description(target,position))b.classList.add('hint');});}return;}
+      if(!result){mistakes++;feedback.textContent=wrongMessage;onWrong?.(mistakes);if(mistakes>=2){buttons.forEach((b,i)=>{if(canMove(i)&&description(i,position))b.classList.add('hint');});if(showTrail)arrowButtons.forEach((b,i)=>{const target=position+directions[i][0];if(!b.disabled&&description(target,position))b.classList.add('hint');});}return;}
       position=index;visited.add(index);mistakes=0;const done=onMove(index);finished=done===true;draw();if(finished)onFinish();
     }
     map.append(...buttons);arrows.append(...arrowButtons);board.append(map,arrows);draw();

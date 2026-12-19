@@ -55,10 +55,14 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
         const far=page.locator('.interaction-cell:disabled:not(.current)').first();if(await far.count())await far.evaluate(b=>b.dispatchEvent(new MouseEvent('click',{bubbles:true})));assert.equal(await map.getAttribute('data-position'),pos);
         if(game.id==='pattern'){
           const route=(await page.locator('#board').getAttribute('data-route')).split(',');
+          const rule=page.locator('.pattern-rule-pictures');
+          const fixedRule=await rule.innerHTML();
           await page.evaluate(()=>document.fonts.ready);
           assert.ok(await page.evaluate(()=>['Gamja Flower','Gowun Dodum'].every(name=>[...document.fonts].some(font=>font.family.replaceAll('"','')===name&&font.status==='loaded'))));
           await page.locator(`.interaction-cell[data-cell="${route[1]}"]`).click();assert.equal(await stage(),'0');
-          // Wrong choices, including a backwards move, cannot advance the path.
+          assert.equal(await rule.innerHTML(),fixedRule);
+          assert.equal(await page.locator(`.interaction-cell[data-cell="${route[0]}"]`).isDisabled(),true);
+          // Wrong flowers cannot advance the path.
           const wrong=await page.locator('.interaction-cell:not(:disabled)').evaluateAll((buttons,next)=>buttons.find(b=>b.dataset.cell!==next)?.dataset.cell,route[2]);
           assert.notEqual(wrong,undefined);
           for(let n=0;n<2;n++){await page.locator(`.interaction-cell[data-cell="${wrong}"]`).click();assert.equal(await map.getAttribute('data-position'),route[1]);assert.equal(await stage(),'0');}
@@ -68,6 +72,7 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
           await page.keyboard.press(direction);assert.equal(await map.getAttribute('data-position'),route[2]);
           assert.equal(await page.locator('.interaction-cell.hint,.interaction-arrows .hint').count(),0);
           assert.equal(await page.locator('.interaction-cell.visited').count(),3);
+          assert.equal(await rule.innerHTML(),fixedRule);
           assert.equal(await stage(),'0');
         }
         await interactionRound(page,game,async()=>assert.equal(await stage(),'0'));
@@ -75,6 +80,59 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
       assert.equal(await stage(),'1');await page.click('#settings');await page.click('#apply');await ready();assert.equal(await stage(),'0');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));console.log('INTERACTION PASS',game.id);
     }
+    const pattern=findGame('pattern');
+    await visit(pattern);
+    const routes=await page.evaluate(()=>patternRoutes);
+    const adjacent=(a,b)=>Math.abs(a%4-b%4)+Math.abs(Math.floor(a/4)-Math.floor(b/4))===1;
+    assert.ok(routes.length>=8);
+    assert.equal(new Set(routes.map(({path})=>path.slice(1).map((cell,i)=>cell-path[i]).join(','))).size,routes.length);
+    for(const {path,branch} of routes){
+      assert.equal(path.length,5);
+      assert.equal(new Set(path).size,5);
+      assert.ok([...path,branch].every(cell=>Number.isInteger(cell)&&cell>=0&&cell<12));
+      assert.ok(path.slice(1).every((cell,i)=>adjacent(cell,path[i])));
+      assert.ok(path.every((cell,i)=>path.slice(i+2).every(later=>!adjacent(cell,later))));
+      assert.deepEqual(path.filter(cell=>adjacent(cell,branch)),[path[1]]);
+      assert.ok(!path.includes(branch));
+    }
+    const assignments=await page.evaluate(()=>Array.from({length:20},()=>activity.deck().sort((a,b)=>a.id.localeCompare(b.id)).map(q=>q.route.path.join(','))));
+    assert.ok(assignments.every(routes=>routes.length===5&&new Set(routes).size===5));
+    assert.ok(new Set(assignments.map(routes=>routes.join('|'))).size>1);
+    const covered=new Set();
+    for(const [hero,offset] of [['jeongwon',0],['dogyeom',4]]){
+      await page.goto(base+`games/inference/pattern/?hero=${hero}`);await ready();
+      await page.evaluate(offset=>{const deck=activity.deck;activity.deck=()=>deck().map((q,i)=>({...q,route:patternRoutes[(offset+i)%patternRoutes.length]}));},offset);
+      await page.click('#settings');await page.click('#apply');await ready();
+      for(let round=0;round<5;round++){
+        const path=(await page.locator('#board').getAttribute('data-route')).split(',');covered.add(path.join(','));
+        const rule=page.locator('.pattern-rule-pictures');const fixed=await rule.innerHTML();
+        const question=Number(await page.locator('#board').getAttribute('data-question'));
+        assert.equal(await rule.locator('img').count(),question<3?4:6);
+        assert.equal(await rule.locator('.pattern-rule-group').count(),2);
+        const map=page.locator('.interaction-grid');
+        for(let step=1;step<path.length;step++){
+          await page.locator(`.interaction-cell[data-cell="${path[step]}"]`).click();
+          assert.equal(await map.getAttribute('data-position'),path[step]);
+          assert.equal(await rule.innerHTML(),fixed);
+          assert.equal(await page.locator(`.interaction-cell[data-cell="${path[step-1]}"]`).isDisabled(),true);
+          if(step===1){
+            const wrong=page.locator('.interaction-cell:not(:disabled)');
+            const branch=await wrong.evaluateAll((cells,next)=>cells.find(cell=>cell.dataset.cell!==next)?.dataset.cell,path[step+1]);
+            assert.notEqual(branch,undefined);
+            for(let n=0;n<2;n++)await page.locator(`.interaction-cell[data-cell="${branch}"]`).click();
+            assert.equal(await rule.innerHTML(),fixed);
+            assert.equal(await map.getAttribute('data-position'),path[step]);
+            assert.equal(await page.locator('.interaction-cell.hint').getAttribute('data-cell'),path[step+1]);
+          }
+          assert.equal(await stage(),String(round+(step===path.length-1?1:0)));
+        }
+        await page.click('#next');
+      }
+      await page.waitForSelector('#battleResult[open]');
+      assert.equal(await page.locator('.story-finale[data-stage="5"]').count(),1);
+    }
+    assert.equal(covered.size,routes.length);
+    console.log('FLOWER PATH PASS: all route templates, unique randomized paths, fixed AB/AAB examples and both heroes');
     assert.deepEqual(errors,[]);
   }finally{await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

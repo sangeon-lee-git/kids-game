@@ -155,11 +155,13 @@ body[data-game="pattern"] .pattern-rule {
   border-radius: 0 0 26px 22px;
   text-align: center;
 }
-.pattern-rule-pictures { display: flex; justify-content: center; align-items: center; gap: clamp(3px,1.3vw,10px); }
+.pattern-rule-pictures { display: flex; justify-content: center; align-items: center; gap: clamp(4px,1.3vw,10px); }
+.pattern-rule-group { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; padding: 4px; border-radius: 15px; background: #e9c98b80; }
 .pattern-example {
   display: grid;
   place-items: center;
   flex: 0 1 58px;
+  width: 58px;
   min-width: 0;
   aspect-ratio: 1;
   background: #fff2db url('assets/paper.jpg') repeat;
@@ -167,9 +169,7 @@ body[data-game="pattern"] .pattern-rule {
   border: 1px solid #e3cfa5;
 }
 .pattern-example img { display: block; width: 88%; height: 88%; object-fit: contain; }
-.pattern-example-current { border: 2px solid #a7aa69; }
-.pattern-unknown { color: var(--pattern-ink); font: 400 33px/1 'Gamja Flower', 'Malgun Gothic', sans-serif; }
-.pattern-separator { font-size: 23px; font-weight: 700; color: var(--pattern-ink); }
+.pattern-separator { font-size: 24px; font-weight: 700; color: #9a7245; }
 .pattern-rule-status { font-size: 13px; margin: 5px 0 0; color: #654931; }
 
 body[data-game="pattern"] .interaction-grid {
