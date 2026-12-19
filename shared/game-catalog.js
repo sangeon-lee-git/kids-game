@@ -169,7 +169,8 @@ const GameCatalog = {
       "art": "<span class=\"big-symbol\">🌷</span><i>✽</i>",
       "engine": "battle",
       "reward": "garden",
-      "interaction": "grid-navigation"
+      "interaction": "grid-navigation",
+      "stylesheet": "theme.css"
     },
     {
       "id": "detective",

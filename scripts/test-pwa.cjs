@@ -45,6 +45,12 @@ const games = catalog.games;
       const { area, id } = game;
       await page.goto(base + `games/${area}/${id}/?hero=dogyeom`);
       check(await page.evaluate(() => Park.hero) === 'dogyeom', 'offline hero query retained');
+      if (id === 'pattern') {
+        await page.waitForSelector('body[data-phase="playing"]');
+        await page.evaluate(() => document.fonts.ready);
+        check(await page.evaluate(() => ['Gamja Flower','Gowun Dodum'].every(name=>[...document.fonts].some(font=>font.family.replaceAll('"','')===name&&font.status==='loaded'))), 'flower path local fonts load offline');
+        check(await page.locator('.interaction-grid img').evaluateAll(async images=>{await Promise.all(images.map(image=>image.decode()));return images.length>12&&images.every(image=>image.naturalWidth>0);}), 'flower path board artwork loads offline');
+      }
       await completeGame(page, game);
       const exit = page.locator(resultSelector(game) + ' .park-home');
       check(await exit.locator('img').evaluate(img => img.complete && img.naturalWidth > 0), 'offline home picture loaded');

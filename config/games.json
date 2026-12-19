@@ -207,7 +207,8 @@
         "driver": "interaction"
       },
       "reward": "garden",
-      "interaction": "grid-navigation"
+      "interaction": "grid-navigation",
+      "stylesheet": "theme.css"
     },
     {
       "id": "detective",

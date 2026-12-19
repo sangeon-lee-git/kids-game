@@ -54,10 +54,21 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
         const map=page.locator('.interaction-grid');const pos=await map.getAttribute('data-position');
         const far=page.locator('.interaction-cell:disabled:not(.current)').first();if(await far.count())await far.evaluate(b=>b.dispatchEvent(new MouseEvent('click',{bubbles:true})));assert.equal(await map.getAttribute('data-position'),pos);
         if(game.id==='pattern'){
-          const route=(await page.locator('#board').getAttribute('data-route')).split(',');await page.locator(`.interaction-cell[data-cell="${route[1]}"]`).click();assert.equal(await stage(),'0');
+          const route=(await page.locator('#board').getAttribute('data-route')).split(',');
+          await page.evaluate(()=>document.fonts.ready);
+          assert.ok(await page.evaluate(()=>['Gamja Flower','Gowun Dodum'].every(name=>[...document.fonts].some(font=>font.family.replaceAll('"','')===name&&font.status==='loaded'))));
+          await page.locator(`.interaction-cell[data-cell="${route[1]}"]`).click();assert.equal(await stage(),'0');
           // Wrong choices, including a backwards move, cannot advance the path.
           const wrong=await page.locator('.interaction-cell:not(:disabled)').evaluateAll((buttons,next)=>buttons.find(b=>b.dataset.cell!==next)?.dataset.cell,route[2]);
-          if(wrong!==undefined){await page.locator(`.interaction-cell[data-cell="${wrong}"]`).click();assert.equal(await map.getAttribute('data-position'),route[1]);}
+          assert.notEqual(wrong,undefined);
+          for(let n=0;n<2;n++){await page.locator(`.interaction-cell[data-cell="${wrong}"]`).click();assert.equal(await map.getAttribute('data-position'),route[1]);assert.equal(await stage(),'0');}
+          assert.equal(await page.locator('.interaction-cell.hint').getAttribute('data-cell'),route[2]);
+          const direction=await page.locator('.interaction-arrows .hint').getAttribute('data-direction');
+          await page.click('#settings');await page.keyboard.press(direction);assert.equal(await map.getAttribute('data-position'),route[1]);await page.click('#settingsClose');
+          await page.keyboard.press(direction);assert.equal(await map.getAttribute('data-position'),route[2]);
+          assert.equal(await page.locator('.interaction-cell.hint,.interaction-arrows .hint').count(),0);
+          assert.equal(await page.locator('.interaction-cell.visited').count(),3);
+          assert.equal(await stage(),'0');
         }
         await interactionRound(page,game,async()=>assert.equal(await stage(),'0'));
       }

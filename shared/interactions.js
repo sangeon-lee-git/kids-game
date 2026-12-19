@@ -102,33 +102,42 @@ const Interaction = (() => {
   }
 
   // A grid is an actual set of neighboring cells. A move changes position only if accepted.
-  function grid(ctx, {cells,columns,start,accept,onMove,description,onFinish,wrongMessage='다음에 갈 곳을 살펴봐!'}) {
+  function grid(ctx, {cells,columns,start,accept,onMove,description,onFinish,onWrong,showTrail=false,keyboard=false,wrongMessage='다음에 갈 곳을 살펴봐!'}) {
     const {board,el,isPlaying,feedback,hero}=ctx;
     const map=el('div','interaction-grid');map.style.setProperty('--grid-columns',columns);
     let position=start, mistakes=0, finished=false;
+    const visited = new Set([start]);
     const buttons=cells.map((cell,index)=>{
       const b=el('button','interaction-cell');b.type='button';b.dataset.cell=index;
       b.onclick=()=>move(index);return b;
     });
-    const directions=[[-columns,'↑'],[-1,'←'],[1,'→'],[columns,'↓']];
+    const directions=[[-columns,'↑','위','ArrowUp'],[-1,'←','왼쪽','ArrowLeft'],[1,'→','오른쪽','ArrowRight'],[columns,'↓','아래','ArrowDown']];
     const arrows=el('div','interaction-arrows');
-    const arrowButtons=directions.map(([delta,label])=>{const b=el('button','small',label);b.type='button';b.onclick=()=>move(position+delta);return b;});
+    const arrowButtons=directions.map(([delta,label,name,key])=>{const b=el('button','small',label);b.type='button';b.onclick=()=>move(position+delta);if(keyboard){b.setAttribute('aria-label',name+'으로 이동');b.dataset.direction=key;}return b;});
     const adjacent=index=>index>=0&&index<cells.length&&Math.abs(index%columns-position%columns)+Math.abs(Math.floor(index/columns)-Math.floor(position/columns))===1;
     function draw(){
       buttons.forEach((b,i)=>{b.textContent=cells[i].text||'·';if(cells[i].art)b.innerHTML=cells[i].art;b.setAttribute('aria-label',cells[i].label||'길 '+(i+1));b.classList.toggle('current',i===position);b.classList.toggle('blocked',!!cells[i].blocked);b.classList.toggle('goal',!!cells[i].goal);b.classList.remove('hint');b.disabled=finished||!adjacent(i)||!!cells[i].blocked;
         if(i===position){const img=el('img','interaction-player');img.src=hero.image;img.alt=hero.name;b.append(img);}
+        if(showTrail){b.classList.toggle('visited',visited.has(i));b.setAttribute('aria-current',i===position?'true':'false');b.setAttribute('aria-label',(cells[i].label||'길 '+(i+1))+(i===position?' · 현재 위치':''));}
       });
-      arrowButtons.forEach((b,i)=>b.disabled=finished||!adjacent(position+directions[i][0])||!!cells[position+directions[i][0]]?.blocked);
+      arrowButtons.forEach((b,i)=>{b.classList.remove('hint');b.disabled=finished||!adjacent(position+directions[i][0])||!!cells[position+directions[i][0]]?.blocked;});
       map.dataset.position=position;
     }
     function move(index){
       if(finished||!isPlaying()||!adjacent(index)||cells[index].blocked)return;
       const result=accept(index,position);
-      if(!result){mistakes++;feedback.textContent=wrongMessage;if(mistakes>=2)buttons.forEach((b,i)=>{if(adjacent(i)&&!cells[i].blocked&&description(i,position))b.classList.add('hint');});return;}
-      position=index;mistakes=0;const done=onMove(index);finished=done===true;draw();if(finished)onFinish();
+      if(!result){mistakes++;feedback.textContent=wrongMessage;onWrong?.(mistakes);if(mistakes>=2){buttons.forEach((b,i)=>{if(adjacent(i)&&!cells[i].blocked&&description(i,position))b.classList.add('hint');});if(showTrail)arrowButtons.forEach((b,i)=>{const target=position+directions[i][0];if(!b.disabled&&description(target,position))b.classList.add('hint');});}return;}
+      position=index;visited.add(index);mistakes=0;const done=onMove(index);finished=done===true;draw();if(finished)onFinish();
     }
     map.append(...buttons);arrows.append(...arrowButtons);board.append(map,arrows);draw();
-    return {get position(){return position;}};
+    const keydown = event => {
+      const direction = directions.find(([, , , key]) => key === event.key);
+      if (!direction || !map.isConnected || !isPlaying() || event.target.closest?.('input,select,textarea,dialog')) return;
+      event.preventDefault();
+      if (!event.repeat) move(position+direction[0]);
+    };
+    if (keyboard) document.addEventListener('keydown',keydown);
+    return {get position(){return position;},dispose(){if(keyboard)document.removeEventListener('keydown',keydown);}};
   }
   return {countGroup,memory,grid};
 })();
