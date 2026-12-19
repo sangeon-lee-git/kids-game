@@ -263,5 +263,16 @@ const SoheeLines = {
   "english/cup": "Cup",
   "english/hat": "Hat",
   "english/key": "Key",
-  "english/star": "Star"
+  "english/star": "Star",
+  "battle/count-compare": "별을 하나씩 모두 세고, 어느 쪽이 더 많은지 또는 적은지 골라 봐.",
+  "battle/count-train": "기차 칸을 차례로 세고 마지막 숫자를 찾아 줘.",
+  "battle/order-scenes": "그림 세 장을 처음부터 마지막까지 순서대로 골라 봐.",
+  "battle/memory-match": "카드 두 장을 뒤집어서 짝꿍을 찾아 줘.",
+  "battle/flower-walk": "꽃의 반복 규칙을 따라 한 칸씩 걸어가 보자.",
+  "battle/tool-walk": "알맞은 도구를 찾아서 필요한 곳까지 가져가 보자.",
+  "park/count-1": "하나",
+  "park/count-2": "둘",
+  "park/count-3": "셋",
+  "park/count-4": "넷",
+  "park/count-5": "다섯"
 };

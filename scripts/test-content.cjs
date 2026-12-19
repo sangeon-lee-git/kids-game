@@ -31,9 +31,10 @@ const { createServer } = require('./serve.cjs');
     for (const game of catalog.games.filter(game => ['battle', 'lesson'].includes(game.engine))) {
       await page.goto('http://127.0.0.1:' + server.address().port + '/kids-game/games/' + game.area + '/' + game.id + '/');
       await page.waitForFunction(() => !ParkCountdown.showing);
-      total += await page.evaluate(engine => {
+      total += await page.evaluate(({engine, driver}) => {
         const questions = activity.deck();
         ActivityValidation.deck(questions, engine === 'battle');
+        if (driver === 'interaction') return questions.length;
         const el = (tag, className, text) => {
           const element = document.createElement(tag);
           element.className = className || '';
@@ -68,7 +69,7 @@ const { createServer } = require('./serve.cjs');
           }
         }
         return questions.length;
-      }, game.engine);
+      }, {engine:game.engine,driver:game.test.driver});
     }
     console.log('Content validation passed for', total, 'questions and invalid-data fixtures.');
   } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }

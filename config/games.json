@@ -36,9 +36,10 @@
       "art": "<span class=\"big-symbol\">ㄱㅏ</span><i>✦</i>",
       "engine": "battle",
       "test": {
-        "driver": "battle-choice"
+        "driver": "interaction"
       },
-      "reward": "robot"
+      "reward": "robot",
+      "interaction": "ordered-choice"
     },
     {
       "id": "word-pieces",
@@ -51,7 +52,8 @@
       "test": {
         "driver": "battle-steps"
       },
-      "reward": "book"
+      "reward": "book",
+      "interaction": "ordered-choice"
     },
     {
       "id": "more-less",
@@ -62,9 +64,10 @@
       "art": "<span class=\"big-symbol\">★★</span><i>✦</i>",
       "engine": "battle",
       "test": {
-        "driver": "battle-compare"
+        "driver": "interaction"
       },
-      "reward": "balloon"
+      "reward": "balloon",
+      "interaction": "count-choice"
     },
     {
       "id": "star-combine",
@@ -77,7 +80,8 @@
       "test": {
         "driver": "battle-choice"
       },
-      "reward": "spaceship"
+      "reward": "spaceship",
+      "interaction": "count-choice"
     },
     {
       "id": "shadows",
@@ -88,9 +92,10 @@
       "art": "<span class=\"big-symbol\">☂</span><i>✦</i>",
       "engine": "battle",
       "test": {
-        "driver": "battle-choice"
+        "driver": "interaction"
       },
-      "reward": "theater"
+      "reward": "theater",
+      "interaction": "memory-pairs"
     },
     {
       "id": "story-order",
@@ -101,9 +106,10 @@
       "art": "<span class=\"big-symbol\">🎈</span><i>✧</i>",
       "engine": "battle",
       "test": {
-        "driver": "battle-choice"
+        "driver": "interaction"
       },
-      "reward": "animation"
+      "reward": "animation",
+      "interaction": "ordered-choice"
     },
     {
       "id": "tools",
@@ -114,9 +120,10 @@
       "art": "<span class=\"big-symbol\">🔦</span><i>✦</i>",
       "engine": "battle",
       "test": {
-        "driver": "battle-choice"
+        "driver": "interaction"
       },
-      "reward": "repair"
+      "reward": "repair",
+      "interaction": "grid-navigation"
     },
     {
       "id": "picture-pieces",
@@ -127,9 +134,10 @@
       "art": "<span class=\"big-symbol\">🧩</span><i>✧</i>",
       "engine": "battle",
       "test": {
-        "driver": "battle-choice"
+        "driver": "interaction"
       },
-      "reward": "puzzle"
+      "reward": "puzzle",
+      "interaction": "ordered-choice"
     },
     {
       "id": "battle",
@@ -142,7 +150,8 @@
       "test": {
         "driver": "hangul-battle"
       },
-      "reward": "forest"
+      "reward": "forest",
+      "interaction": "choice"
     },
     {
       "id": "pairs",
@@ -155,7 +164,8 @@
       "test": {
         "driver": "hangul-pairs"
       },
-      "reward": "friends"
+      "reward": "friends",
+      "interaction": "memory-pairs"
     },
     {
       "id": "count",
@@ -168,7 +178,8 @@
       "test": {
         "driver": "lesson"
       },
-      "reward": "rocket"
+      "reward": "rocket",
+      "interaction": "count-choice"
     },
     {
       "id": "train",
@@ -177,11 +188,12 @@
       "description": "비어 있는 기차 칸에 숫자를 태워요.",
       "skill": "수의 순서",
       "art": "<span class=\"big-symbol\">🚂</span><i>✦</i>",
-      "engine": "lesson",
+      "engine": "battle",
       "test": {
-        "driver": "lesson"
+        "driver": "interaction"
       },
-      "reward": "train"
+      "reward": "train",
+      "interaction": "count-choice"
     },
     {
       "id": "pattern",
@@ -190,11 +202,12 @@
       "description": "다음 무늬를 찾아 나비가 오는 꽃길을 만들어요.",
       "skill": "규칙 찾기",
       "art": "<span class=\"big-symbol\">🌷</span><i>✽</i>",
-      "engine": "lesson",
+      "engine": "battle",
       "test": {
-        "driver": "lesson"
+        "driver": "interaction"
       },
-      "reward": "garden"
+      "reward": "garden",
+      "interaction": "grid-navigation"
     },
     {
       "id": "detective",
@@ -207,7 +220,8 @@
       "test": {
         "driver": "lesson"
       },
-      "reward": "safari"
+      "reward": "safari",
+      "interaction": "choice"
     },
     {
       "id": "basket",
@@ -220,7 +234,8 @@
       "test": {
         "driver": "lesson"
       },
-      "reward": "picnic"
+      "reward": "picnic",
+      "interaction": "choice"
     },
     {
       "id": "trail",
@@ -233,7 +248,8 @@
       "test": {
         "driver": "lesson"
       },
-      "reward": "rescue"
+      "reward": "rescue",
+      "interaction": "grid-navigation"
     },
     {
       "id": "alphabet-dino",
@@ -244,9 +260,10 @@
       "art": "<span class=\"big-symbol\">🦕</span><i>✦</i>",
       "engine": "battle",
       "test": {
-        "driver": "battle-choice"
+        "driver": "interaction"
       },
-      "reward": "dino-hatch"
+      "reward": "dino-hatch",
+      "interaction": "memory-pairs"
     },
     {
       "id": "animal-listen",
@@ -257,9 +274,10 @@
       "art": "<span class=\"big-symbol\">🐶</span><i>✦</i>",
       "engine": "battle",
       "test": {
-        "driver": "battle-choice"
+        "driver": "interaction"
       },
-      "reward": "zoo"
+      "reward": "zoo",
+      "interaction": "memory-pairs"
     },
     {
       "id": "rainbow-colors",
@@ -272,7 +290,8 @@
       "test": {
         "driver": "battle-choice"
       },
-      "reward": "rainbow"
+      "reward": "rainbow",
+      "interaction": "choice"
     },
     {
       "id": "word-flight",
@@ -285,7 +304,8 @@
       "test": {
         "driver": "battle-choice"
       },
-      "reward": "airplane"
+      "reward": "airplane",
+      "interaction": "choice"
     }
   ]
 }

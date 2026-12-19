@@ -15944,5 +15944,675 @@
     },
     "audio_sha256": "73da4b5333c25bdbe263fa0ac7dd6dd06e861d56306c198131f48188906bfe65",
     "origin": "generated"
+  },
+  "sohee/battle/count-compare": {
+    "text": "별을 하나씩 모두 세고, 어느 쪽이 더 많은지 또는 적은지 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ddc043230475b27fc837dee418d2d47b185efea35ab430ef954f692fca3165f5",
+    "origin": "generated"
+  },
+  "sohee/battle/count-train": {
+    "text": "기차 칸을 차례로 세고 마지막 숫자를 찾아 줘.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ccfd8d335e8c0aec67cf4de261d1d77e09649be62cf89011bbac36306d9b53d4",
+    "origin": "generated"
+  },
+  "sohee/battle/order-scenes": {
+    "text": "그림 세 장을 처음부터 마지막까지 순서대로 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "53c03cc9dab1d2891c007ddd6d3e188340a30c3aa9cc8190cacd0a87ea5f3ab7",
+    "origin": "generated"
+  },
+  "sohee/battle/memory-match": {
+    "text": "카드 두 장을 뒤집어서 짝꿍을 찾아 줘.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "f5d241c07bd38f1884ca76c15266b16b2703f9efd79724ced9eb19c8e38fc9c0",
+    "origin": "generated"
+  },
+  "sohee/battle/flower-walk": {
+    "text": "꽃의 반복 규칙을 따라 한 칸씩 걸어가 보자.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "5d24d6333e346f792cfc6cb47d80434fd49c04f565eb031ff55a1ad8281c4bee",
+    "origin": "generated"
+  },
+  "sohee/battle/tool-walk": {
+    "text": "알맞은 도구를 찾아서 필요한 곳까지 가져가 보자.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "36f31f570b862fdc9d2f176a303e6c6f229eb5f1a5f8ad929cc94ef19ecf3493",
+    "origin": "generated"
+  },
+  "vivian/battle/count-compare": {
+    "text": "별을 하나씩 모두 세고, 어느 쪽이 더 많은지 또는 적은지 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "50b2c6d3f157862e3573af6c3449060564546f39654934baaf739d16faed9e0b",
+    "origin": "generated"
+  },
+  "vivian/battle/count-train": {
+    "text": "기차 칸을 차례로 세고 마지막 숫자를 찾아 줘.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "ba8293d89f1de095c4126821d229d9c7dd2976afd8cd28f78f72681f79ae65df",
+    "origin": "generated"
+  },
+  "vivian/battle/order-scenes": {
+    "text": "그림 세 장을 처음부터 마지막까지 순서대로 골라 봐.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "a7988bdd7eca2e66637c59e5adca68b4c723ea9ad5cce17f36cf690c06445d79",
+    "origin": "generated"
+  },
+  "vivian/battle/memory-match": {
+    "text": "카드 두 장을 뒤집어서 짝꿍을 찾아 줘.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "d13d76217a37cc3a7ce64b3c01c6aadf628b40bede5c358275b03f9cb90a97d1",
+    "origin": "generated"
+  },
+  "vivian/battle/flower-walk": {
+    "text": "꽃의 반복 규칙을 따라 한 칸씩 걸어가 보자.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "3ce2f55df083db58ad5b11598fde7707e6ea2dbb245e3db786bf4450e5e8745e",
+    "origin": "generated"
+  },
+  "vivian/battle/tool-walk": {
+    "text": "알맞은 도구를 찾아서 필요한 곳까지 가져가 보자.",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 220,
+      "style": "Speak in Korean with a cheerful, light, friendly tone for a young child. Keep pronunciation clear and the pace relaxed.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      }
+    },
+    "audio_sha256": "0f73125e3965a41b230fdd443b4177305ac0d3b05f904383e7ddf1596cc14d74",
+    "origin": "generated"
+  },
+  "sohee/park/count-1": {
+    "text": "하나",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 328,
+      "max_tokens": 48,
+      "style": "Speak one Korean number clearly and warmly for a young child, once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "29988a257d1874400f7745753ac867f544b361d19651e73cf179f0e4dcc2c326",
+    "origin": "generated"
+  },
+  "sohee/park/count-2": {
+    "text": "둘",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak one Korean number clearly and warmly for a young child, once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "456e94db25a707e2897c1c4f157d70786c573ccb0d1510f75217f649e27be030",
+    "origin": "generated"
+  },
+  "sohee/park/count-3": {
+    "text": "셋",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 329,
+      "max_tokens": 24,
+      "style": "Speak one Korean number clearly and warmly for a young child, once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "032e360ce8995c14d6ad02365d188e2efc3b2526f194ab1f5c6fcf08879c459b",
+    "origin": "generated"
+  },
+  "sohee/park/count-4": {
+    "text": "넷",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak one Korean number clearly and warmly for a young child, once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "7989eca1c3ffdb3b03d609c4601ae81b92c32fceb0472d96e2ee1b2811c79dc1",
+    "origin": "generated"
+  },
+  "sohee/park/count-5": {
+    "text": "다섯",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak one Korean number clearly and warmly for a young child, once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "f0f72080ec7cc968c8053d90488f9a5a07150d8971f27b2342af29c8146eadc5",
+    "origin": "generated"
+  },
+  "vivian/park/count-1": {
+    "text": "하나",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak one Korean number clearly and warmly for a young child, once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "15b0d19c1cf5d0c76ccfcbcbf5a835a9d24534033603a0768da1b3fd3921aef6",
+    "origin": "generated"
+  },
+  "vivian/park/count-2": {
+    "text": "둘",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak one Korean number clearly and warmly for a young child, once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "062e5df86aa8d8f58476e7a4e9820e54adcb06d8aec7a6251da9abd78057f50e",
+    "origin": "generated"
+  },
+  "vivian/park/count-3": {
+    "text": "셋",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak one Korean number clearly and warmly for a young child, once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "8bbf1b0b6d7515e598f8e7cd0f429165cd828a702ecb77322477c08393e66ce7",
+    "origin": "generated"
+  },
+  "vivian/park/count-4": {
+    "text": "넷",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 328,
+      "max_tokens": 48,
+      "style": "Speak one Korean number clearly and warmly for a young child, once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "64f9c6bbe704541b6b9dfc006ea4509845033fd6932d80622df8fda86f9d9aac",
+    "origin": "generated"
+  },
+  "vivian/park/count-5": {
+    "text": "다섯",
+    "settings": {
+      "model": "qwen-sohee-q8.gguf",
+      "language": "ko",
+      "seed": 327,
+      "max_tokens": 48,
+      "style": "Speak one Korean number clearly and warmly for a young child, once, then stop.",
+      "speakers": {
+        "sohee": {
+          "semitones": 2,
+          "high_shelf_db": 0
+        },
+        "vivian": {
+          "semitones": 1,
+          "high_shelf_db": 1.5
+        }
+      },
+      "encoding": {
+        "sample_rate": 24000,
+        "quality": 5,
+        "loudness": -20,
+        "peak": -1.5,
+        "range": 8,
+        "padding": 0.15
+      },
+      "terminal_punctuation": "."
+    },
+    "audio_sha256": "8f694797d946e6f762647887781b5fa73637a4055f81cfded0dd182f23a7f4a7",
+    "origin": "generated"
   }
 }

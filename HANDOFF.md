@@ -31,6 +31,39 @@
 
 ## 기획 검토와 구현 순서
 
+### 기존 선택형 10개 게임 조작 재분배 · 승인 후 구현
+
+사용자가 새로운 10개 게임 기획을 보류하고, 현재 20개 게임 중 선택형 15개에서 10개를 다른 기존 조작 방식으로 변경하도록 요청했다. 배정은 학습 목표와 기존 이야기 연출을 고려하며 게임 ID와 완료 도장 기록을 유지한다.
+
+| 게임 | 새 조작 | 핵심 행동 |
+| --- | --- | --- |
+| [별 무리 대전](games/numbers/more-less/DESIGN.md) | `count-choice` | 두 별 무리를 하나씩 터치해 센 뒤 비교 |
+| [칙칙폭폭 숫자 기차](games/numbers/train/DESIGN.md) | `count-choice` | 기차 칸을 순서대로 세며 빈 칸의 수 선택 |
+| [글자 블록 대전](games/hangul/blocks/DESIGN.md) | `ordered-choice` | 자음 다음 모음을 순서대로 조립 |
+| [이야기 순서 대전](games/inference/story-order/DESIGN.md) | `ordered-choice` | 세 장면을 시간 순서대로 완성 |
+| [그림 조각 대전](games/thinking/picture-pieces/DESIGN.md) | `ordered-choice` | 두 빈 부분을 정해진 순서로 찾아 채우기 |
+| [그림자 대전](games/inference/shadows/DESIGN.md) | `memory-pairs` | 색깔 그림 카드와 그림자 카드 짝 찾기 |
+| [알파벳 공룡](games/english/alphabet-dino/DESIGN.md) | `memory-pairs` | 뒤집은 대문자 카드의 동일한 글자 짝 찾기 |
+| [영어 동물 친구](games/english/animal-listen/DESIGN.md) | `memory-pairs` | 영어 음성 카드와 동물 그림 카드 짝 찾기 |
+| [알록달록 꽃길](games/inference/pattern/DESIGN.md) | `grid-navigation` | 반복 무늬 규칙을 따라 격자로 이동 |
+| [척척 도구 대전](games/thinking/tools/DESIGN.md) | `grid-navigation` | 상황에 필요한 도구까지 이동한 뒤 가져오기 |
+
+| 주 조작 ID | 현재 | 변경 후 |
+| --- | ---: | ---: |
+| choice | 15 | 5 |
+| count-choice | 2 | 4 |
+| ordered-choice | 1 | 4 |
+| memory-pairs | 1 | 4 |
+| grid-navigation | 1 | 3 |
+| 합계 | 20 | 20 |
+
+선택형 유지 대상은 숲속 별빛 대전, 꼬마 동물 탐정, 쏙쏙 바구니, 무지개 색깔, 영어 단어 여행이다. 공통 조작 분류·등록 기반을 먼저 기획하고 기존 진행기를 재사용하거나 필요한 방식에 맞게 공통 구성요소를 추출한다. **count-choice**는 실제 세기 이후 정답을 허용한다. **ordered-choice**는 한 문제의 모든 순서가 완료되어야 진행한다. **memory-pairs**는 2쌍과 3쌍의 두 보드로 다섯 쌍을 맞춰 기존 결말과 연결하고, 한글 짝꿍 카드의 기존 설정은 유지한다. **grid-navigation**은 직접 한 칸씩 이동해 학습 목표에 도달하는 방식이다. 공통 음성·PWA·테스트는 새 조작과 함께 갱신한다. 새 10개 게임 기획은 별도 작업으로 보관한다.
+
+사용자가 시작을 승인해 구현했다. 주 조작 등록은 `config/interactions.json`과 `config/games.json`, 직접 조작 구성요소는 `shared/interactions.js` 및 `shared/interactions.css`, 분포 보고서는 `docs/GAMES.md`에서 관리한다. 테스트는 `scripts/test-interactions.cjs`와 기존 브라우저 드라이버를 사용한다.
+
+검증: 20개 게임 두 캐릭터 완료, 조작별 중간 단계·오답·중복 입력·설정과 재시작, 320~1280px 화면·집 복귀·기존 한글 및 영어 설정, 20개 게임 오프라인 완료, PWA 저장 실패 복구와 언어별 음성 전환을 확인했다. 새 안내 및 세기 대사 11개/녹음 22개를 더해 전체 대본 275개·녹음 550개다. 최종 캐시 버전은 `7cf5f76ebf02c4a4`, 647개 파일이다.
+
+
 ### 영어 구역 추가 기획 · 승인 및 구현
 
 영어를 다섯 번째 구역으로 추가하고 네 게임으로 시작한다. 승인 후 기존 16개에 더해 총 20개 게임이 된다. 공통 진행기, 캐릭터, 집 그림 버튼, 도장, 다시 하기, 보호자 설정과 PWA 업데이트를 활용한다.

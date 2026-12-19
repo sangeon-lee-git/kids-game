@@ -12,6 +12,8 @@ pnpm game:new --area numbers --id number-bridge --name "숫자 다리 대전"
 
 구역은 `hangul`, `numbers`, `inference`, `thinking`, `english` 중에서 고른다. 게임 ID는 영문 소문자·숫자·하이픈으로 만들고 전체 게임에서 중복되지 않게 한다. 그림·안내 문장·아이의 조작·정답과 오답 반응·검토할 장면을 기획서에 적어 사용자에게 보여 준다. **사용자 승인 후** 다음 단계로 간다.
 
+새 게임 기획 시 [조작 방식 목록과 개발 기준](INTERACTION_PATTERNS.md) 및 [현재 분포](GAMES.md#조작-방식-분포)를 확인한다. 신규 조작에 적합한 UI·완료 조건·오답 검증을 기획서에 명시한다.
+
 ## 2. 승인된 게임의 기본 코드 생성
 
 ```powershell
@@ -29,6 +31,7 @@ pnpm game:init --area numbers --id number-bridge --approved
 | `id`, `area` | 게임 주소와 완료 도장 키의 기준. 이미 배포한 ID는 유지한다. |
 | `name`, `description`, `skill` | 이름, 입장권 설명, 학습 항목 |
 | `art` | 입장권 그림의 로컬 HTML/SVG 표현. 기존 항목의 작성 형태를 참고한다. |
+| `interaction` | 아이가 직접 하는 주 조작 ID. `config/interactions.json`의 등록 유형과 일치해야 한다. |
 | `engine` | `battle`, `lesson`, 또는 기존 한글 게임용 `hangul-battle`·`hangul-pairs` |
 | `test` | 이 게임을 브라우저에서 끝까지 푸는 검사 방식 |
 
@@ -62,6 +65,7 @@ pnpm game:init --area numbers --id number-bridge --approved
 
 | `test.driver` | 적용 대상 |
 | --- | --- |
+| `interaction` | 공통 직접 세기·순서 완성·카드 짝·격자 이동, 실제 UI 조작 검사 |
 | `battle-choice` | 문제 ID에 대응하는 `answer`를 한 번 고르는 기본 대전 |
 | `battle-steps` | 낱말 조각처럼 `.word-slot.filled` 수에 따라 `answer` 배열을 순서대로 고르는 대전 |
 | `battle-compare` | 별 무리처럼 좌우 별 수가 바뀌는 수량 비교 대전 |

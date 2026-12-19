@@ -22,7 +22,7 @@ const games = catalog.games.map(game => [game.area, game.id]);
         await page.goto(base + `games/${area}/${id}/?hero=dogyeom`);
         await page.waitForFunction(() => !ParkCountdown.showing);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `overflow ${id} ${width}`);
-        const boxes = await page.locator('#choices button, #answers button, #memoryGrid button').evaluateAll(buttons => buttons.map(b => ({ width: b.offsetWidth, height: b.offsetHeight })));
+        const boxes = await page.locator('#choices button, #answers button, #memoryGrid button, .interaction-card, .interaction-count-item, .interaction-cell').evaluateAll(buttons => buttons.map(b => ({ width: b.offsetWidth, height: b.offsetHeight })));
         assert.ok(boxes.every(box => box.width >= 44 && box.height >= 44), `small targets ${id} ${width}`);
         if ([390,1280].includes(width)) await page.screenshot({ path: path.join(folder, `${id}-${width}.png`), fullPage: true });
       }
@@ -32,8 +32,7 @@ const games = catalog.games.map(game => [game.area, game.id]);
       await page.setViewportSize({ width, height: 900 });
       await page.goto(base + 'games/numbers/more-less/?hero=dogyeom');
       await page.waitForSelector('body[data-phase="playing"]');
-      const key = await answer(page);
-      await page.locator('#choices button').evaluateAll((buttons,key) => buttons.find(b => b.dataset.key === key).click(), key);
+      await require('./lib/browser-games.cjs').interactionRound(page,require('./lib/browser-games.cjs').findGame('more-less'));
       await page.waitForTimeout(370);
       const illustration = await page.locator('.story-art').boundingBox();
       assert.ok(illustration.width > 250 && illustration.x >= 0 && illustration.x + illustration.width <= width, 'story fits viewport');

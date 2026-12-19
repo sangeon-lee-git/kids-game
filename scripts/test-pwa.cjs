@@ -64,6 +64,10 @@ const games = catalog.games;
     }), 'both narration voices available offline, including query strings');
     await page.goto(base + 'games/numbers/star-combine/?hero=dogyeom');
     await page.waitForSelector('body[data-phase="playing"]');
+    // Chromium can report online after a service-worker navigation even though requests are blocked. Reapply emulation on the destination page.
+    await context.setOffline(false);
+    await context.setOffline(true);
+    await page.waitForFunction(() => !navigator.onLine);
     const routed = await page.evaluate(() => {
       const calls = [];
       const OriginalAudio = window.Audio;
@@ -78,7 +82,7 @@ const games = catalog.games;
       window.Audio = OriginalAudio;
       return calls;
     });
-    check(routed.length === 2 && routed[0].includes('/sohee/battle/') && routed[1].includes('/sohee/english/'), 'offline device voice falls back to saved Korean and English recordings');
+    check(routed.length === 2 && routed[0].includes('/sohee/battle/') && routed[1].includes('/sohee/english/'), 'offline device voice falls back to saved Korean and English recordings: ' + JSON.stringify(routed));
     await page.goto(base + 'unknown-page/');
     check((await page.locator('h1').textContent()).includes('놀이공원'), 'offline unknown route has a useful fallback');
     await page.goto(base);

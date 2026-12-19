@@ -65,7 +65,10 @@ function checkSite(root = ROOT) {
     const recording = recordings[speaker + '/' + key];
     assert.ok(recording, 'Missing recording history: ' + speaker + '/' + key);
     assert.equal(recording.text, words, 'Narration script changed: ' + key);
-    const expected = key.startsWith('english/') ? { ...voiceSettings, language: 'en', max_tokens: 48, terminal_punctuation: '.', style: 'Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.', ...englishPronunciation[speaker + '/' + key] } : voiceSettings;
+    const shortCount = /^park\/count-[1-5]$/.test(key);
+    const countSeed = ['sohee/park/count-1','sohee/park/count-3','vivian/park/count-4'].includes(speaker + '/' + key) ? 328 : voiceSettings.seed;
+    const shortThree = speaker === 'sohee' && key === 'park/count-3';
+    const expected = shortCount ? { ...voiceSettings, seed: shortThree ? 329 : countSeed, max_tokens: shortThree ? 24 : 48, terminal_punctuation: '.', style: 'Speak one Korean number clearly and warmly for a young child, once, then stop.' } : key.startsWith('english/') ? { ...voiceSettings, language: 'en', max_tokens: 48, terminal_punctuation: '.', style: 'Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.', ...englishPronunciation[speaker + '/' + key] } : voiceSettings;
     assert.deepEqual(recording.settings, expected, 'Narration settings changed: ' + key);
     assert.equal(recording.audio_sha256, crypto.createHash('sha256').update(bytes).digest('hex'), 'Recording changed: ' + key);
     voices++;

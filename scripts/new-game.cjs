@@ -51,7 +51,7 @@ function initializeGame(options, root = ROOT) {
   const game = { id: options.id, area: options.area, name,
     description: options.description || '승인한 기획에 맞는 놀이 설명을 적어 주세요.',
     skill: options.skill || '학습 목표', art: '<span class="big-symbol">★</span><i>✦</i>',
-    engine, test: { driver: engine === 'battle' ? 'battle-choice' : 'lesson' }, scaffold: true };
+    engine, interaction: 'choice', test: { driver: engine === 'battle' ? 'battle-choice' : 'lesson' }, scaffold: true };
   const source = fs.readFileSync(path.join(root, 'templates/games', engine + '-game.js'), 'utf8');
   fs.writeFileSync(path.join(folder, 'game.js'), source);
   catalog.games.push(game);

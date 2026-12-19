@@ -24,10 +24,46 @@ async function battleAnswer(page, game) {
     return String(q.answer);
   }, game.test.driver);
 }
+
+async function interactionRound(page, game, partial = async () => {}) {
+  await page.waitForSelector('body[data-phase="playing"]');
+  const click = async selector => { await page.locator(selector).click(); if (!(await page.locator('#next').isVisible())) await partial(); };
+  const choice = async key => { await click('#choices button[data-key="'+key+'"]'); };
+  const question = () => page.evaluate(() => activity.deck().find(q=>q.id===document.getElementById('board').dataset.question));
+  if (game.interaction==='count-choice') {
+    const buttons=page.locator('.interaction-count-item');
+    for(let i=0;i<await buttons.count();i++){await buttons.nth(i).click();await partial();}
+    const key=game.id==='more-less'?await page.locator('#board').getAttribute('data-correct-key'):(await question()).answer;
+    await choice(key);
+  } else if (game.interaction==='ordered-choice') {
+    const q=await question();
+    const filled=await page.locator('.word-slot.filled').count();
+    for(const key of q.answer.slice(filled)) await choice(key);
+  } else if (game.interaction==='memory-pairs') {
+    const cards=page.locator('.interaction-card:not(.matched)');const pair=await cards.first().getAttribute('data-pair');
+    const indices=await cards.evaluateAll((buttons,pair)=>buttons.filter(b=>b.dataset.pair===pair).map(b=>b.dataset.cardIndex),pair);
+    for(const index of indices)await click('.interaction-card[data-card-index="'+index+'"]');
+  } else if (game.interaction==='grid-navigation') {
+    const map=page.locator('.interaction-grid');
+    if(game.id==='pattern'){
+      const path=(await page.locator('#board').getAttribute('data-route')).split(',');const i=path.indexOf(await map.getAttribute('data-position'));
+      for(const cell of path.slice(i+1))await click('.interaction-cell[data-cell="'+cell+'"]');
+    }else{
+      const target=Number(await page.locator('#board').getAttribute('data-tool-cell'));const goal=Number(await page.locator('#board').getAttribute('data-goal-cell'));const blocked=(await page.locator('#board').getAttribute('data-wrong-cells')).split(',').map(Number);
+      function route(from,to,avoid){const queue=[[from]],seen=new Set([from]);while(queue.length){const path=queue.shift(),end=path.at(-1);if(end===to)return path.slice(1);for(let i=0;i<9;i++){if(seen.has(i)||avoid.includes(i)||Math.abs(i%3-end%3)+Math.abs(Math.floor(i/3)-Math.floor(end/3))!==1)continue;seen.add(i);queue.push([...path,i]);}}throw Error('No path');}
+      for(const cell of route(Number(await map.getAttribute('data-position')),target,[...blocked,goal]))await click('.interaction-cell[data-cell="'+cell+'"]');
+      for(const cell of route(target,goal,[]))await click('.interaction-cell[data-cell="'+cell+'"]');
+    }
+  } else throw Error('Unknown interaction '+game.id);
+  await page.waitForSelector('body[data-phase="between"]');
+}
+
 async function completeGame(page, game, root = ROOT) {
   await ready(page);
   if (game.test.driver === 'custom') {
     await require(path.join(root, gameDirectory(game), game.test.file)).complete(page, game);
+  } else if (game.test.driver === 'interaction') {
+    for(let round=0;round<5;round++){await interactionRound(page,game);await page.click('#next');}
   } else if (game.engine === 'battle') {
     for (let round = 0; round < 5; round++) {
       await page.waitForSelector('body[data-phase="playing"]');
@@ -69,4 +105,4 @@ async function completeGame(page, game, root = ROOT) {
   await page.waitForSelector(resultSelector(game));
   assert.equal(await page.evaluate(id => localStorage.getItem('kids-park.clear.' + id), game.id), '1', `${game.id}: completion stamp`);
 }
-module.exports = { catalog, findGame, resultSelector, ready, battleAnswer, completeGame };
+module.exports = { catalog, findGame, resultSelector, ready, battleAnswer, completeGame, interactionRound };
