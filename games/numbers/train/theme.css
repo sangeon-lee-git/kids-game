@@ -1,0 +1,293 @@
+@font-face {
+  font-family: 'Gamja Flower';
+  src: url('../../../shared/font/storybook/GamjaFlower-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gowun Dodum';
+  src: url('../../../shared/font/storybook/GowunDodum-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
+body[data-game="train"] {
+  --train-ink: #583a28;
+  --train-navy: #385770;
+  --train-yellow: #f5c456;
+  --train-sage: #b6c28b;
+  --train-coral: #eca183;
+  --train-paper: #fff4e5;
+  --train-texture: url('../../../shared/storybook/paper.jpg');
+  color: var(--train-ink);
+  background: var(--train-paper) var(--train-texture) repeat;
+  background-size: 600px 600px;
+  font-family: 'Gowun Dodum', 'Malgun Gothic', sans-serif;
+}
+body[data-game="train"] .shell {
+  display: block;
+  max-width: 760px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 14px clamp(12px, 3vw, 26px) 28px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+body[data-game="train"] header {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+body[data-game="train"] .intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+}
+body[data-game="train"] .intro h1 {
+  font: 400 clamp(30px,5vw,46px)/1.1 'Gamja Flower','Malgun Gothic',sans-serif;
+  color: var(--train-ink);
+  letter-spacing: -.045em;
+  text-align: center;
+  margin: 0;
+}
+body[data-game="train"] .intro h1::after {
+  content: '';
+  display: block;
+  height: 5px;
+  margin: 4px 10px 0;
+  border-radius: 48%;
+  background: #aeb476;
+  transform: rotate(-1deg);
+}
+body[data-game="train"] #roundLabel {
+  padding: 6px 12px;
+  color: #fff4d6;
+  background: var(--train-navy);
+  font-size: 15px;
+  border-radius: 21px 25px 20px 24px;
+  border: 0;
+  box-shadow: none;
+}
+body[data-game="train"] .header-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 0;
+}
+body[data-game="train"] .header-actions .small,
+body[data-game="train"] .battle-question .listen {
+  min-height: 44px;
+  padding: 7px 9px;
+  border: 2px solid #8ea5b0;
+  background: #f5edda var(--train-texture) repeat;
+  color: var(--train-navy);
+  border-radius: 26px 24px 25px 23px;
+  box-shadow: 0 2px 0 #9ba9ac55;
+  font-size: 13px;
+  font-weight: 700;
+}
+body[data-game="train"] #settings::before { content: '⚙ '; font-size: 18px; }
+body[data-game="train"] .park-home {
+  background: var(--train-yellow) var(--train-texture) repeat;
+  background-blend-mode: multiply;
+  border: 2px solid #dab05b;
+  border-radius: 23px 26px 19px 22px;
+  box-shadow: 0 3px 0 #b68e4890;
+  color: var(--train-ink);
+  font: 700 15px/1.2 'Gowun Dodum','Malgun Gothic',sans-serif;
+  width: 72px;
+  height: 70px;
+}
+body[data-game="train"] .park-home img { content: url('../../../shared/storybook/house.png'); width: 40px; height: 40px; }
+
+body[data-game="train"] .lesson {
+  display: block;
+  padding: 7px 0 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+  overflow: visible;
+}
+body[data-game="train"] .lesson-top { display: none; }
+body[data-game="train"] .battle-question {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 12px;
+  margin: 0 0 14px;
+  border-radius: 26px 24px 23px 22px;
+  background: #f8deb1 var(--train-texture) repeat;
+  background-blend-mode: multiply;
+}
+body[data-game="train"] .battle-question h2 { font: 700 clamp(18px,3vw,23px)/1.4 'Gowun Dodum',sans-serif; color: var(--train-ink); letter-spacing: -.035em; }
+body[data-game="train"] .battle-question .listen { flex: 0 0 auto; min-width: 44px; font-size: 12px; }
+body[data-game="train"] .activity-board { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 0; width: 100%; margin: 0; }
+body[data-game="train"] .train-count { width: 100%; max-width: 680px; background: none; border: 0; padding: 8px 0 0; }
+body[data-game="train"] .interaction-count-items {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 5px 0 10px;
+}
+body[data-game="train"] .interaction-count-items::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 13px;
+  border-top: 4px solid #90704e;
+  border-bottom: 4px solid #90704e;
+  background: repeating-linear-gradient(90deg,transparent 0 9px,#b88c5f 9px 16px,transparent 16px 24px);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.train-engine { flex: 1.35 1 0; width: 0; min-width: 56px; max-width: 184px; height: auto; position: relative; z-index: 1; object-fit: contain; }
+body[data-game="train"] .train-wagon {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 44px;
+  max-width: 134px;
+  min-height: 48px;
+  aspect-ratio: 1.18;
+  background: transparent;
+  border: 0;
+  border-radius: 13px 13px 10px 9px;
+  color: var(--train-ink);
+  padding: 0;
+  box-shadow: none;
+  position: relative;
+  z-index: 1;
+  opacity: 1;
+}
+body[data-game="train"] .train-wagon.counted { background: transparent; }
+.train-wagon-art { display: block; height: auto; width: 100%; max-height: 100%; object-fit: contain; object-position: bottom; pointer-events: none; }
+.train-wagon-number {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  transform: translate(-50%,-50%);
+  font: 700 clamp(29px,8vw,55px)/1 'Gowun Dodum','Malgun Gothic',sans-serif;
+  pointer-events: none;
+}
+body[data-game="train"] .train-wagon.counted:not(.train-wagon-empty):not(.train-wagon-filled)::after {
+  content: '✓';
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  color: #42613f;
+  background: #fff4d7;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 14px/1 'Gowun Dodum',sans-serif;
+  pointer-events: none;
+}
+body[data-game="train"] .train-wagon.hint,
+body[data-game="train"] .train-wagon:nth-child(1 of .train-wagon:not(.counted)) { outline: 3px solid #8b9b59; outline-offset: 1px; }
+body[data-game="train"] .train-wagon.hint { outline-color: #4b7d48; }
+body[data-game="train"] .train-wagon-filled { color: #36583d; }
+body[data-game="train"] .interaction-status { color: #725c40; font: 700 15px/1.3 'Gowun Dodum',sans-serif; margin: 8px 0 4px; }
+.train-answer-prompt { font: 700 clamp(18px,3vw,23px)/1.35 'Gowun Dodum',sans-serif; text-align: center; color: var(--train-ink); margin: 6px 0; }
+.train-answer-prompt[hidden] { display: none; }
+body[data-game="train"] .choices:empty { display: none; }
+body[data-game="train"] .choices { width: min(100%, 570px); gap: 10px; margin: 5px auto 0; }
+body[data-game="train"] .choice {
+  --ticket-color: var(--train-yellow);
+  --ticket-line: #b98b46;
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  color: var(--train-ink);
+  text-shadow: none;
+  min-height: 72px;
+  aspect-ratio: 1.45;
+  z-index: 0;
+}
+body[data-game="train"] .choice:nth-child(2) { --ticket-color: var(--train-sage); --ticket-line: #819451; }
+body[data-game="train"] .choice:nth-child(3) { --ticket-color: var(--train-coral); --ticket-line: #bd775d; }
+body[data-game="train"] .choice::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 15px;
+  background: var(--ticket-color) var(--train-texture) repeat;
+  background-blend-mode: multiply;
+  clip-path: polygon(8% 0,92% 0,100% 13%,100% 34%,94% 39%,94% 61%,100% 66%,100% 87%,92% 100%,8% 100%,0 87%,0 66%,6% 61%,6% 39%,0 34%,0 13%);
+}
+body[data-game="train"] .choice::after { content:''; position:absolute; inset:6px; border:2px dashed var(--ticket-line); border-radius: 12px; z-index:-1; pointer-events:none; }
+body[data-game="train"] .choice-symbol { font: 700 clamp(34px,7vw,58px)/1 'Gowun Dodum','Malgun Gothic',sans-serif; }
+body[data-game="train"] .choice.hint, body[data-game="train"] .choice.correct { outline: 4px solid #587745; outline-offset: 2px; box-shadow: none; }
+body[data-game="train"] .choice.correct { background: transparent; color:#36583d; }
+body[data-game="train"] .choice:disabled { opacity: 1; }
+body[data-game="train"] .choice:hover:not(:disabled) { background: transparent; transform: translateY(-2px); }
+body[data-game="train"] .choice:focus-visible, body[data-game="train"] .train-wagon:focus-visible { outline: 4px solid #336aac; outline-offset: 2px; }
+body[data-game="train"] .feedback { min-height: 26px; color: var(--train-ink); font-size: 17px; text-align: center; margin: 9px 0 0; }
+body[data-game="train"] .primary {
+  background: var(--train-yellow) var(--train-texture) repeat;
+  background-blend-mode: multiply;
+  color: var(--train-ink); border: 2px solid #d7a842; border-radius: 18px;
+  box-shadow: 0 3px 0 #c99b4090; font-size: 17px; font-weight: 700;
+}
+
+body[data-game="train"] .story-reward {
+  width: 100%; max-width: 640px; padding: 10px 12px; margin: 14px auto 0;
+  background: #fcf2df var(--train-texture) repeat; background-size: 600px 600px;
+  border: 1px solid #e3cfab; border-radius: 19px; box-shadow: none; color: var(--train-ink);
+}
+body[data-game="train"] .story-top { font-size: 15px; }
+body[data-game="train"] .story-count { background: #e9e9c9; color: #485635; }
+body[data-game="train"] .story-steps { display: none; }
+body[data-game="train"] .story-caption { color: #654931; font-size: 14px; }
+.train-journey-scene { position: relative; aspect-ratio: 3/1; overflow: hidden; }
+.train-journey-backdrop { display: block; width: 100%; height: 100%; object-fit: cover; }
+.train-journey-marker { position: absolute; left: 1%; bottom: 20%; width: 18%; display: flex; align-items: flex-end; transform: translateX(var(--journey-offset,0%)); transition: transform .8s ease-in-out, bottom .8s ease-in-out; }
+.train-journey-car { width: 42%; height: auto; }
+.train-journey-engine { width: 58%; height: auto; transform: scaleX(-1); }
+body[data-game="train"] .story-reward[data-stage="1"] { --journey-offset: 78%; }
+body[data-game="train"] .story-reward[data-stage="2"] { --journey-offset: 156%; }
+body[data-game="train"] .story-reward[data-stage="3"] { --journey-offset: 240%; }
+body[data-game="train"] .story-reward[data-stage="4"] { --journey-offset: 322%; }
+body[data-game="train"] .story-reward[data-stage="4"] .train-journey-marker { bottom: 24%; }
+body[data-game="train"] .story-reward[data-stage="5"] { --journey-offset: 433%; }
+body[data-game="train"] .bottom { color: #70604a; font-size: 12px; gap: 10px; }
+body[data-game="train"] .battle-dialog { background: var(--train-paper) var(--train-texture) repeat; background-size: 600px 600px; border-color:#d2bc91; color: var(--train-ink); }
+body[data-game="train"] .battle-dialog h2 { font: 400 34px/1.2 'Gamja Flower','Malgun Gothic',sans-serif; }
+body[data-game="train"] .battle-dialog .story-finale { max-width: 100%; }
+body[data-game="train"] .train-review { color: var(--train-ink); background:#f4e7c7; }
+body[data-game="train"] .learned { margin: 12px 0; }
+@media(max-width: 520px) {
+  body[data-game="train"] header { grid-template-columns: auto minmax(0,1fr); row-gap: 5px; }
+  body[data-game="train"] .intro { grid-column: 1/-1; grid-row: 2; }
+  body[data-game="train"] .header-actions { grid-column: 2; grid-row: 1; }
+  body[data-game="train"] .park-home { width: 67px; height: 64px; min-height: 64px; }
+  body[data-game="train"] .park-home img { width: 40px; height: 40px; }
+  body[data-game="train"] .lesson { padding-top: 0; }
+  body[data-game="train"] .battle-question { gap: 7px; padding: 9px; margin-bottom: 9px; }
+  body[data-game="train"] .battle-question h2 { font-size: 17px; }
+  body[data-game="train"] .train-count { padding-top: 2px; }
+  body[data-game="train"] .choices { gap: 8px; }
+  body[data-game="train"] .choice { min-height: 64px; }
+  body[data-game="train"] .train-wagon.counted:not(.train-wagon-empty):not(.train-wagon-filled)::after { width: 15px; height: 15px; right: 2px; font-size: 11px; }
+}
+@media(prefers-reduced-motion: reduce) { body[data-game="train"] .train-journey-marker { transition: none!important; } }

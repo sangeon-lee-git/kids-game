@@ -81,7 +81,7 @@ const activity = {
       return patternQuestion(rule,route,stage);
     });
   },
-  heroImage: id => patternAsset(id),
+  heroImage: id => '../../../shared/storybook/' + id + '.png',
   setup({main,story}) {
     const header = main.querySelector('header');
     header.insertBefore(main.querySelector('.intro'), header.querySelector('.header-actions'));

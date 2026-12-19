@@ -45,11 +45,12 @@ const games = catalog.games;
       const { area, id } = game;
       await page.goto(base + `games/${area}/${id}/?hero=dogyeom`);
       check(await page.evaluate(() => Park.hero) === 'dogyeom', 'offline hero query retained');
-      if (id === 'pattern') {
+      if (id === 'pattern' || id === 'train') {
         await page.waitForSelector('body[data-phase="playing"]');
         await page.evaluate(() => document.fonts.ready);
-        check(await page.evaluate(() => ['Gamja Flower','Gowun Dodum'].every(name=>[...document.fonts].some(font=>font.family.replaceAll('"','')===name&&font.status==='loaded'))), 'flower path local fonts load offline');
-        check(await page.locator('.interaction-grid img').evaluateAll(async images=>{await Promise.all(images.map(image=>image.decode()));return images.length>12&&images.every(image=>image.naturalWidth>0);}), 'flower path board artwork loads offline');
+        check(await page.evaluate(() => ['Gamja Flower','Gowun Dodum'].every(name=>[...document.fonts].some(font=>font.family.replaceAll('"','')===name&&font.status==='loaded'))), id+' shared local fonts load offline');
+        const art=id==='pattern'?'.interaction-grid img':'.train-engine,.train-wagon-art,.train-journey-backdrop,.train-journey-marker img';
+        check(await page.locator(art).evaluateAll(async (images,min)=>{await Promise.all(images.map(image=>image.decode()));return images.length>=min&&images.every(image=>image.naturalWidth>0);},id==='pattern'?13:7), id+' artwork loads offline');
       }
       await completeGame(page, game);
       const exit = page.locator(resultSelector(game) + ' .park-home');

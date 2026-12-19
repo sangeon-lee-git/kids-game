@@ -148,7 +148,7 @@
 ### 구현 기록
 
 - 사용자 승인 후 게임 전용 `theme.css`, 문제 그림·두 주인공·정원·종이 배경을 적용했다. 화면은 실제 게임 상태에 따라 변화한다.
-- 감자꽃과 고운돋움은 [Google Fonts 감자꽃](https://github.com/google/fonts/tree/main/ofl/gamjaflower), [Google Fonts 고운돋움](https://github.com/google/fonts/tree/main/ofl/gowundodum)의 원본을 한글·영문 지원 WOFF2로 최적화했다. 각각의 OFL 원문은 `assets/fonts/`에 보관했다.
+- 감자꽃과 고운돋움은 [Google Fonts 감자꽃](https://github.com/google/fonts/tree/main/ofl/gamjaflower), [Google Fonts 고운돋움](https://github.com/google/fonts/tree/main/ofl/gowundodum)의 원본을 한글·영문 지원 WOFF2로 최적화했다. 글꼴과 각각의 OFL 원문은 `shared/font/storybook/`에서 숫자 기차와 공유하고, 종이 질감·집 그림·캐릭터는 `shared/storybook/`에서 공유한다.
 - 시범 플레이 검사에서 320×568, 390×844, 768×900, 1280×900의 가로 넘침이 없었고 방향 버튼과 발판은 최소 44px 이상이었다. 두 글꼴의 실제 로딩, 오답 힌트, 키보드 조작, 중간 이동의 보상 유지, 다섯 문제 완료와 재시작을 확인했다.
 - 새 이미지와 압축 글꼴의 총량은 약 1.7MiB이다. 정적 검사, 신규 게임 생성 검사, 106개 문제의 콘텐츠 검사, 전체 20개 게임의 두 캐릭터 완료 검사, 전체 20개 게임의 네 화면 크기 검사, 홈 버튼 검사, 오프라인 완료·업데이트·저장 복구 검사에서 통과했다.
 

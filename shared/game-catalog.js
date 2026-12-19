@@ -158,7 +158,8 @@ const GameCatalog = {
       "art": "<span class=\"big-symbol\">🚂</span><i>✦</i>",
       "engine": "battle",
       "reward": "train",
-      "interaction": "count-choice"
+      "interaction": "count-choice",
+      "stylesheet": "theme.css"
     },
     {
       "id": "pattern",

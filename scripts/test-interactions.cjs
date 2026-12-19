@@ -19,15 +19,33 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
       await visit(game);assert.equal(await stage(),'0');
       if(game.interaction==='count-choice'){
         const buttons=page.locator('.interaction-count-item');assert.equal(await page.locator('#choices button').count(),0);
-        if(game.id==='train'){await buttons.nth(1).click();assert.equal(await page.locator('.counted').count(),0);}
+        if(game.id==='train'){
+          assert.equal(await page.locator('.train-engine').count(),1);
+          await page.evaluate(()=>document.fonts.ready);
+          assert.ok(await page.evaluate(()=>['Gamja Flower','Gowun Dodum'].every(name=>[...document.fonts].some(font=>font.family.replaceAll('"','')===name&&font.status==='loaded'))));
+          assert.equal(await page.locator('.train-answer-prompt').isVisible(),false);
+          assert.equal(await buttons.last().locator('.train-wagon-number').textContent(),'?');
+          await buttons.nth(1).click();assert.equal(await page.locator('.counted').count(),0);
+          assert.equal(await buttons.first().evaluate(button=>button.classList.contains('hint')),true);
+        }
         await buttons.first().click();await buttons.first().click();assert.equal(await page.locator('.interaction-count-item.counted').count(),1);assert.equal(await stage(),'0');
         for(let i=1;i<await buttons.count();i++)await buttons.nth(i).click();
         assert.equal(await stage(),'0');assert.ok(await page.locator('#choices button').count()>1);
+        if(game.id==='train'){
+          assert.equal(await page.locator('.train-answer-prompt').isVisible(),true);
+          assert.equal(await buttons.last().locator('.train-wagon-number').textContent(),'?');
+          assert.ok(await page.locator('.train-wagon-art').evaluateAll(async images=>{await Promise.all(images.map(img=>img.decode()));return images.every(img=>img.naturalWidth>0);}));
+        }
         const key=game.id==='more-less'?await page.locator('#board').getAttribute('data-correct-key'):await page.evaluate(()=>activity.deck().find(q=>q.id===document.querySelector('#board').dataset.question).answer);
         const wrong=page.locator(`#choices button:not([data-key="${key}"])`).first();
         for(let n=0;n<2;n++){await wrong.click();await ready();assert.equal(await stage(),'0');}
         assert.equal(await page.locator('#choices .hint').getAttribute('data-key'),key);
         await page.locator(`#choices button[data-key="${key}"]`).click();
+        if(game.id==='train'){
+          assert.equal(await buttons.last().locator('.train-wagon-number').textContent(),String(key));
+          assert.equal(await buttons.last().evaluate(button=>button.classList.contains('train-wagon-filled')),true);
+          assert.notEqual(await page.locator('.train-journey-marker').evaluate(marker=>getComputedStyle(marker).transform),'none');
+        }
       }else if(game.interaction==='ordered-choice'){
         const q=await page.evaluate(()=>activity.deck().find(q=>q.id===document.querySelector('#board').dataset.question));
         const wrong=page.locator(`#choices button:not([data-key="${q.answer[0]}"])`).first();
