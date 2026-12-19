@@ -170,6 +170,7 @@ body[data-game="pattern"] .pattern-rule {
 }
 .pattern-example img { display: block; width: 88%; height: 88%; object-fit: contain; }
 .pattern-separator { font-size: 24px; font-weight: 700; color: #9a7245; }
+.pattern-repeat-mark { display: none; font-size: 28px; font-weight: 700; color: #9a7245; }
 .pattern-rule-status { font-size: 13px; margin: 5px 0 0; color: #654931; }
 
 body[data-game="pattern"] .interaction-grid {
@@ -341,6 +342,9 @@ body[data-game="pattern"]:has(.story-reward.gentle) .interaction-player { animat
   body[data-game="pattern"] .battle-question h2 { font-size: 17px; }
   body[data-game="pattern"] .pattern-rule { padding: 0 8px 7px; }
   body[data-game="pattern"] .pattern-example { flex-basis: 49px; }
+  body[data-game="pattern"] .pattern-rule-long .pattern-rule-group-repeat,
+  body[data-game="pattern"] .pattern-rule-long .pattern-separator { display: none; }
+  body[data-game="pattern"] .pattern-rule-long .pattern-repeat-mark { display: block; }
   body[data-game="pattern"] .pattern-rule-status { font-size: 12px; }
   body[data-game="pattern"] .interaction-grid { gap: 5px; }
   body[data-game="pattern"] .interaction-arrows { width: 88%; gap: 9px; }
