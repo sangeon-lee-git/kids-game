@@ -59,80 +59,105 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
           const fixedRule=await rule.innerHTML();
           await page.evaluate(()=>document.fonts.ready);
           assert.ok(await page.evaluate(()=>['Gamja Flower','Gowun Dodum'].every(name=>[...document.fonts].some(font=>font.family.replaceAll('"','')===name&&font.status==='loaded'))));
-          await page.locator(`.interaction-cell[data-cell="${route[1]}"]`).click();assert.equal(await stage(),'0');
-          assert.equal(await rule.innerHTML(),fixedRule);
-          assert.equal(await page.locator(`.interaction-cell[data-cell="${route[0]}"]`).isDisabled(),true);
-          // Wrong flowers cannot advance the path.
-          const wrong=await page.locator('.interaction-cell:not(:disabled)').evaluateAll((buttons,next)=>buttons.find(b=>b.dataset.cell!==next)?.dataset.cell,route[2]);
+          let step=0,wrong;
+          while(step<route.length-1){
+            wrong=await page.locator('.interaction-cell:not(:disabled)').evaluateAll((buttons,next)=>buttons.find(b=>b.dataset.cell!==next)?.dataset.cell,route[step+1]);
+            if(wrong!==undefined)break;
+            await page.locator(`.interaction-cell[data-cell="${route[++step]}"]`).click();
+            assert.equal(await rule.innerHTML(),fixedRule);
+            assert.equal(await page.locator(`.interaction-cell[data-cell="${route[step-1]}"]`).isDisabled(),true);
+          }
           assert.notEqual(wrong,undefined);
-          for(let n=0;n<2;n++){await page.locator(`.interaction-cell[data-cell="${wrong}"]`).click();assert.equal(await map.getAttribute('data-position'),route[1]);assert.equal(await stage(),'0');}
-          assert.equal(await page.locator('.interaction-cell.hint').getAttribute('data-cell'),route[2]);
+          for(let n=0;n<2;n++){await page.locator(`.interaction-cell[data-cell="${wrong}"]`).click();assert.equal(await map.getAttribute('data-position'),route[step]);assert.equal(await stage(),'0');}
+          assert.equal(await page.locator('.interaction-cell.hint').getAttribute('data-cell'),route[step+1]);
           const direction=await page.locator('.interaction-arrows .hint').getAttribute('data-direction');
-          await page.click('#settings');await page.keyboard.press(direction);assert.equal(await map.getAttribute('data-position'),route[1]);await page.click('#settingsClose');
-          await page.keyboard.press(direction);assert.equal(await map.getAttribute('data-position'),route[2]);
+          await page.click('#settings');await page.keyboard.press(direction);assert.equal(await map.getAttribute('data-position'),route[step]);await page.click('#settingsClose');
+          await page.keyboard.press(direction);assert.equal(await map.getAttribute('data-position'),route[step+1]);
           assert.equal(await page.locator('.interaction-cell.hint,.interaction-arrows .hint').count(),0);
-          assert.equal(await page.locator('.interaction-cell.visited').count(),3);
+          assert.equal(await page.locator('.interaction-cell.visited').count(),step+2);
           assert.equal(await rule.innerHTML(),fixedRule);
-          assert.equal(await stage(),'0');
+          assert.equal(await stage(),step+1===route.length-1?'1':'0');
         }
-        await interactionRound(page,game,async()=>assert.equal(await stage(),'0'));
+        if(await stage()==='0')await interactionRound(page,game,async()=>assert.equal(await stage(),'0'));
       }
       assert.equal(await stage(),'1');await page.click('#settings');await page.click('#apply');await ready();assert.equal(await stage(),'0');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));console.log('INTERACTION PASS',game.id);
     }
     const pattern=findGame('pattern');
     await visit(pattern);
-    const routes=await page.evaluate(()=>patternRoutes);
+    const boards=await page.evaluate(()=>Object.fromEntries(Object.keys(patternBoards).map(rule=>[rule,patternRouteVariants(rule)])));
     const adjacent=(a,b)=>Math.abs(a%4-b%4)+Math.abs(Math.floor(a/4)-Math.floor(b/4))===1;
-    assert.ok(routes.length>=8);
-    assert.equal(new Set(routes.map(({path})=>path.slice(1).map((cell,i)=>cell-path[i]).join(','))).size,routes.length);
-    for(const {path,branch} of routes){
-      assert.equal(path.length,5);
-      assert.equal(new Set(path).size,5);
-      assert.ok([...path,branch].every(cell=>Number.isInteger(cell)&&cell>=0&&cell<12));
-      assert.ok(path.slice(1).every((cell,i)=>adjacent(cell,path[i])));
-      assert.ok(path.every((cell,i)=>path.slice(i+2).every(later=>!adjacent(cell,later))));
-      assert.deepEqual(path.filter(cell=>adjacent(cell,branch)),[path[1]]);
-      assert.ok(!path.includes(branch));
+    const rules=['AB','AAB','ABB','ABC','AABB','ABAC','ABCB'];
+    assert.deepEqual(Object.keys(boards),rules);
+    for(const [rule,routes] of Object.entries(boards)){
+      assert.equal(routes.length,12);
+      assert.ok(new Set(routes.map(({path})=>path.slice(1).map((cell,i)=>cell-path[i]).join(','))).size>=8);
+      for(const {path,tiles} of routes){
+        assert.equal(tiles.length,12);
+        assert.ok([...tiles].every(tile=>tile==='-'||rule.includes(tile)));
+        assert.ok(path.length>=5&&path.length<=7);
+        assert.equal(new Set(path).size,path.length);
+        assert.ok(path.every(cell=>Number.isInteger(cell)&&cell>=0&&cell<12));
+        assert.ok(path.every((cell,i)=>tiles[cell]===rule[i%rule.length]));
+        assert.ok(path.slice(1).every((cell,i)=>adjacent(cell,path[i])));
+        let meaningfulForks=0;
+        for(let step=0;step<path.length-1;step++){
+          const visited=new Set(path.slice(0,step+1));
+          const options=[...tiles].map((_,cell)=>cell).filter(cell=>tiles[cell]!=='-'&&!visited.has(cell)&&adjacent(cell,path[step]));
+          assert.deepEqual(options.filter(cell=>tiles[cell]===rule[(step+1)%rule.length]),[path[step+1]],`${rule}: next flower must uniquely lead to the goal`);
+          if(options.some(cell=>cell!==path[step+1]&&[...tiles].some((tile,other)=>tile!=='-'&&!visited.has(other)&&adjacent(cell,other))))meaningfulForks++;
+        }
+        assert.ok(meaningfulForks>=(rule==='AB'?1:2),`${rule}: enough plausible branches`);
+      }
     }
-    const assignments=await page.evaluate(()=>Array.from({length:20},()=>activity.deck().sort((a,b)=>a.id.localeCompare(b.id)).map(q=>q.route.path.join(','))));
-    assert.ok(assignments.every(routes=>routes.length===5&&new Set(routes).size===5));
-    assert.ok(new Set(assignments.map(routes=>routes.join('|'))).size>1);
+    const assignments=await page.evaluate(()=>Array.from({length:20},()=>activity.deck().map(q=>({rule:q.rule,directions:patternRouteSignature(q.route.path)}))));
+    const stages=[['AB'],['AAB','ABB'],['ABC'],['AABB'],['ABAC','ABCB']];
+    assert.ok(assignments.every(questions=>questions.length===5&&questions.every((q,i)=>stages[i].includes(q.rule))&&new Set(questions.map(q=>q.directions)).size===5));
+    assert.ok(new Set(assignments.map(questions=>questions.map(q=>q.directions).join('|'))).size>1);
     const covered=new Set();
-    for(const [hero,offset] of [['jeongwon',0],['dogyeom',4]]){
+    for(let attempt=0;attempt<6;attempt++){
+      const hero=attempt%2?'dogyeom':'jeongwon';
       await page.goto(base+`games/inference/pattern/?hero=${hero}`);await ready();
-      await page.evaluate(offset=>{const deck=activity.deck;activity.deck=()=>deck().map((q,i)=>({...q,route:patternRoutes[(offset+i)%patternRoutes.length]}));},offset);
+      await page.evaluate(attempt=>{activity.deck=()=>patternStages.map((choices,stage)=>{
+        const rule=choices[attempt%choices.length];
+        const template=Math.floor(attempt/2);
+        return patternQuestion(rule,patternRouteVariants(rule)[template*4+attempt%4],stage);
+      });},attempt);
       await page.click('#settings');await page.click('#apply');await ready();
       for(let round=0;round<5;round++){
-        const path=(await page.locator('#board').getAttribute('data-route')).split(',');covered.add(path.join(','));
+        const path=(await page.locator('#board').getAttribute('data-route')).split(',');
+        const expectedRule=stages[round][attempt%stages[round].length];
+        assert.equal(await page.locator('#board').getAttribute('data-pattern'),expectedRule);
+        covered.add(expectedRule+':'+Math.floor(attempt/2));
         const rule=page.locator('.pattern-rule-pictures');const fixed=await rule.innerHTML();
-        const question=Number(await page.locator('#board').getAttribute('data-question'));
-        assert.equal(await rule.locator('img').count(),question<3?4:6);
+        assert.equal(await rule.locator('img').count(),expectedRule.length*2);
+        assert.equal(await rule.locator('img:visible').count(),expectedRule.length===4?4:expectedRule.length*2);
         assert.equal(await rule.locator('.pattern-rule-group').count(),2);
         const map=page.locator('.interaction-grid');
-        for(let step=1;step<path.length;step++){
-          await page.locator(`.interaction-cell[data-cell="${path[step]}"]`).click();
-          assert.equal(await map.getAttribute('data-position'),path[step]);
-          assert.equal(await rule.innerHTML(),fixed);
-          assert.equal(await page.locator(`.interaction-cell[data-cell="${path[step-1]}"]`).isDisabled(),true);
-          if(step===1){
-            const wrong=page.locator('.interaction-cell:not(:disabled)');
-            const branch=await wrong.evaluateAll((cells,next)=>cells.find(cell=>cell.dataset.cell!==next)?.dataset.cell,path[step+1]);
-            assert.notEqual(branch,undefined);
+        let forks=0;
+        for(let step=0;step<path.length-1;step++){
+          const branch=await page.locator('.interaction-cell:not(:disabled)').evaluateAll((cells,next)=>cells.find(cell=>cell.dataset.cell!==next)?.dataset.cell,path[step+1]);
+          if(branch!==undefined){
+            forks++;
             for(let n=0;n<2;n++)await page.locator(`.interaction-cell[data-cell="${branch}"]`).click();
             assert.equal(await rule.innerHTML(),fixed);
             assert.equal(await map.getAttribute('data-position'),path[step]);
             assert.equal(await page.locator('.interaction-cell.hint').getAttribute('data-cell'),path[step+1]);
           }
-          assert.equal(await stage(),String(round+(step===path.length-1?1:0)));
+          await page.locator(`.interaction-cell[data-cell="${path[step+1]}"]`).click();
+          assert.equal(await map.getAttribute('data-position'),path[step+1]);
+          assert.equal(await rule.innerHTML(),fixed);
+          assert.equal(await page.locator(`.interaction-cell[data-cell="${path[step]}"]`).isDisabled(),true);
+          assert.equal(await stage(),String(round+(step+1===path.length-1?1:0)));
         }
+        assert.ok(forks>=(round===0?1:2));
         await page.click('#next');
       }
       await page.waitForSelector('#battleResult[open]');
       assert.equal(await page.locator('.story-finale[data-stage="5"]').count(),1);
     }
-    assert.equal(covered.size,routes.length);
-    console.log('FLOWER PATH PASS: all route templates, unique randomized paths, fixed AB/AAB examples and both heroes');
+    assert.equal(covered.size,21);
+    console.log('FLOWER PATH PASS: seven rules, all 21 templates and 84 orientations, ordered stages, meaningful branches and fixed examples');
     assert.deepEqual(errors,[]);
   }finally{await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
