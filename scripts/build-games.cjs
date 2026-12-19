@@ -24,7 +24,8 @@ function buildGames({ root = ROOT, check = false } = {}) {
     if (game.reward) { css.push('story-rewards'); scripts.push('story-rewards-data', 'story-scenes', 'story-rewards'); }
     if (game.engine === 'battle' && game.interaction !== 'choice') { css.push('interactions'); scripts.push('interactions'); }
     if (game.area === 'english') { css.push('english-play'); scripts.push('english-activity'); }
-    const styles = css.map(name => `    <link rel="stylesheet" href="../../../shared/${name}.css?v=authoring1">`).join('\n');
+    const styles = css.map(name => `    <link rel="stylesheet" href="../../../shared/${name}.css?v=authoring1">`);
+    if (game.stylesheet) styles.push(`    <link rel="stylesheet" href="${escape(game.stylesheet)}">`);
     const script = name => `    <script defer src="../../../shared/${name}.js?v=authoring1"></script>`;
     const javascript = [...scripts.map(script), '    <script defer src="game.js"></script>', ...engine.end.map(script), script('pwa')].join('\n');
     files.set(gameDirectory(game) + '/index.html', `<!doctype html>
@@ -35,7 +36,7 @@ function buildGames({ root = ROOT, check = false } = {}) {
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#1b1835">
     <title>${escape(game.name)} · 별빛 놀이공원</title>
-${styles}
+${styles.join('\n')}
 ${javascript}
     <link rel="manifest" href="../../../manifest.webmanifest">
     <link rel="icon" href="../../../shared/icons/icon-192.png">

@@ -5,7 +5,7 @@ const path = require('node:path');
 const { createServer, ROOT } = require('./serve.cjs');
 const { catalog, battleAnswer, resultSelector, interactionRound } = require('./lib/browser-games.cjs');
 const games = catalog.games.filter(game => game.reward && ['battle','lesson'].includes(game.engine));
-const artState = page => page.locator('.story-reward:not(.story-finale) .story-art').evaluate(node => [...node.querySelectorAll('g')].map(g => [getComputedStyle(g).opacity, getComputedStyle(g).transform]));
+const artState = page => page.locator('.story-reward:not(.story-finale) .story-art').evaluate(node => [...node.querySelectorAll('g, [data-reveal]')].map(part => [getComputedStyle(part).opacity, getComputedStyle(part).transform]));
 async function ready(page, game) {
   await page.waitForFunction(() => !ParkCountdown.showing);
   if (game.engine === 'battle') await page.waitForSelector('body[data-phase="playing"]');

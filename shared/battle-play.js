@@ -2,7 +2,8 @@
 
 (() => {
   const game = Park.games.find((item) => item.id === document.body.dataset.game);
-  const hero = Park.characters[Park.hero];
+  const selectedHero = Park.characters[Park.hero];
+  const hero = activity.heroImage ? { ...selectedHero, image: activity.heroImage(Park.hero) } : selectedHero;
   const area = Park.areas[game.area];
   const main = document.querySelector('main');
   main.innerHTML = '<header>' + ParkHome.link() + '<div class="header-actions"><button class="small" id="sound"></button><button class="small" id="settings">보호자 설정</button></div></header>' +
@@ -29,7 +30,7 @@
   settings.innerHTML = '<h2 id="settingsTitle">보호자 설정</h2><label>목소리<select id="voiceSelect"><option value="sohee">소희 · 밝은 목소리</option><option value="vivian">Vivian · 경쾌한 목소리</option><option value="device">기기 한국어 음성</option></select></label><button class="small" id="voicePreview">목소리 미리 듣기</button><label>액션 연출<select id="motionSelect"><option value="strong">박진감 있게</option><option value="gentle">부드럽게</option></select></label><p>틀려도 감점은 없어요. 같은 단계에서 두 번 틀리면 정답에 테두리가 생겨요.</p><button class="primary" id="apply">적용하고 새로 시작</button><button class="small" id="settingsClose">돌아가기</button>';
   document.body.append(result, settings);
   activity.addSettings?.(settings);
-  const story = game.reward ? StoryRewards.create(game.reward, hero) : null;
+  const story = game.reward ? StoryRewards.create(game.reward, hero, { renderArt: activity.storyArt }) : null;
   if (story) {
     document.body.classList.add('story-mode');
     main.querySelector('.lesson').before(story.root);
@@ -38,6 +39,7 @@
     result.querySelector('p').textContent = hero.name + ', 함께 해냈어!';
     at('again').textContent = '한 번 더 놀기';
   }
+  activity.setup?.({ main, result, settings, story, hero });
   at('heroName').textContent = hero.name;
   at('heroSprite').src = hero.image;
   at('arena').setAttribute('aria-label', hero.name + '와 구름이의 마법 대전');
