@@ -119,7 +119,7 @@
     for (let i = 0; i < 5; i++) at('dots').append(el('span', 'dot' + (i < completed ? ' done' : '') + (i === round ? ' current' : '')));
     at('dots').setAttribute('aria-label', '맞힌 문제 ' + completed + '개, 전체 5개');
   }
-  function speak() { if (activeVoice) Park.narrate([activeVoice]); }
+  function speak() { if (activeVoice) Park.narrate(activity.promptLines?.(deck[round], activeVoice) || [activeVoice]); }
   function question(text, key, group = 'battle', words = text) {
     at('question').textContent = text;
     activeVoice = [key, words, group];
@@ -153,7 +153,8 @@
       story.update(completed, activity.storyDetail?.(deck[round]));
       at('feedback').textContent = story.theme.lines[completed];
       activity.reveal?.(deck[round], at('board'));
-      Park.narrate([...(activeVoice?.[2] === 'english' ? [activeVoice] : []), story.voice(completed)]);
+      const confirmation = activity.completionLines?.(deck[round]) || (activeVoice?.[2] === 'english' ? [activeVoice] : []);
+      Park.narrate([...confirmation, story.voice(completed)]);
       setPhase('between');
       at('next').textContent = completed === 5 ? story.theme.resultButton : '다음 문제 →';
       at('next').hidden = false;
@@ -217,10 +218,13 @@
     }
   }
   function render() {
+    activity.dispose?.();
     clearEffects();
     setPhase('playing');
     step++;
     at('next').hidden = true;
+    at('choices').replaceChildren();
+    at('choiceAudio')?.remove();
     at('board').replaceChildren();
     at('board').className = 'activity-board board-' + game.id;
     at('feedback').textContent = story ? '천천히 답을 골라 봐!' : '답을 고르면 마법이 나가요.';
@@ -228,20 +232,29 @@
     const q = deck[round];
     at('board').dataset.question = q.id;
     question(q.prompt, q.voice, q.voiceGroup, q.voiceText);
-    activity.show(q, { board: at('board'), el, choices, win, question, feedback: at('feedback'),
+    activity.show(q, { board: at('board'), el, choices, win, question, feedback: at('feedback'), round, deck, hero,
+      complete: matched => {
+        if (phase !== 'playing' || settings.open) return;
+        const index = deck.findIndex(item => item.id === matched.id);
+        if (index < round) return;
+        [deck[round], deck[index]] = [deck[index], deck[round]];
+        activeVoice = [matched.voice, matched.voiceText || matched.prompt, matched.voiceGroup || 'battle'];
+        win();
+      },
       picture: (markup, label, className = 'picture-card') => {
         const card = el('div', className);
         card.setAttribute('role', 'img');
         card.setAttribute('aria-label', label);
         card.innerHTML = markup;
         return card;
-      }, isPlaying: () => phase === 'playing' });
+      }, isPlaying: () => phase === 'playing' && !settings.open });
     meter();
     at('question').focus({ preventScroll: true });
-    if (story && round === 0) Park.narrate([story.voice(0), activeVoice]);
+    if (story && round === 0) Park.narrate([story.voice(0), ...(activity.promptLines?.(q, activeVoice) || [activeVoice])]);
     else speak();
   }
   function start() {
+    activity.dispose?.();
     clearEffects();
     Park.hush();
     setPhase('starting');
@@ -259,6 +272,7 @@
       deck = activity.deck();
       ActivityValidation.deck(deck, true);
       deck = deck.slice(0, 5);
+      activity.begin?.(deck);
       render();
     });
   }
@@ -302,8 +316,8 @@
     activity.applySettings?.(settings);
     start();
   };
-  window.addEventListener('pagehide', () => { clearEffects(); Park.hush(); });
-  window.addEventListener('park:leave', clearEffects);
+  window.addEventListener('pagehide', () => { activity.dispose?.(); clearEffects(); Park.hush(); });
+  window.addEventListener('park:leave', () => { activity.dispose?.(); clearEffects(); });
   window.addEventListener('pageshow', event => { if (event.persisted) start(); });
   start();
 })();

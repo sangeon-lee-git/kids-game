@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createServer, ROOT } = require('./serve.cjs');
-const { catalog, battleAnswer } = require('./lib/browser-games.cjs');
+const { catalog, battleAnswer, interactionRound, findGame } = require('./lib/browser-games.cjs');
 const { areaCount } = require('./lib/catalog.cjs');
 const games = catalog.games.filter(game => game.engine === 'battle' && game.test.driver !== 'custom').map(game => [game.area, game.id]);
 const output = path.join(ROOT, '.tmp/screenshots');
@@ -31,6 +31,7 @@ async function clickAnswer(page, key) {
   }, key);
 }
 async function complete(page, id, mistakes = true) {
+  const game=findGame(id);if(game.test.driver==='interaction'){for(let i=0;i<5;i++){await interactionRound(page,game);await page.click('#next');}return;}
   for (let round = 0; round < 5; round++) {
     await playing(page);
     let key = await answer(page);
@@ -111,8 +112,7 @@ if (require.main === module) (async () => {
     const actionPage = await action.newPage();
     await actionPage.goto(base + 'games/numbers/more-less/?hero=jeongwon');
     await playing(actionPage);
-    const key = await answer(actionPage);
-    await clickAnswer(actionPage, key);
+    await interactionRound(actionPage,findGame('more-less'));
     check(await actionPage.locator('.story-reward').getAttribute('data-stage') === '1', 'full motion advances the balloon');
     await actionPage.screenshot({ path: path.join(output, 'attack-desktop.png') });
     await actionPage.click('#settings');

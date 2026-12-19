@@ -1,0 +1,17 @@
+{
+  "choice": {
+    "name": "보기 중 정답 선택"
+  },
+  "count-choice": {
+    "name": "직접 세고 정답 선택"
+  },
+  "ordered-choice": {
+    "name": "순서대로 완성"
+  },
+  "memory-pairs": {
+    "name": "카드 짝 맞추기"
+  },
+  "grid-navigation": {
+    "name": "격자 이동"
+  }
+}

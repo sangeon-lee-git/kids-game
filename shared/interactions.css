@@ -1,0 +1,37 @@
+.activity-board:has(.interaction-count),.activity-board:has(.interaction-memory),.activity-board:has(.interaction-grid){flex-wrap:wrap;flex-direction:column;gap:9px}
+.interaction-count{width:100%;max-width:530px;padding:8px;background:#f3efd9;border:1px solid #b6c9a2;border-radius:16px}
+.interaction-count-items{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.interaction-count-item{min-width:44px;min-height:48px;border:2px solid #bca16e;border-radius:10px;background:#fff3c3;font:24px Jua,sans-serif;color:#315446;position:relative;padding:4px}
+.interaction-count-item svg{width:36px;height:36px;display:block;pointer-events:none}
+.interaction-count-item.counted{background:#d7edbf;border-color:#7da582}
+.interaction-count-item small{display:block;font-size:13px;line-height:1}
+.interaction-status{margin:4px 0;text-align:center;font-weight:700;font-size:15px}
+.interaction-memory{max-width:430px;width:100%;display:grid;grid-template-columns:repeat(var(--memory-columns,3),minmax(0,1fr));gap:9px}
+.interaction-card{background:linear-gradient(#91c7b9,#75afa0);border:3px solid #5e8c82;border-radius:14px;min-height:80px;min-width:0;color:#fff;font:clamp(25px,7vw,43px) Jua,sans-serif;box-shadow:0 3px #4f7f73;text-align:center;overflow-wrap:anywhere;padding:7px}
+.interaction-card.open{background:#fff5cd;color:#305247;border-color:#b0a277;box-shadow:0 3px #c3b183}
+.interaction-card.matched{background:#d7efc4;color:#305247;border-color:#8aab79;opacity:1;box-shadow:none}
+.interaction-card svg{height:65px;max-width:100%;display:block;margin:auto;pointer-events:none}
+.interaction-preview{min-height:44px}
+.interaction-grid{display:grid;grid-template-columns:repeat(var(--grid-columns,3),minmax(0,1fr));gap:5px;width:100%;max-width:360px}
+.interaction-cell{position:relative;min-width:44px;min-height:56px;background:#f3ebc9;border:2px solid #bdad80;border-radius:10px;font-size:30px;color:#315446;padding:3px;line-height:1;opacity:1!important}
+.interaction-cell.blocked{background:#a8bd93;border-color:#859b71}
+.interaction-cell.current{border-color:#469987;background:#d8eed2}
+.interaction-cell.hint{outline:3px solid #31946c;outline-offset:-2px}
+.interaction-cell svg{width:40px;height:40px;max-width:100%;display:block;margin:auto;pointer-events:none}
+.interaction-scene-emoji{font-size:52px;display:grid;place-items:center;height:100%}
+.interaction-player{position:absolute;width:36px;height:43px;object-fit:contain;right:1px;bottom:0;pointer-events:none}
+.interaction-arrows{display:flex;gap:6px;justify-content:center}
+.interaction-arrows button{min-width:48px;min-height:44px;font-size:24px}
+.interaction-flow{display:flex;gap:5px;justify-content:center;width:100%}
+.interaction-flow .scene-card{min-width:0;flex:1;max-width:130px}
+.interaction-flow .scene-card small{display:block;font-size:12px;text-align:center}
+.interaction-flow .scene-card svg{display:block;width:100%}
+.interaction-flow .word-slot{width:100%;height:90px;font-size:28px}
+.puzzle-cell.active-target{outline:4px solid #64ab86;outline-offset:-4px}
+body[data-game="story-order"] .choice-picture{height:80px}
+body[data-game="story-order"] .choice-caption{font-size:13px}
+@media(max-width:500px){.interaction-card{min-height:72px}.interaction-card svg{height:49px}.interaction-grid{max-width:300px}.interaction-cell{font-size:26px;min-height:52px}.interaction-flow .scene-card small{font-size:10px}}
+
+.compare-count-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:530px}.compare-count-panel{min-width:0}.compare-count-panel .interaction-count{min-height:105px;padding:7px 4px}.compare-count-panel .interaction-count-item{min-width:44px;min-height:48px}.compare-count-panel .interaction-count-item svg{width:30px;height:30px}body[data-game="more-less"] .choice-symbol{font-size:clamp(22px,6vw,30px)}body[data-game="more-less"] .choice-caption{font-size:18px}body[data-game="train"] .train-icon{font-size:38px;line-height:1}
+.interaction-count-item.hint{outline:3px solid #31946c;outline-offset:-2px}
+.interaction-cell.goal{border-style:dashed;border-color:#b69860}.interaction-cell.goal::after{content:'⚑';position:absolute;right:3px;top:2px;color:#b16d50;font-size:12px;pointer-events:none}

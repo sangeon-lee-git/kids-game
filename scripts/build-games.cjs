@@ -12,14 +12,17 @@ function buildGames({ root = ROOT, check = false } = {}) {
   const catalog = readCatalog(root);
   const browserCatalog = { areas: catalog.areas, games: catalog.games.map(({ test, scaffold, ...game }) => game) };
   const files = new Map([['shared/game-catalog.js', '// Generated from config/games.json by scripts/build-games.cjs.\nconst GameCatalog = ' + JSON.stringify(browserCatalog, null, 2) + ';\n']]);
+  const interactions = JSON.parse(fs.readFileSync(path.join(root, 'config/interactions.json'), 'utf8'));
+  const countByInteraction = Object.keys(interactions).map(id => `| ${id} | ${interactions[id].name} | ${catalog.games.filter(game => game.interaction === id).length} |`).join('\n');
   const markdown = value => String(value).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/[\r\n]/g, ' ');
-  files.set('docs/GAMES.md', '<!-- Generated from config/games.json. Run pnpm build:games. -->\n# 게임별 기획서와 실행 위치\n\n| 구역 | 게임 기획서 | 실행 페이지 | 학습 항목 |\n| --- | --- | --- | --- |\n' + catalog.games.map(game => `| ${markdown(catalog.areas[game.area].name)} | [${markdown(game.name)}](../${gameDirectory(game)}/DESIGN.md) | [놀이 실행](../${gameDirectory(game)}/index.html) | ${markdown(game.skill)} |`).join('\n') + '\n');
+  files.set('docs/GAMES.md', '<!-- Generated from config/games.json. Run pnpm build:games. -->\n# 게임별 기획서와 실행 위치\n\n## 조작 방식 분포\n\n| 조작 ID | 이름 | 게임 수 |\n| --- | --- | ---: |\n' + countByInteraction + '\n\n## 게임 목록\n\n| 구역 | 게임 기획서 | 실행 페이지 | 학습 항목 | 주 조작 ID |\n| --- | --- | --- | --- | --- |\n' + catalog.games.map(game => `| ${markdown(catalog.areas[game.area].name)} | [${markdown(game.name)}](../${gameDirectory(game)}/DESIGN.md) | [놀이 실행](../${gameDirectory(game)}/index.html) | ${markdown(game.skill)} | ${markdown(game.interaction)} |`).join('\n') + '\n');
   for (const game of catalog.games) {
     const engine = engines[game.engine];
     const template = fs.readFileSync(path.join(root, 'templates/games', game.engine + '.html'), 'utf8');
     const css = [...engine.css, 'countdown', 'home-nav'];
     const scripts = ['voice/sohee/lines', 'characters/catalog', 'game-catalog', 'park', 'activity-validation', 'home-nav', 'countdown', ...engine.scripts];
     if (game.reward) { css.push('story-rewards'); scripts.push('story-rewards-data', 'story-scenes', 'story-rewards'); }
+    if (game.engine === 'battle' && game.interaction !== 'choice') { css.push('interactions'); scripts.push('interactions'); }
     if (game.area === 'english') { css.push('english-play'); scripts.push('english-activity'); }
     const styles = css.map(name => `    <link rel="stylesheet" href="../../../shared/${name}.css?v=authoring1">`).join('\n');
     const script = name => `    <script defer src="../../../shared/${name}.js?v=authoring1"></script>`;

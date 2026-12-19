@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createServer, ROOT } = require('./serve.cjs');
-const { catalog, battleAnswer, resultSelector } = require('./lib/browser-games.cjs');
+const { catalog, battleAnswer, resultSelector, interactionRound } = require('./lib/browser-games.cjs');
 const games = catalog.games.filter(game => game.reward && ['battle','lesson'].includes(game.engine));
 const artState = page => page.locator('.story-reward:not(.story-finale) .story-art').evaluate(node => [...node.querySelectorAll('g')].map(g => [getComputedStyle(g).opacity, getComputedStyle(g).transform]));
 async function ready(page, game) {
@@ -42,6 +42,10 @@ async function clickKey(page, game, key, duplicate = false) {
       await page.evaluate(() => { window.storySpoken = []; const narrate = Park.narrate; Park.narrate = (lines, options) => { window.storySpoken.push(...lines); narrate(lines, options); }; });
       for (let round = 0; round < 5; round++) {
         const before = await artState(page);
+        let moves=0;
+        if(game.test.driver==='interaction') {
+          await interactionRound(page, game, async()=>{moves++;assert.equal(await stage.getAttribute('data-stage'),String(round),'partial interaction preserves stage');});
+        } else {
         const correct = await answer(page, game);
         if (round === 0) {
           const choice = game.engine === 'battle' ? '#choices button' : '#answers button';
@@ -53,11 +57,11 @@ async function clickKey(page, game, key, duplicate = false) {
           assert.equal(await page.locator(choice + '.hint').getAttribute('data-key'), correct);
           assert.deepEqual(await artState(page), before, 'wrong answers preserve the scene');
         }
-        let moves = 0;
         while (!(await page.locator('#next').isVisible())) {
           assert.ok(++moves <= 5);
           await clickKey(page, game, await answer(page, game), game.id !== 'trail');
           if (!(await page.locator('#next').isVisible())) assert.equal(await stage.getAttribute('data-stage'), String(round), 'intermediate path moves do not finish a story stage');
+        }
         }
         assert.equal(await stage.getAttribute('data-stage'), String(round + 1));
         assert.ok(await page.evaluate(key => window.storySpoken.some(line => line[0] === key && line[2] === 'story'), game.reward + '-' + (round + 1)), 'correct scene narration');
@@ -74,7 +78,7 @@ async function clickKey(page, game, key, duplicate = false) {
       const result = page.locator(resultSelector(game));
       assert.equal(await result.locator('.story-finale[data-stage="5"]').count(), 1);
       assert.equal(await result.locator('.result-stars,.victory-stars').count(), 0);
-      if (['count', 'pattern', 'detective', 'basket'].includes(game.id)) {
+      if (['count', 'detective', 'basket'].includes(game.id)) {
         assert.equal(await result.locator('.story-learned li').count(), 5);
       }
       assert.equal(await page.evaluate(id => Park.read('clear.' + id), game.id), '1');
@@ -104,7 +108,7 @@ async function clickKey(page, game, key, duplicate = false) {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     const robot = games.find(game => game.reward === 'robot');
     await page.goto(base + 'games/hangul/blocks/'); await ready(page, robot);
-    await clickKey(page, robot, await answer(page, robot));
+    await interactionRound(page, robot);
     assert.equal(await page.locator('#next').isEnabled(), true, 'animation never blocks next');
     await page.click('#settings'); await page.selectOption('#motionSelect', 'gentle'); await page.click('#apply'); await ready(page, robot);
     assert.equal(await page.locator('.story-reward').getAttribute('data-stage'), '0');

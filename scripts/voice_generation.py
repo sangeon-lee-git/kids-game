@@ -26,6 +26,13 @@ def settings_for(settings, key, speaker=None, root=None):
         if speaker and file and file.exists():
             english.update(json.loads(file.read_text(encoding='utf-8')).get(speaker + '/' + key, {}))
         return english
+    if key in {f'park/count-{n}' for n in range(1, 6)}:
+        short = {**settings, 'max_tokens': 48, 'terminal_punctuation': '.', 'style': 'Speak one Korean number clearly and warmly for a young child, once, then stop.'}
+        if (speaker, key) in {('sohee', 'park/count-1'), ('sohee', 'park/count-3'), ('vivian', 'park/count-4')}:
+            short['seed'] = 328
+        if (speaker, key) == ('sohee', 'park/count-3'):
+            short.update(seed=329, max_tokens=24)
+        return short
     return settings
 
 def pending(root, lines, settings, records, group=None):

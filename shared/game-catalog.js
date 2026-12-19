@@ -36,7 +36,8 @@ const GameCatalog = {
       "skill": "글자 만들기",
       "art": "<span class=\"big-symbol\">ㄱㅏ</span><i>✦</i>",
       "engine": "battle",
-      "reward": "robot"
+      "reward": "robot",
+      "interaction": "ordered-choice"
     },
     {
       "id": "word-pieces",
@@ -46,7 +47,8 @@ const GameCatalog = {
       "skill": "낱말 순서",
       "art": "<span class=\"big-symbol\">가나</span><i>✧</i>",
       "engine": "battle",
-      "reward": "book"
+      "reward": "book",
+      "interaction": "ordered-choice"
     },
     {
       "id": "more-less",
@@ -56,7 +58,8 @@ const GameCatalog = {
       "skill": "수량 비교",
       "art": "<span class=\"big-symbol\">★★</span><i>✦</i>",
       "engine": "battle",
-      "reward": "balloon"
+      "reward": "balloon",
+      "interaction": "count-choice"
     },
     {
       "id": "star-combine",
@@ -66,7 +69,8 @@ const GameCatalog = {
       "skill": "수 합치기",
       "art": "<span class=\"big-symbol\">★＋</span><i>✦</i>",
       "engine": "battle",
-      "reward": "spaceship"
+      "reward": "spaceship",
+      "interaction": "count-choice"
     },
     {
       "id": "shadows",
@@ -76,7 +80,8 @@ const GameCatalog = {
       "skill": "윤곽 추론",
       "art": "<span class=\"big-symbol\">☂</span><i>✦</i>",
       "engine": "battle",
-      "reward": "theater"
+      "reward": "theater",
+      "interaction": "memory-pairs"
     },
     {
       "id": "story-order",
@@ -86,7 +91,8 @@ const GameCatalog = {
       "skill": "원인과 결과",
       "art": "<span class=\"big-symbol\">🎈</span><i>✧</i>",
       "engine": "battle",
-      "reward": "animation"
+      "reward": "animation",
+      "interaction": "ordered-choice"
     },
     {
       "id": "tools",
@@ -96,7 +102,8 @@ const GameCatalog = {
       "skill": "도구의 쓰임",
       "art": "<span class=\"big-symbol\">🔦</span><i>✦</i>",
       "engine": "battle",
-      "reward": "repair"
+      "reward": "repair",
+      "interaction": "grid-navigation"
     },
     {
       "id": "picture-pieces",
@@ -106,7 +113,8 @@ const GameCatalog = {
       "skill": "부분과 전체",
       "art": "<span class=\"big-symbol\">🧩</span><i>✧</i>",
       "engine": "battle",
-      "reward": "puzzle"
+      "reward": "puzzle",
+      "interaction": "ordered-choice"
     },
     {
       "id": "battle",
@@ -116,7 +124,8 @@ const GameCatalog = {
       "skill": "글자 익히기",
       "art": "<span class=\"wand\">★</span><i>✧</i><b>✦</b>",
       "engine": "hangul-battle",
-      "reward": "forest"
+      "reward": "forest",
+      "interaction": "choice"
     },
     {
       "id": "pairs",
@@ -126,7 +135,8 @@ const GameCatalog = {
       "skill": "짝 기억하기",
       "art": "<span class=\"card-one\">가</span><span class=\"card-two\">★</span>",
       "engine": "hangul-pairs",
-      "reward": "friends"
+      "reward": "friends",
+      "interaction": "memory-pairs"
     },
     {
       "id": "count",
@@ -136,7 +146,8 @@ const GameCatalog = {
       "skill": "수 세기",
       "art": "<span class=\"big-symbol\">🌟</span><i>✦</i><b>✧</b>",
       "engine": "lesson",
-      "reward": "rocket"
+      "reward": "rocket",
+      "interaction": "count-choice"
     },
     {
       "id": "train",
@@ -145,8 +156,9 @@ const GameCatalog = {
       "description": "비어 있는 기차 칸에 숫자를 태워요.",
       "skill": "수의 순서",
       "art": "<span class=\"big-symbol\">🚂</span><i>✦</i>",
-      "engine": "lesson",
-      "reward": "train"
+      "engine": "battle",
+      "reward": "train",
+      "interaction": "count-choice"
     },
     {
       "id": "pattern",
@@ -155,8 +167,9 @@ const GameCatalog = {
       "description": "다음 무늬를 찾아 나비가 오는 꽃길을 만들어요.",
       "skill": "규칙 찾기",
       "art": "<span class=\"big-symbol\">🌷</span><i>✽</i>",
-      "engine": "lesson",
-      "reward": "garden"
+      "engine": "battle",
+      "reward": "garden",
+      "interaction": "grid-navigation"
     },
     {
       "id": "detective",
@@ -166,7 +179,8 @@ const GameCatalog = {
       "skill": "단서 듣기",
       "art": "<span class=\"big-symbol\">🔎</span><i>✦</i>",
       "engine": "lesson",
-      "reward": "safari"
+      "reward": "safari",
+      "interaction": "choice"
     },
     {
       "id": "basket",
@@ -176,7 +190,8 @@ const GameCatalog = {
       "skill": "분류하기",
       "art": "<span class=\"big-symbol\">🧺</span><i>✧</i>",
       "engine": "lesson",
-      "reward": "picnic"
+      "reward": "picnic",
+      "interaction": "choice"
     },
     {
       "id": "trail",
@@ -186,7 +201,8 @@ const GameCatalog = {
       "skill": "공간 탐색",
       "art": "<span class=\"big-symbol\">🧭</span><i>✦</i>",
       "engine": "lesson",
-      "reward": "rescue"
+      "reward": "rescue",
+      "interaction": "grid-navigation"
     },
     {
       "id": "alphabet-dino",
@@ -196,7 +212,8 @@ const GameCatalog = {
       "skill": "알파벳 글자 이름",
       "art": "<span class=\"big-symbol\">🦕</span><i>✦</i>",
       "engine": "battle",
-      "reward": "dino-hatch"
+      "reward": "dino-hatch",
+      "interaction": "memory-pairs"
     },
     {
       "id": "animal-listen",
@@ -206,7 +223,8 @@ const GameCatalog = {
       "skill": "동물 이름 듣기",
       "art": "<span class=\"big-symbol\">🐶</span><i>✦</i>",
       "engine": "battle",
-      "reward": "zoo"
+      "reward": "zoo",
+      "interaction": "memory-pairs"
     },
     {
       "id": "rainbow-colors",
@@ -216,7 +234,8 @@ const GameCatalog = {
       "skill": "색 이름 듣기",
       "art": "<span class=\"big-symbol\">🌈</span><i>✦</i>",
       "engine": "battle",
-      "reward": "rainbow"
+      "reward": "rainbow",
+      "interaction": "choice"
     },
     {
       "id": "word-flight",
@@ -226,7 +245,8 @@ const GameCatalog = {
       "skill": "생활 단어 연결",
       "art": "<span class=\"big-symbol\">✈️</span><i>✦</i>",
       "engine": "battle",
-      "reward": "airplane"
+      "reward": "airplane",
+      "interaction": "choice"
     }
   ]
 };

@@ -1,2 +1,2 @@
 'use strict';
-const activity = EnglishActivity.create('letters');
+const activity=Interaction.memory(EnglishActivity.create('letters'),'letters');
