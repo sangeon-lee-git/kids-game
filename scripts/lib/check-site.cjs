@@ -54,6 +54,7 @@ function checkSite(root = ROOT) {
   let voices = 0;
   const voiceSettings = JSON.parse(read('config/voice-generation.json'));
   const englishPronunciation = JSON.parse(read('config/english-pronunciation.json'));
+  const numberPronunciation = JSON.parse(read('config/number-pronunciation.json'));
   const recordings = JSON.parse(read('config/voice-recordings.json'));
   for (const speaker of ['sohee', 'vivian']) for (const [key, words] of lines) {
     assert.match(key, /^[a-z0-9-]+\/[a-z0-9-]+$/);
@@ -65,10 +66,10 @@ function checkSite(root = ROOT) {
     const recording = recordings[speaker + '/' + key];
     assert.ok(recording, 'Missing recording history: ' + speaker + '/' + key);
     assert.equal(recording.text, words, 'Narration script changed: ' + key);
-    const shortCount = /^park\/count-[1-5]$/.test(key);
+    const shortCount = /^park\/count-(?:[1-9]|1[0-9]|20)$/.test(key);
     const countSeed = ['sohee/park/count-1','sohee/park/count-3','vivian/park/count-4'].includes(speaker + '/' + key) ? 328 : voiceSettings.seed;
     const shortThree = speaker === 'sohee' && key === 'park/count-3';
-    const expected = shortCount ? { ...voiceSettings, seed: shortThree ? 329 : countSeed, max_tokens: shortThree ? 24 : 48, terminal_punctuation: '.', style: 'Speak one Korean number clearly and warmly for a young child, once, then stop.' } : key.startsWith('english/') ? { ...voiceSettings, language: 'en', max_tokens: 48, terminal_punctuation: '.', style: 'Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.', ...englishPronunciation[speaker + '/' + key] } : voiceSettings;
+    const expected = shortCount ? { ...voiceSettings, seed: shortThree ? 329 : countSeed, max_tokens: shortThree ? 24 : 48, terminal_punctuation: '.', style: 'Speak one Korean number clearly and warmly for a young child, once, then stop.', ...numberPronunciation[speaker + '/' + key] } : key.startsWith('english/') ? { ...voiceSettings, language: 'en', max_tokens: 48, terminal_punctuation: '.', style: 'Speak in clear, friendly American English for a young child. Say the single letter name or word once, then stop.', ...englishPronunciation[speaker + '/' + key] } : voiceSettings;
     assert.deepEqual(recording.settings, expected, 'Narration settings changed: ' + key);
     assert.equal(recording.audio_sha256, crypto.createHash('sha256').update(bytes).digest('hex'), 'Recording changed: ' + key);
     voices++;

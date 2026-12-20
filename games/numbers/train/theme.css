@@ -184,6 +184,7 @@ body[data-game="train"] .train-wagon.counted { background: transparent; }
   font: 700 clamp(29px,8vw,55px)/1 'Gowun Dodum','Malgun Gothic',sans-serif;
   pointer-events: none;
 }
+.train-wagon-number[data-digits="2"] { font-size: clamp(24px,6.6vw,46px); }
 body[data-game="train"] .train-wagon.counted:not(.train-wagon-empty):not(.train-wagon-filled)::after {
   content: '✓';
   position: absolute;
@@ -202,6 +203,7 @@ body[data-game="train"] .train-wagon.counted:not(.train-wagon-empty):not(.train-
 body[data-game="train"] .train-wagon.hint,
 body[data-game="train"] .train-wagon:nth-child(1 of .train-wagon:not(.counted)) { outline: 3px solid #8b9b59; outline-offset: 1px; }
 body[data-game="train"] .train-wagon.hint { outline-color: #4b7d48; }
+body[data-game="train"] .train-wagon-target { outline: 3px solid var(--train-navy); outline-offset: 1px; }
 body[data-game="train"] .train-wagon-filled { color: #36583d; }
 body[data-game="train"] .interaction-status { color: #725c40; font: 700 15px/1.3 'Gowun Dodum',sans-serif; margin: 8px 0 4px; }
 .train-answer-prompt { font: 700 clamp(18px,3vw,23px)/1.35 'Gowun Dodum',sans-serif; text-align: center; color: var(--train-ink); margin: 6px 0; }

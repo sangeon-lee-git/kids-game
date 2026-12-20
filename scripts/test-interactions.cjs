@@ -24,7 +24,7 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
           await page.evaluate(()=>document.fonts.ready);
           assert.ok(await page.evaluate(()=>['Gamja Flower','Gowun Dodum'].every(name=>[...document.fonts].some(font=>font.family.replaceAll('"','')===name&&font.status==='loaded'))));
           assert.equal(await page.locator('.train-answer-prompt').isVisible(),false);
-          assert.equal(await buttons.last().locator('.train-wagon-number').textContent(),'?');
+          assert.equal(await page.locator('.train-wagon-empty .train-wagon-number').textContent(),'?');
           await buttons.nth(1).click();assert.equal(await page.locator('.counted').count(),0);
           assert.equal(await buttons.first().evaluate(button=>button.classList.contains('hint')),true);
         }
@@ -33,17 +33,17 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
         assert.equal(await stage(),'0');assert.ok(await page.locator('#choices button').count()>1);
         if(game.id==='train'){
           assert.equal(await page.locator('.train-answer-prompt').isVisible(),true);
-          assert.equal(await buttons.last().locator('.train-wagon-number').textContent(),'?');
+          assert.equal(await page.locator('.train-wagon-empty .train-wagon-number').textContent(),'?');
           assert.ok(await page.locator('.train-wagon-art').evaluateAll(async images=>{await Promise.all(images.map(img=>img.decode()));return images.every(img=>img.naturalWidth>0);}));
         }
-        const key=game.id==='more-less'?await page.locator('#board').getAttribute('data-correct-key'):await page.evaluate(()=>activity.deck().find(q=>q.id===document.querySelector('#board').dataset.question).answer);
+        const key=game.id==='more-less'?await page.locator('#board').getAttribute('data-correct-key'):game.id==='train'?await page.locator('#board').getAttribute('data-train-answers'):await page.evaluate(()=>activity.deck().find(q=>q.id===document.querySelector('#board').dataset.question).answer);
         const wrong=page.locator(`#choices button:not([data-key="${key}"])`).first();
         for(let n=0;n<2;n++){await wrong.click();await ready();assert.equal(await stage(),'0');}
         assert.equal(await page.locator('#choices .hint').getAttribute('data-key'),key);
         await page.locator(`#choices button[data-key="${key}"]`).click();
         if(game.id==='train'){
-          assert.equal(await buttons.last().locator('.train-wagon-number').textContent(),String(key));
-          assert.equal(await buttons.last().evaluate(button=>button.classList.contains('train-wagon-filled')),true);
+          assert.equal(await page.locator('.train-wagon-filled .train-wagon-number').textContent(),String(key));
+          assert.equal(await page.locator('.train-wagon-filled').count(),1);
           assert.notEqual(await page.locator('.train-journey-marker').evaluate(marker=>getComputedStyle(marker).transform),'none');
         }
       }else if(game.interaction==='ordered-choice'){
@@ -101,6 +101,86 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
       assert.equal(await stage(),'1');await page.click('#settings');await page.click('#apply');await ready();assert.equal(await stage(),'0');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));console.log('INTERACTION PASS',game.id);
     }
+    const train=findGame('train');
+    await visit(train);
+    const trainPools=await page.evaluate(()=>trainStages.map((_,stage)=>trainQuestionPool(stage).map(q=>({...q,tickets:q.blanks.map(index=>trainTicketValues(q.items[index]))}))));
+    assert.equal(trainPools.length,5);
+    const availableNumbers=new Set();
+    for(const [stage,pool] of trainPools.entries()){
+      assert.ok(pool.length>=10);
+      assert.equal(new Set(pool.map(q=>q.id)).size,pool.length);
+      for(const q of pool){
+        assert.equal(q.stage,stage);
+        assert.ok(q.items.length===3||q.items.length===4);
+        assert.ok(q.items.every(n=>Number.isInteger(n)&&n>=1&&n<=20));
+        q.items.forEach(n=>availableNumbers.add(n));
+        assert.ok(q.items.slice(1).every((n,i)=>n-q.items[i]===[1,1,1,-1,2][stage]));
+        if(stage===0)assert.ok(q.items.every(n=>n<=10)&&q.blanks[0]>0);
+        if(stage===1)assert.ok(q.items.every(n=>n>=6)&&q.items[q.blanks[0]]>=10);
+        assert.equal(q.blanks.length,stage===2?2:1);
+        assert.ok(q.blanks.every((index,i)=>index>=0&&index<q.items.length&&(i===0||index>q.blanks[i-1])));
+        assert.ok(q.items.length-q.blanks.length>=2);
+        const answers=q.blanks.map(i=>String(q.items[i]));
+        assert.deepEqual(Array.isArray(q.answer)?q.answer:[q.answer],answers);
+        for(const [i,tickets] of q.tickets.entries()){
+          assert.equal(tickets.length,3);
+          assert.equal(new Set(tickets).size,3);
+          assert.ok(tickets.every(n=>Number.isInteger(n)&&n>=1&&n<=20));
+          assert.ok(tickets.includes(Number(answers[i])));
+        }
+      }
+    }
+    assert.equal(availableNumbers.size,20);
+    assert.ok(await page.evaluate(()=>Array.from({length:20},()=>activity.deck()).every(deck=>deck.length===5&&deck.every((q,i)=>q.stage===i))));
+    const trainCases=[
+      {hero:'jeongwon',cases:[[[5,6,7,8],[2]],[[12,13,14,15],[0]],[[9,10,11,12],[1,3]],[[17,16,15,14],[2]],[[8,10,12,14],[2]]]},
+      {hero:'dogyeom',cases:[[[7,8,9,10],[3]],[[17,18,19,20],[3]],[[17,18,19,20],[0,2]],[[20,19,18,17],[0]],[[13,15,17,19],[1]]]},
+    ];
+    for(const {hero,cases} of trainCases){
+      await page.goto(base+`games/numbers/train/?hero=${hero}`);await ready();
+      await page.evaluate(cases=>{
+        activity.deck=()=>cases.map(([items,blanks],stage)=>trainQuestionPool(stage).find(q=>q.items.join(',')===items.join(',')&&q.blanks.join(',')===blanks.join(',')));
+        window.trainSpoken=[];const narrate=Park.narrate;Park.narrate=(lines,options)=>{window.trainSpoken.push(...lines);narrate(lines,options);};
+      },cases);
+      await page.click('#settings');await page.click('#apply');await ready();
+      for(let round=0;round<5;round++){
+        const [items,blanks]=cases[round];
+        const cars=page.locator('.train-wagon');
+        assert.equal(await cars.count(),items.length);
+        assert.equal(await page.locator('#board').getAttribute('data-train-stage'),String(round));
+        assert.equal(await page.locator('.train-answer-prompt').isVisible(),false);
+        assert.equal(await page.locator('.train-wagon-empty').count(),blanks.length);
+        await page.evaluate(()=>window.trainSpoken=[]);
+        await cars.nth(1).click();assert.equal(await page.locator('.train-wagon.counted').count(),0);
+        for(let i=0;i<items.length;i++){
+          await cars.nth(i).click();
+          await cars.nth(i).click();
+          assert.equal(await stage(),String(round));
+          assert.equal(await cars.nth(i).locator('.train-wagon-number').textContent(),blanks.includes(i)?'?':String(items[i]));
+        }
+        const countSpeech=await page.evaluate(()=>window.trainSpoken.filter(line=>line[0].startsWith('count-')&&line[2]==='park').map(line=>line[0]));
+        assert.deepEqual(countSpeech,items.filter((_,i)=>!blanks.includes(i)).map(n=>'count-'+n));
+        for(const [index,blank] of blanks.entries()){
+          const answer=String(items[blank]);
+          assert.equal(await page.locator('.train-wagon-target').getAttribute('data-count-index'),String(blank));
+          const wrong=page.locator(`#choices button:not([data-key="${answer}"])`).first();
+          for(let n=0;n<2;n++){await wrong.click();await ready();assert.equal(await stage(),String(round));}
+          assert.equal(await page.locator('#choices .hint').getAttribute('data-key'),answer);
+          await page.locator(`#choices button[data-key="${answer}"]`).click();
+          assert.equal(await cars.nth(blank).locator('.train-wagon-number').textContent(),answer);
+          assert.equal(await page.locator('.train-wagon-filled').count(),index+1);
+          assert.equal(await stage(),String(round+(index===blanks.length-1?1:0)));
+          if(index<blanks.length-1)assert.equal(await page.locator('#next').isVisible(),false);
+        }
+        const spoken=await page.evaluate(()=>window.trainSpoken.filter(line=>line[0].startsWith('count-')&&line[2]==='park').map(line=>line[0]));
+        assert.deepEqual(spoken.slice(countSpeech.length),blanks.map(i=>'count-'+items[i]));
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        await page.click('#next');
+      }
+      await page.waitForSelector('#battleResult[open]');
+      assert.equal(await page.locator('.story-finale[data-stage="5"]').count(),1);
+    }
+    console.log('NUMBER TRAIN PASS: 1–20, all generated pools, five stages, two blanks, reversed and skipped sequences, number narration and both heroes');
     const pattern=findGame('pattern');
     await visit(pattern);
     const boards=await page.evaluate(()=>Object.fromEntries(Object.keys(patternBoards).map(rule=>[rule,patternRouteVariants(rule)])));
