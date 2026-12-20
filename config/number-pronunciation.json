@@ -1,0 +1,9 @@
+{
+  "sohee/park/count-9": { "seed": 330, "max_tokens": 16 },
+  "sohee/park/count-10": { "seed": 328, "max_tokens": 24 },
+  "sohee/park/count-16": { "seed": 331, "max_tokens": 18 },
+  "sohee/park/count-17": { "seed": 331, "max_tokens": 18 },
+  "sohee/park/count-19": { "seed": 332, "max_tokens": 18, "synthesis_text": "열 아홉." },
+  "vivian/park/count-15": { "seed": 328, "max_tokens": 24 },
+  "vivian/park/count-17": { "seed": 327, "max_tokens": 14 }
+}

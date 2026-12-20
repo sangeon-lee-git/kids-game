@@ -62,7 +62,7 @@ const games = catalog.games;
     }
     check(await page.evaluate(async () => {
       for (const speaker of ['sohee','vivian']) {
-        for (const key of ['battle/story-balloon', ...Park.games.map(game => game.reward).filter(Boolean).map(kind => 'story/' + kind + '-5'), ...Object.keys(SoheeLines).filter(key => key.startsWith('english/'))]) {
+        for (const key of ['battle/story-balloon', ...Park.games.map(game => game.reward).filter(Boolean).map(kind => 'story/' + kind + '-5'), ...Object.keys(SoheeLines).filter(key => key.startsWith('english/') || key.startsWith('park/count-') || key.startsWith('battle/train-'))]) {
           const response = await fetch(Park.url('shared/voice/' + speaker + '/' + key + '.ogg?v=voices3'));
           if (!response.ok || (await response.arrayBuffer()).byteLength < 1000) return false;
         }

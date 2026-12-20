@@ -1,5 +1,6 @@
 'use strict';
 const Interaction = (() => {
+  const numberLine = n => ['count-'+n, SoheeLines['park/count-'+n], 'park'];
   // Counted objects belong to a single round. A completed or repeated touch never increments.
   function countGroup(values, {el, isPlaying}, {label, draw, sequential = false, voiceNumber, onComplete}) {
     const group = el('div', 'interaction-count');
@@ -20,7 +21,7 @@ const Interaction = (() => {
         draw(button, value, true, count+1); count++;
         status.textContent = count + ' / ' + values.length;
         Park.tone([392 * Math.pow(1.122, count)]);
-        if (voiceNumber) {const n=voiceNumber(value,count);if(n!==undefined)Park.narrate([['count-'+n,['','하나','둘','셋','넷','다섯'][n],'park']]);}
+        if (voiceNumber) {const n=voiceNumber(value,count);if(n!==undefined)Park.narrate([numberLine(n)]);}
         if (count === values.length) onComplete();
       };
       return button;
@@ -140,5 +141,5 @@ const Interaction = (() => {
     if (keyboard) document.addEventListener('keydown',keydown);
     return {get position(){return position;},dispose(){if(keyboard)document.removeEventListener('keydown',keydown);}};
   }
-  return {countGroup,memory,grid};
+  return {countGroup,memory,grid,numberLine};
 })();

@@ -33,8 +33,14 @@ async function interactionRound(page, game, partial = async () => {}) {
   if (game.interaction==='count-choice') {
     const buttons=page.locator('.interaction-count-item');
     for(let i=0;i<await buttons.count();i++){await buttons.nth(i).click();await partial();}
-    const key=game.id==='more-less'?await page.locator('#board').getAttribute('data-correct-key'):(await question()).answer;
-    await choice(key);
+    if(game.id==='train'){
+      const answers=(await page.locator('#board').getAttribute('data-train-answers')).split(',');
+      const filled=await page.locator('.train-wagon-filled').count();
+      for(const key of answers.slice(filled))await choice(key);
+    } else {
+      const key=game.id==='more-less'?await page.locator('#board').getAttribute('data-correct-key'):(await question()).answer;
+      await choice(key);
+    }
   } else if (game.interaction==='ordered-choice') {
     const q=await question();
     const filled=await page.locator('.word-slot.filled').count();
