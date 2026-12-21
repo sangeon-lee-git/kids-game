@@ -2,6 +2,8 @@
 const EnglishActivity = (() => {
   const ranges = ['ABCDE', 'FGHIJ', 'KLMNO', 'PQRST', 'UVWXYZ'];
   const readRange = () => ranges.includes(Park.read('english.letters')) ? Park.read('english.letters') : ranges[0];
+  const levels = ['easy', 'standard', 'challenge'];
+  const readLevel = () => levels.includes(Park.read('english.letters.level')) ? Park.read('english.letters.level') : 'easy';
   const count = () => Park.read('english.choices') === '2' ? 2 : 3;
   const line = q => [q.voice, q.word, 'english'];
   const makeQuestion = (word, icon, meaning, mode, key = word.toLowerCase()) => ({
@@ -26,6 +28,7 @@ const EnglishActivity = (() => {
     };
     return {
       deck: () => Park.shuffled(pool()),
+      letterDifficulty: mode === 'letters' ? readLevel : undefined,
       storyDetail: q => ({label:q.word,icon:q.icon}),
       show(q, {board, el, choices}) {
         const target = el('div', 'english-target'); board.append(target); showPrompt(q, board);
@@ -43,23 +46,26 @@ const EnglishActivity = (() => {
         const button = el('button', 'learned-item english-review'); button.type='button';
         if (mode === 'colors') { const swatch=el('span','english-swatch'); swatch.style.backgroundColor=q.icon; button.append(swatch); }
         else if (mode !== 'letters') button.append(el('span','english-review-icon',q.icon));
-        button.append(el('span','',q.word+' 🔊'));
-        button.setAttribute('aria-label', q.word+' '+q.meaning+' 다시 듣기'); button.onclick=()=>Park.narrate([line(q)]);
+        const pair=mode==='letters'&&readLevel()==='challenge'?q.word+' · '+q.word.toLowerCase():q.word;
+        button.append(el('span','',pair+' 🔊'));
+        button.setAttribute('aria-label', pair+' 영어 글자 이름 다시 듣기'); button.onclick=()=>Park.narrate([line(q)]);
         return button;
       },
       addSettings(dialog) {
         const label=document.createElement('label'); label.textContent='보기 수';
         const select=document.createElement('select'); select.id='englishChoiceCount'; select.innerHTML='<option value="2">2개</option><option value="3">3개</option>'; label.append(select); dialog.querySelector('#apply').before(label);
         if (mode === 'letters') { const range=document.createElement('label'); range.textContent='알파벳 범위'; const fields=document.createElement('select'); fields.id='englishLetterRange'; ranges.forEach(value=>fields.add(new Option(value[0]+' – '+value.at(-1),value))); range.append(fields); dialog.querySelector('#apply').before(range); }
+        if (mode === 'letters') { const difficulty=document.createElement('label'); difficulty.textContent='난이도'; const select=document.createElement('select'); select.id='englishLetterLevel'; select.innerHTML='<option value="easy">쉬움 · 먼저 보고 찾기</option><option value="standard">보통 · 대문자 짝</option><option value="challenge">도전 · 대소문자 짝</option>'; difficulty.append(select); dialog.querySelector('#apply').before(difficulty); }
         dialog.querySelector('#voiceSelect option[value="device"]').textContent='기기 한국어·영어 음성';
       },
       openSettings(dialog) {
         dialog.querySelector('#englishChoiceCount').value=String(count());
         if (mode==='letters') dialog.querySelector('#englishLetterRange').value=readRange();
+        if (mode==='letters') dialog.querySelector('#englishLetterLevel').value=readLevel();
       },
       applySettings(dialog) {
         Park.write('english.choices',dialog.querySelector('#englishChoiceCount').value);
-        if (mode==='letters') Park.write('english.letters',dialog.querySelector('#englishLetterRange').value);
+        if (mode==='letters') { Park.write('english.letters',dialog.querySelector('#englishLetterRange').value); Park.write('english.letters.level',dialog.querySelector('#englishLetterLevel').value); }
       },
     };
   }

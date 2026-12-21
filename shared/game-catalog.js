@@ -215,7 +215,8 @@ const GameCatalog = {
       "art": "<span class=\"big-symbol\">🦕</span><i>✦</i>",
       "engine": "battle",
       "reward": "dino-hatch",
-      "interaction": "memory-pairs"
+      "interaction": "memory-pairs",
+      "stylesheet": "theme.css"
     },
     {
       "id": "animal-listen",

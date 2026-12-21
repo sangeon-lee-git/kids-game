@@ -1,0 +1,324 @@
+@font-face {
+  font-family: 'Gamja Flower';
+  src: url('../../../shared/font/storybook/GamjaFlower-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gowun Dodum';
+  src: url('../../../shared/font/storybook/GowunDodum-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
+body[data-game="alphabet-dino"] {
+  --dino-ink: #563820;
+  --dino-navy: #385a78;
+  --dino-gold: #f5bd42;
+  --dino-sage: #b6c28b;
+  --dino-paper: #fff7eb;
+  --dino-texture: url('../../../shared/storybook/paper.jpg');
+  color: var(--dino-ink);
+  background: var(--dino-paper) var(--dino-texture) repeat;
+  background-size: 600px 600px;
+  font-family: 'Gowun Dodum', 'Malgun Gothic', sans-serif;
+}
+body[data-game="alphabet-dino"] .shell {
+  display: block;
+  max-width: 760px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 12px clamp(12px, 3vw, 26px) 24px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+body[data-game="alphabet-dino"] .arena { display: none; }
+body[data-game="alphabet-dino"] header {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 9px;
+}
+body[data-game="alphabet-dino"] .intro {
+  grid-column: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+}
+body[data-game="alphabet-dino"] .intro h1 {
+  margin: 0;
+  color: var(--dino-ink);
+  font: 400 clamp(29px, 5vw, 44px)/1.08 'Gamja Flower', 'Malgun Gothic', sans-serif;
+  letter-spacing: -.035em;
+  text-align: center;
+}
+body[data-game="alphabet-dino"] .intro h1::after {
+  content: '';
+  display: block;
+  height: 4px;
+  margin: 3px 10px 0;
+  border-radius: 50%;
+  background: var(--dino-sage);
+  transform: rotate(-1deg);
+}
+body[data-game="alphabet-dino"] #roundLabel {
+  padding: 6px 12px;
+  color: #fff5da;
+  background: var(--dino-navy);
+  border: 0;
+  border-radius: 22px 25px 20px 24px;
+  box-shadow: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
+body[data-game="alphabet-dino"] .header-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 5px;
+  margin: 0;
+}
+body[data-game="alphabet-dino"] .header-actions .small {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  width: 46px;
+  min-width: 44px;
+  height: 46px;
+  min-height: 44px;
+  padding: 4px;
+  border: 2px solid #8da5b3;
+  border-radius: 50%;
+  background: #f6eddc var(--dino-texture) repeat;
+  color: var(--dino-navy);
+  box-shadow: 0 2px 0 #9ba9ac55;
+  font-size: 21px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+body[data-game="alphabet-dino"] #sound { font-size: 0; }
+body[data-game="alphabet-dino"] #sound::before { content: '◖))'; font-size: 19px; }
+body[data-game="alphabet-dino"] #sound[aria-pressed="false"]::before { content: '◖×'; }
+body[data-game="alphabet-dino"] #settings { font-size: 0; }
+body[data-game="alphabet-dino"] #settings::before { content: '⚙'; font-size: 22px; }
+body[data-game="alphabet-dino"] .park-home {
+  width: 62px;
+  height: 60px;
+  padding: 5px;
+  border: 2px solid #d5a43a;
+  border-radius: 20px 24px 18px 22px;
+  background: var(--dino-gold) var(--dino-texture) repeat;
+  background-blend-mode: multiply;
+  color: var(--dino-ink);
+  box-shadow: 0 3px 0 #b68e4890;
+  font: 700 12px/1.15 'Gowun Dodum', sans-serif;
+}
+body[data-game="alphabet-dino"] .park-home img { width: 34px; height: 34px; content: url('../../../shared/storybook/house.png'); }
+body[data-game="alphabet-dino"] .lesson {
+  display: block;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+}
+body[data-game="alphabet-dino"] .lesson-top { display: none; }
+body[data-game="alphabet-dino"] .battle-question {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 72px;
+  padding: 10px 14px;
+  margin: 0 auto 7px;
+  border: 0;
+  border-radius: 26px 23px 25px 21px;
+  background: #f7dfb7 var(--dino-texture) repeat;
+  background-blend-mode: multiply;
+  box-shadow: none;
+}
+body[data-game="alphabet-dino"] .battle-question h2 {
+  color: var(--dino-ink);
+  font: 700 clamp(18px, 3.5vw, 23px)/1.35 'Gowun Dodum', sans-serif;
+  letter-spacing: -.03em;
+  text-align: center;
+}
+body[data-game="alphabet-dino"] .battle-question .listen {
+  flex: 0 0 auto;
+  min-width: 45px;
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  overflow: hidden;
+  color: transparent;
+  background: #d9e2dd var(--dino-texture) repeat;
+  border: 2px solid #a4b3ad;
+  border-radius: 50%;
+  font-size: 0;
+}
+body[data-game="alphabet-dino"] .battle-question .listen::after { content: '◖))'; color: var(--dino-navy); font-size: 19px; }
+body[data-game="alphabet-dino"] .story-reward {
+  margin: 0 auto 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body[data-game="alphabet-dino"] .story-top,
+body[data-game="alphabet-dino"] .story-steps,
+body[data-game="alphabet-dino"] .story-caption { display: none; }
+body[data-game="alphabet-dino"] .story-art {
+  display: grid;
+  place-items: center;
+  min-height: 118px;
+  overflow: hidden;
+  background: transparent;
+}
+.dino-hatch-scene { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: clamp(8px, 5vw, 32px); width: 100%; height: 122px; }
+.dino-hatch-hero { width: auto; height: 115px; max-width: 32%; object-fit: contain; object-position: bottom; }
+.dino-egg-wrap { position: relative; display: grid; place-items: end center; width: 112px; height: 117px; }
+.dino-egg { position: relative; z-index: 1; width: 88px; height: 101px; overflow: visible; transform-origin: center bottom; }
+.dino-egg .scene-part { transition: opacity .25s ease, transform .25s ease; }
+.dino-shell { fill: #fff0ca; stroke: #bf9d61; stroke-width: 3; }
+.dino-spot { fill: #b7bf89; }
+.dino-crack { fill: none; stroke: #805938; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.dino-baby { position: absolute; z-index: 0; bottom: 18px; font-size: 56px; opacity: 0; transform: translateY(8px); transition: transform .35s ease, opacity .35s ease; }
+.dino-nest { position: absolute; bottom: 3px; z-index: 2; width: 118px; height: 20px; border-radius: 50%; background: repeating-linear-gradient(164deg,#a98258 0 5px,#c49b6d 5px 9px,#926c4e 9px 12px); }
+body[data-game="alphabet-dino"] .story-reward[data-stage="1"] .dino-egg { animation: dino-wiggle .45s ease-in-out 2; }
+body[data-game="alphabet-dino"] .story-reward[data-stage="2"] .dino-crack-small,
+body[data-game="alphabet-dino"] .story-reward[data-stage="3"] .dino-crack-small,
+body[data-game="alphabet-dino"] .story-reward[data-stage="4"] .dino-crack-small { opacity: 1; }
+body[data-game="alphabet-dino"] .story-reward[data-stage="3"] .dino-crack-large,
+body[data-game="alphabet-dino"] .story-reward[data-stage="4"] .dino-crack-large { opacity: 1; }
+body[data-game="alphabet-dino"] .story-reward[data-stage="4"] .dino-baby { opacity: .85; transform: translateY(0); }
+body[data-game="alphabet-dino"] .story-reward[data-stage="5"] .dino-baby { opacity: 1; transform: translateY(-20px) scale(1.15); }
+body[data-game="alphabet-dino"] .story-reward[data-stage="5"] .dino-shell { opacity: .45; transform: translateY(9px) rotate(-8deg); }
+@keyframes dino-wiggle { 0%,100% { transform: rotate(0); } 30% { transform: rotate(-5deg); } 70% { transform: rotate(5deg); } }
+body[data-game="alphabet-dino"] .activity-board { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 100%; min-height: 0; margin: 0; }
+body[data-game="alphabet-dino"] .interaction-status { margin: 0; color: #725c40; font: 700 15px/1.3 'Gowun Dodum', sans-serif; }
+body[data-game="alphabet-dino"] .interaction-memory {
+  --memory-columns: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--memory-columns), minmax(0, 1fr));
+  gap: clamp(7px, 2vw, 12px);
+  width: min(100%, 560px);
+  max-width: 560px;
+  margin: 0 auto;
+}
+body[data-game="alphabet-dino"] .interaction-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: clamp(78px, 21vw, 136px);
+  aspect-ratio: 1.05;
+  padding: 5px;
+  overflow: hidden;
+  color: var(--dino-ink);
+  background: #f4d28a var(--dino-texture) repeat;
+  background-blend-mode: multiply;
+  border: 3px solid #d9b76f;
+  border-radius: 19px 16px 22px 17px;
+  box-shadow: 0 3px 0 #b8945688;
+  font: 700 clamp(42px, 12vw, 82px)/1 'Gowun Dodum', sans-serif;
+  transition: transform .18s ease, background-color .18s ease;
+}
+body[data-game="alphabet-dino"] .interaction-card.open {
+  color: var(--dino-ink);
+  background: #fff0ce var(--dino-texture) repeat;
+  border-color: #d5b779;
+  box-shadow: 0 3px 0 #b8945688;
+}
+body[data-game="alphabet-dino"] .interaction-card.matched {
+  color: var(--dino-navy);
+  background: #d4dfb1 var(--dino-texture) repeat;
+  border-color: #8f9c65;
+  box-shadow: 0 3px 0 #8d9a6288;
+}
+body[data-game="alphabet-dino"] .interaction-card.matched::after { content: '✓'; position: absolute; top: 3px; right: 8px; color: #486749; font: 700 17px/1 'Gowun Dodum', sans-serif; }
+body[data-game="alphabet-dino"] .interaction-card:not(:disabled):active { transform: translateY(2px); }
+body[data-game="alphabet-dino"] .interaction-card:focus-visible,
+body[data-game="alphabet-dino"] .interaction-preview:focus-visible { outline: 4px solid #376b8c; outline-offset: 3px; }
+body[data-game="alphabet-dino"] .interaction-card:disabled { opacity: 1; }
+.memory-egg-mark { display: block; width: 48%; height: 58%; pointer-events: none; }
+body[data-game="alphabet-dino"] .interaction-arrows { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; width: 100%; margin: 0; }
+body[data-game="alphabet-dino"] .interaction-preview {
+  min-width: 44px;
+  min-height: 42px;
+  padding: 5px 13px;
+  border: 2px solid #9aab9d;
+  border-radius: 17px 15px 19px 16px;
+  color: var(--dino-navy);
+  background: #f5edda var(--dino-texture) repeat;
+  font: 700 14px/1.2 'Gowun Dodum', sans-serif;
+}
+body[data-game="alphabet-dino"] #memoryRetry { color: var(--dino-ink); background-color: #f7dca4; }
+body[data-game="alphabet-dino"] .feedback {
+  min-height: 22px;
+  margin: 2px 0 0;
+  color: #765c42;
+  font: 700 14px/1.35 'Gowun Dodum', sans-serif;
+  text-align: center;
+}
+body[data-game="alphabet-dino"] .next-turn {
+  display: block;
+  width: min(100%, 340px);
+  min-height: 52px;
+  margin: 3px auto 0;
+  color: #fff7e4;
+  background: var(--dino-navy);
+  border: 2px solid #294964;
+  border-radius: 20px 18px 22px 17px;
+  font: 700 18px/1.2 'Gowun Dodum', sans-serif;
+}
+body[data-game="alphabet-dino"] .bottom { padding-top: 7px; color: #725c40; font: 13px/1.3 'Gowun Dodum',sans-serif; }
+@media (max-width: 500px) {
+  body[data-game="alphabet-dino"] .shell { padding: 9px 11px 15px; }
+  body[data-game="alphabet-dino"] header { gap: 6px; margin-bottom: 8px; }
+  body[data-game="alphabet-dino"] .park-home { width: 52px; height: 50px; border-radius: 17px; }
+  body[data-game="alphabet-dino"] .park-home img { width: 28px; height: 28px; }
+  body[data-game="alphabet-dino"] .intro { gap: 3px 6px; }
+  body[data-game="alphabet-dino"] .intro h1 { font-size: clamp(25px, 8vw, 34px); }
+  body[data-game="alphabet-dino"] #roundLabel { padding: 4px 8px; font-size: 13px; }
+  body[data-game="alphabet-dino"] .header-actions { gap: 4px; }
+  body[data-game="alphabet-dino"] .header-actions .small { flex-basis: 40px; width: 40px; min-width: 40px; height: 40px; min-height: 40px; }
+  body[data-game="alphabet-dino"] .battle-question { min-height: 62px; gap: 6px; margin-bottom: 5px; padding: 8px; }
+  body[data-game="alphabet-dino"] .battle-question .listen { width: 42px; min-width: 42px; height: 42px; }
+  body[data-game="alphabet-dino"] .story-art { min-height: 98px; }
+  .dino-hatch-scene { height: 100px; }
+  .dino-hatch-hero { height: 94px; }
+  .dino-egg-wrap { width: 98px; height: 98px; transform: scale(.86); transform-origin: bottom center; }
+  body[data-game="alphabet-dino"] .interaction-memory { gap: 7px; }
+  body[data-game="alphabet-dino"] .interaction-card { min-height: clamp(70px, 21vw, 105px); font-size: clamp(39px, 13vw, 68px); border-width: 2px; border-radius: 16px; }
+  body[data-game="alphabet-dino"] .bottom { display: none; }
+}
+@media (min-width: 700px) {
+  body[data-game="alphabet-dino"] .lesson {
+    display: grid;
+    grid-template-columns: minmax(190px, .85fr) minmax(340px, 1.15fr);
+    grid-template-areas: "question question" "scene board" "feedback board" "next board";
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 8px;
+  }
+  body[data-game="alphabet-dino"] .battle-question { grid-area: question; width: 100%; }
+  body[data-game="alphabet-dino"] .story-reward { grid-area: scene; width: 100%; align-self: center; }
+  body[data-game="alphabet-dino"] .activity-board { grid-area: board; align-self: center; }
+  body[data-game="alphabet-dino"] .feedback { grid-area: feedback; align-self: start; }
+  body[data-game="alphabet-dino"] .next-turn { grid-area: next; align-self: start; }
+  body[data-game="alphabet-dino"] .story-art { min-height: 175px; }
+  .dino-hatch-scene { height: 175px; gap: 8px; }
+  .dino-hatch-hero { height: 160px; }
+  .dino-egg-wrap { transform: scale(1.2); transform-origin: bottom center; }
+  body[data-game="alphabet-dino"] .interaction-card { min-height: clamp(100px, 14vw, 150px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-game="alphabet-dino"] *, body[data-game="alphabet-dino"] *::before, body[data-game="alphabet-dino"] *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { createServer } = require('./serve.cjs');
-const { findGame, completeGame, ready } = require('./lib/browser-games.cjs');
+const { findGame, completeGame, interactionRound, ready } = require('./lib/browser-games.cjs');
 
 (async () => {
   const server = createServer();
@@ -21,6 +21,12 @@ const { findGame, completeGame, ready } = require('./lib/browser-games.cjs');
     assert.equal(await page.locator('.ticket').count(), 4);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await visit('alphabet-dino');
+    assert.equal(await page.locator('#memoryPreview').textContent(),'준비됐어요');
+    assert.equal(await page.locator('.interaction-card.open').count(),4);
+    assert.match(await page.locator('#question').textContent(),/같은 대문자/);
+    await page.locator('#memoryPreview').click();
+    assert.equal(await page.locator('.interaction-card.open').count(),0);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     for (const range of ['ABCDE', 'FGHIJ', 'KLMNO', 'PQRST', 'UVWXYZ']) {
       await page.click('#settings');
       await page.selectOption('#englishLetterRange', range);
@@ -29,8 +35,30 @@ const { findGame, completeGame, ready } = require('./lib/browser-games.cjs');
       assert.equal(await page.locator('.interaction-card').count(), 4);
       assert.ok(await page.evaluate(range => activity.deck().every(q => range.includes(q.word)), range));
     }
-    await completeGame(page, findGame('alphabet-dino'));
+    await page.click('#settings');
+    await page.selectOption('#englishLetterLevel','standard');
+    await page.click('#apply');
+    await ready(page);
+    assert.match(await page.locator('#question').textContent(),/같은 대문자/);
+    assert.equal(await page.locator('.interaction-card.open').count(),0);
+    await page.click('#settings');
+    await page.selectOption('#englishLetterLevel','challenge');
+    await page.click('#apply');
+    await ready(page);
+    assert.match(await page.locator('#question').textContent(),/작은 글자/);
+    const firstCard=page.locator('.interaction-card').first();
+    const pair=await firstCard.getAttribute('data-pair');
+    const upper=await page.evaluate(id=>activity.deck().find(q=>q.id===id).word,pair);
+    const firstSide=await firstCard.getAttribute('data-side');
+    await firstCard.click();assert.equal(await firstCard.textContent(),firstSide==='0'?upper:upper.toLowerCase());
+    const secondCard=page.locator(`.interaction-card[data-pair="${pair}"]:not([data-side="${firstSide}"])`);
+    await secondCard.click();assert.equal(await secondCard.textContent(),firstSide==='0'?upper.toLowerCase():upper);
+    assert.equal(await page.locator('.interaction-card.matched').count(),2);
+    await page.click('#next');
+    for(let round=1;round<5;round++){await interactionRound(page,findGame('alphabet-dino'));await page.click('#next');}
+    await page.waitForSelector('#battleResult[open]');
     assert.equal(await page.locator('.english-review').count(), 5);
+    assert.match(await page.locator('.english-review').first().textContent(),/[A-Z] · [a-z]/);
     await visit('animal-listen');
     await page.evaluate(() => { window.spoken = []; Park.narrate = lines => window.spoken.push(...lines); });
     await page.click('#sound');
