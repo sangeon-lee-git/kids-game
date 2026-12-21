@@ -265,7 +265,8 @@
         "driver": "interaction"
       },
       "reward": "dino-hatch",
-      "interaction": "memory-pairs"
+      "interaction": "memory-pairs",
+      "stylesheet": "theme.css"
     },
     {
       "id": "animal-listen",

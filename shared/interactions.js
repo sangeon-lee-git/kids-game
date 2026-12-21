@@ -33,7 +33,7 @@ const Interaction = (() => {
   // A board survives the next-question button until every pair in its group is matched.
   function memory(base, kind) {
     let groups = [], matched = new Set(), selected = [], timer, preview = false, locked = false, redraw;
-    const prompt = '카드 두 장을 뒤집어서 짝꿍을 찾아 줘.';
+    const prompt = kind==='letters' ? '카드 두 장을 뒤집어 알파벳 짝을 찾아 줘.' : '카드 두 장을 뒤집어서 짝꿍을 찾아 줘.';
     const say = q => q.voiceGroup === 'english' && Park.narrate([[q.voice,q.word,'english']]);
     const dispose = () => {clearTimeout(timer); selected=[]; locked=false; preview=false; redraw=undefined;};
     function begin(deck) {
@@ -42,10 +42,14 @@ const Interaction = (() => {
     }
     function paintCard(button, card, opened) {
       button.replaceChildren();
-      if (!opened) {button.textContent='?';return;}
+      if (!opened) {
+        if(kind==='letters')button.innerHTML='<svg class="memory-egg-mark" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 5C20 5 10 24 10 43c0 15 9 23 22 23s22-8 22-23C54 24 44 5 32 5Z" fill="#fff0cb" stroke="#9b805a" stroke-width="3"/><circle cx="23" cy="27" r="3" fill="#c9815d"/><circle cx="39" cy="20" r="2.5" fill="#c9815d"/><circle cx="41" cy="43" r="4" fill="#c9815d"/><circle cx="24" cy="50" r="2.5" fill="#c9815d"/></svg>';
+        else button.textContent='?';
+        return;
+      }
       const q=card.q;
       if (kind==='shadow') {button.innerHTML=BattleArt.icon(q.id,card.side===1);return;}
-      if (kind==='letters') {button.textContent=q.word;return;}
+      if (kind==='letters') {button.textContent=base.letterDifficulty?.()==='challenge'&&card.side===1?q.word.toLowerCase():q.word;return;}
       if (card.side===0) {
         button.textContent=Park.rememberedSound() && !preview && !matched.has(q.id) ? '🔊' : q.word+' · '+q.meaning;
       } else button.textContent=q.icon;
@@ -57,9 +61,12 @@ const Interaction = (() => {
         // Content validation calls show outside the actual game to check data. Build a small preview there.
       const cards=groups[round<2?0:1] || [{q,side:0},{q,side:1}];
         const grid=el('div','interaction-memory');grid.style.setProperty('--memory-columns',cards.length===4?'2':'3');
-        const header=el('p','interaction-status',round<2?'첫 번째 카드판 · 2쌍':'두 번째 카드판 · 3쌍');
-        const previewButton=el('button','small interaction-preview','👀 모두 보기');previewButton.type='button';
-        const resetButton=el('button','small interaction-preview','다시 고르기');resetButton.id='memoryReset';resetButton.type='button';resetButton.onclick=()=>{if(!isPlaying())return;clearTimeout(timer);selected=[];locked=false;preview=false;redraw();};
+        const header=el('p','interaction-status',round<2?'첫 카드판 · 2쌍':'다음 카드판 · 3쌍');
+        const previewButton=el('button','small interaction-preview','👀 모두 보기');previewButton.id='memoryPreview';previewButton.type='button';
+        const resetButton=el('button','small interaction-preview','선택 지우기');resetButton.id='memoryReset';resetButton.type='button';resetButton.hidden=true;resetButton.onclick=()=>{if(!isPlaying())return;clearTimeout(timer);selected=[];locked=false;preview=false;retryButton.hidden=true;redraw();};
+        const retryButton=el('button','small interaction-preview','다시 볼게요');retryButton.id='memoryRetry';retryButton.type='button';retryButton.hidden=true;retryButton.onclick=()=>{if(!isPlaying())return;clearTimeout(timer);selected=[];locked=false;retryButton.hidden=true;feedback.textContent='천천히 다시 찾아 보자!';redraw();};
+        const easyPreview=kind==='letters'&&base.letterDifficulty?.()==='easy'&&(round===0||round===2);
+        preview=easyPreview;locked=easyPreview;previewButton.textContent=easyPreview?'준비됐어요':'👀 모두 보기';
         const buttons=cards.map((card,index)=>{
           const b=el('button','interaction-card');b.type='button';b.dataset.pair=card.q.id;b.dataset.side=card.side;b.dataset.cardIndex=index;
           b.onclick=()=>{
@@ -72,8 +79,7 @@ const Interaction = (() => {
             if(a.q.id===other.q.id&&a.side!==other.side){
               matched.add(a.q.id); selected=[];redraw(); complete(a.q);
             } else {
-              locked=true;feedback.textContent='괜찮아! 기억하고 다시 찾아 봐.';
-              timer=setTimeout(()=>{selected=[];locked=false;redraw?.();},700);
+              locked=true;feedback.textContent='괜찮아! 두 카드를 살펴보고 다시 찾아 봐.';retryButton.hidden=false;
             }
           };
           return b;
@@ -84,13 +90,20 @@ const Interaction = (() => {
             b.classList.toggle('open',opened);b.classList.toggle('matched',done);
             b.disabled=done||locked;
             const name=kind==='animals'&&card.side===0&&Park.rememberedSound()&&!preview&&!done?'영어 음성':card.q.label;
-            b.setAttribute('aria-label',opened?name+(done?' 짝 찾음':' 카드'):(i+1)+'번째 카드');
+            b.setAttribute('aria-label',opened?name+(done?' 짝 찾음':' 카드'):(i+1)+'번째 카드 · 뒤집기');
             paintCard(b,card,opened);
           }
-          previewButton.disabled=locked;
+          previewButton.disabled=locked&&!preview;
+          resetButton.hidden=locked||selected.length===0;
         };
-        previewButton.onclick=()=>{if(locked||!isPlaying())return;selected=[];preview=true;locked=true;redraw();timer=setTimeout(()=>{preview=false;locked=false;redraw?.();},2800);};
-        grid.append(...buttons);const controls=el('div','interaction-arrows');controls.append(previewButton,resetButton);board.append(header,grid,controls);redraw();
+        previewButton.onclick=()=>{
+          if(!isPlaying())return;
+          if(preview){preview=false;locked=false;previewButton.textContent='👀 모두 보기';feedback.textContent='두 카드를 차례로 열어 짝을 찾아 봐!';redraw();return;}
+          if(locked)return;
+          selected=[];preview=true;locked=true;previewButton.textContent=easyPreview?'준비됐어요':'확인했어요';redraw();
+        };
+        feedback.textContent=easyPreview?'카드 위치를 살펴보고 준비됐어요를 눌러 봐!':'두 카드를 차례로 열어 짝을 찾아 봐!';
+        grid.append(...buttons);const controls=el('div','interaction-arrows');controls.append(previewButton,resetButton,retryButton);board.append(header,grid,controls);redraw();
       },
     };
     if (base.addSettings) {
@@ -98,7 +111,9 @@ const Interaction = (() => {
     }
     // A memory board has no fixed target to reveal in advance.
     const source=base.deck;
-    activity.deck=()=>source().map(q=>({...q,prompt,voice:q.voice||'memory-match',answer:q.id}));
+    activity.deck=()=>source().map(q=>({...q,
+      prompt:kind==='letters'&&base.letterDifficulty?.()==='challenge'?'큰 글자와 짝인 작은 글자를 찾아 줘!':kind==='letters'?'같은 대문자 두 장을 찾아 줘!':prompt,
+      voice:q.voice||'memory-match',answer:q.id}));
     return activity;
   }
 

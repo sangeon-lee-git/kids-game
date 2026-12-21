@@ -46,6 +46,7 @@ async function interactionRound(page, game, partial = async () => {}) {
     const filled=await page.locator('.word-slot.filled').count();
     for(const key of q.answer.slice(filled)) await choice(key);
   } else if (game.interaction==='memory-pairs') {
+    const preview=page.locator('#memoryPreview');if(await preview.count()&&await preview.textContent()==='준비됐어요')await preview.click();
     const cards=page.locator('.interaction-card:not(.matched)');const pair=await cards.first().getAttribute('data-pair');
     const indices=await cards.evaluateAll((buttons,pair)=>buttons.filter(b=>b.dataset.pair===pair).map(b=>b.dataset.cardIndex),pair);
     for(const index of indices)await click('.interaction-card[data-card-index="'+index+'"]');

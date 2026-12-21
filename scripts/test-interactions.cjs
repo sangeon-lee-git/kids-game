@@ -55,12 +55,14 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
         await interactionRound(page,game,async()=>assert.equal(await stage(),'0'));
       }else if(game.interaction==='memory-pairs'){
         assert.equal(await page.locator('.interaction-card').count(),4);
-        await page.locator('.interaction-preview').first().click();assert.equal(await stage(),'0');
+        const preview=page.locator('#memoryPreview');await preview.click();assert.equal(await stage(),'0');
+        if(await preview.textContent()==='확인했어요')await preview.click();
+        const cards=page.locator('.interaction-card');await cards.first().click();assert.equal(await page.locator('#memoryReset').isVisible(),true);
         await page.locator('#memoryReset').click();assert.equal(await page.locator('.interaction-card.open').count(),0);
-        const cards=page.locator('.interaction-card');const first=await cards.first().getAttribute('data-pair');
+        const first=await cards.first().getAttribute('data-pair');
         await cards.first().click();await cards.first().click();assert.equal(await page.locator('.interaction-card.open').count(),1);
         await page.locator(`.interaction-card:not([data-pair="${first}"])`).first().click();assert.equal(await stage(),'0');
-        await page.waitForFunction(()=>document.querySelectorAll('.interaction-card.open').length===0);
+        assert.equal(await page.locator('#memoryRetry').isVisible(),true);await page.locator('#memoryRetry').click();assert.equal(await page.locator('.interaction-card.open').count(),0);
         await interactionRound(page,game,async()=>assert.equal(await stage(),'0'));
         const matched=await page.locator('.interaction-card.matched').count();assert.equal(matched,2);
         await page.click('#next');assert.equal(await page.locator('.interaction-card.matched').count(),2);

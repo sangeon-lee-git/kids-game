@@ -116,7 +116,7 @@
     at('rivalMeter').setAttribute('aria-valuenow', (5 - completed) * 20);
     at('energyNote').textContent = '구름 에너지 ' + (5 - completed) + ' / 5';
     at('combo').textContent = '★ ' + completed + ' HIT';
-    at('roundLabel').textContent = Math.min(round + 1, 5) + ' / 5 문제';
+    at('roundLabel').textContent = activity.roundLabel?.(completed, round) ?? (Math.min(round + 1, 5) + ' / 5 문제');
     at('dots').replaceChildren();
     for (let i = 0; i < 5; i++) at('dots').append(el('span', 'dot' + (i < completed ? ' done' : '') + (i === round ? ' current' : '')));
     at('dots').setAttribute('aria-label', '맞힌 문제 ' + completed + '개, 전체 5개');
