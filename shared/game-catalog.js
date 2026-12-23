@@ -92,7 +92,8 @@ const GameCatalog = {
       "art": "<span class=\"big-symbol\">🎈</span><i>✧</i>",
       "engine": "battle",
       "reward": "animation",
-      "interaction": "ordered-choice"
+      "interaction": "ordered-choice",
+      "stylesheet": "theme.css"
     },
     {
       "id": "tools",

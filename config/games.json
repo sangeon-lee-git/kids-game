@@ -109,7 +109,8 @@
         "driver": "interaction"
       },
       "reward": "animation",
-      "interaction": "ordered-choice"
+      "interaction": "ordered-choice",
+      "stylesheet": "theme.css"
     },
     {
       "id": "tools",
