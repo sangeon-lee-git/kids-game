@@ -17,18 +17,13 @@ const activity={
   promptLines:(q,line)=>[['order-scenes','그림 세 장을 처음부터 마지막까지 순서대로 골라 봐.','battle'],line],
   show(q,{board,el,choices,win,feedback,hero}){
     const art = id => '<span class="illustration '+id+'" aria-hidden="true"></span>';
-    const first = {
-      seed:art('seed'),
-      balloon:BattleArt.icon('balloon'),
-      shirt:BattleArt.scene('shirt-before'),
-      ice:BattleArt.scene('ice-before'),
-      rain:BattleArt.scene('rain-before')
-    };
-    const options = [
-      {key:'first',label:q.first,art:'<span class="beginning">'+first[q.id]+'</span>'},
-      {key:'middle',label:q.middle,art:q.id==='seed'?art('water'):BattleArt.scene(q.id+'-before')},
-      {key:'last',label:q.label,art:q.id==='seed'?art('sprout'):BattleArt.scene(q.id+'-after')}
-    ];
+    const row=['balloon','rain','ice','shirt'].indexOf(q.id);
+    const options=q.answer.map((key,index)=>({
+      key,
+      label:[q.first,q.middle,q.label][index],
+      art:q.id==='seed' ? art(['seed','water','sprout'][index])
+        : `<span class="illustration scene-sheet" aria-hidden="true" style="background-position:${index*50}% ${row*100/3}%"></span>`
+    }));
     const book=el('div','book');
     const left=el('div','page-left');
     const right=el('div','page-right');

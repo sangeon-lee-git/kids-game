@@ -110,11 +110,6 @@ body.story-mode .shell .lesson {
 .water {background-position:15% 39%!important;background-size:241% 435%!important}
 .shell .scene-art {filter:sepia(.24);mix-blend-mode:multiply}
 .shell .scene-art > rect:first-child {fill:transparent}
-.lesson:has(#board[data-question=rain]) .beginning path[stroke],
-.lesson:has(#board[data-question=ice]) .beginning circle,
-.lesson:has(#board[data-question=shirt]) .beginning circle,
-.lesson:has(#board[data-question=shirt]) .beginning path:first-of-type {display:none}
-.beginning .object-art {width:55%;margin:auto;transform:rotate(45deg) scaleY(.55)}
 .shell #feedback {margin:0;min-height:0;text-align:center;font:bold 4cqw/1.4 'Gowun Dodum',sans-serif}
 .shell #feedback:empty,.shell [hidden] {display:none!important}
 .shell #next {margin:8px auto;background:#ffcb62;color:#483122}
@@ -130,12 +125,16 @@ body.story-mode .story-reward, body.story-mode .story-art {
 .garden .flower {background:none}
 .garden .flower svg {height:100%}
 @media(prefers-reduced-motion:reduce){.shell * {animation:none!important;transition:none!important}}
-.beginning {display:block;width:100%;height:100%}
 .shell header {border:none!important}
 .shell .lesson::before,.shell .lesson::after {display:none}
 .shell .lesson {outline:none!important}
 .shell #choices .choice:active {transform:translateY(2px)}
 .shell #choices .choice.hint {outline-offset:-4px}
 .shell .page-left .illustration {border-radius:20%}
-.shell .page-left .beginning {overflow:hidden;border-radius:20%}
 .shell #choices .choice-picture:has(.illustration) {background:transparent}
+.illustration.scene-sheet {
+  background-image:url(scenes.png);
+  background-size:300% 400%;
+  border-radius:15%;
+  transform:scale(.93);
+}
