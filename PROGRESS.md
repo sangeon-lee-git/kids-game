@@ -2,14 +2,16 @@
 
 ## 이어서 할 일 · 2026-12-27
 
-그림책 게임 4개는 배포했고 다섯 번째 [글자 블록 대전](games/hangul/blocks/DESIGN.md)은 로컬 검토를 마쳤다.
+그림책 게임 5개를 배포했다. 다음 작업은 [UI 스타일 후보 8종](docs/UI_STYLES.md)에서 스타일과 게임을 고르는 단계다.
 
 | 작업 | 확인한 상태 | 이어서 할 일 |
 |---|---|---|
-| 글자 블록 대전 | codex/blocks-workshop에서 태블릿 가로와 휴대폰 배치, 힌트, 5단계 변신 확인 | [배포 이력](https://github.com/sangeon-lee-git/kids-game/actions) 및 오프라인 재실행 확인 · PWA 521a9d438262fb7a |
+| UI 스타일 목록 | codex/ui-style-library에 기존 화면 5종과 신규 후보 8종 로컬 기록 | 사용자 선택 후 해당 게임 기획서와 태블릿 가로 시안 작성 |
 | 신규 게임 10개 | `codex/ten-more-game-plans`에 미커밋 기획서와 조작 방식 문서가 있음 | 보류 중. 재개 시 해당 작업 폴더에서 변경 내역부터 확인 |
 
 ## 최근 완료
+
+- 2026-12-27 · [PR #24](https://github.com/sangeon-lee-git/kids-game/pull/24) — 글자 블록 대전 공작소의 가로·세로 배치, 힌트, 5단계 변신 확인. main 병합과 [배포](https://github.com/sangeon-lee-git/kids-game/actions/runs/52122344607) 완료. PWA 521a9d438262fb7a 준비 후 오프라인 재실행 확인.
 
 - 2026-12-27 · [PR #23](https://github.com/sangeon-lee-git/kids-game/pull/23) — 꽃길·기차·공룡·이야기 [가로 배치](shared/storybook/tablet.css) 검토 완료. PWA 버전 `c16d1a5cdbbe862d`. [main 배포 이력](https://github.com/sangeon-lee-git/kids-game/actions/workflows/pages/pages-build-deployment?query=branch%3Amain)
 
