@@ -112,7 +112,9 @@ async function clickKey(page, game, key, duplicate = false) {
     assert.equal(await page.locator('#next').isEnabled(), true, 'animation never blocks next');
     await page.click('#settings'); await page.selectOption('#motionSelect', 'gentle'); await page.click('#apply'); await ready(page, robot);
     assert.equal(await page.locator('.story-reward').getAttribute('data-stage'), '0');
-    assert.equal(await page.locator('.robot-body').evaluate(node => getComputedStyle(node).transitionDuration), '0s');
+    const parts = page.locator('.workshop .robot-body');
+    assert.equal(await page.locator('.workshop .robot-body.revealed').count(), 1);
+    assert.deepEqual(await parts.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).transitionDuration)), Array(6).fill('0s'));
     assert.deepEqual(errors, []);
     await context.close();
     console.log('Story rewards passed: both heroes, five visual stages, mistakes, hints, duplicate clicks, path substeps, finale, restart, narration, home, reduced motion and responsive layouts.');
