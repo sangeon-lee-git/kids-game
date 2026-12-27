@@ -1,0 +1,152 @@
+@import url('../../../shared/storybook/tablet.css');
+@font-face {font-family:'Gamja Flower';src:url('../../../shared/font/storybook/GamjaFlower-Regular.woff2')}
+@font-face {font-family:'Gowun Dodum';src:url('../../../shared/font/storybook/GowunDodum-Regular.woff2')}
+
+body[data-game="blocks"] {
+  --grain:url('../../../shared/storybook/paper.jpg');
+  background:#fff4df var(--grain);
+  color:#4e2e1e;
+  font-family:'Gowun Dodum',sans-serif;
+}
+body[data-game="blocks"] main.shell {
+  display:block;
+  container-type:inline-size;
+  width:min(100%,720px);
+  padding:10px;
+  margin:auto;
+  border:none;
+  box-shadow:none;
+  background:none;
+}
+.shell .lesson-top,.shell .bottom,.shell .story-steps,.shell .story-top {display:none}
+.shell .story-caption {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.shell .story-reward,.shell .story-art {
+  margin:0;
+  padding:0;
+  border:0;
+  background:none;
+  box-shadow:none;
+}
+.workshop {
+  width:100%;
+  aspect-ratio:1;
+  position:relative;
+  overflow:hidden;
+  border-radius:6%;
+}
+.workshop .robot-body {
+  position:absolute;
+  inset:-.65%;
+  background:url(workshop.png) no-repeat;
+  background-size:300% 200%;
+  transform:none;
+}
+.story-finale .workshop {max-width:260px;margin:auto}
+body[data-game="blocks"] main.shell .lesson {
+  display:grid;
+  grid-template-areas:"question" "scene" "board" "feedback" "choices";
+  grid-template-columns:100%;
+  justify-items:center;
+  align-items:center;
+  gap:2cqw;
+  border:0;
+  padding:0;
+  background:none;
+  box-shadow:none;
+  outline:none;
+}
+.shell .battle-question {
+  grid-area:question;
+  display:flex;
+  flex-direction:row-reverse;
+  justify-content:center;
+  width:100%;
+  margin:0;
+  padding:6px;
+  border-radius:32px;
+  background:#ffcca2 var(--grain);
+  background-blend-mode:multiply;
+}
+.shell .battle-question h2 {font-size:5.4cqw}
+.shell .battle-question .listen {min-width:44px;font-size:0;background:#dce8ea url('../../../shared/storybook/speaker.svg') center/65% no-repeat;border-radius:50%}
+.shell .story-reward {grid-area:scene;align-self:center;width:min(61cqw,33dvh)}
+main.shell .lesson .story-art {height:auto;overflow:hidden}
+.shell #board {grid-area:board;display:grid;width:100%;gap:1cqw;min-height:0}
+.workshop-word,.shell .assembly {display:flex;align-items:center;justify-content:center;flex-wrap:nowrap}
+.workshop-word {font:19cqw/1 Jua,sans-serif}
+.workshop-word b {color:#c24024;font-weight:400}
+.word-art {width:23cqw;aspect-ratio:1;margin-right:3cqw;background:url(words.png) no-repeat;background-size:300% 200%;mix-blend-mode:multiply}
+.word-art.butterfly {background-position:50% 0;clip-path:inset(0 0 8%)}
+.cap {background-position:100% 0}
+.shoes {background-position:0 100%}
+.word-art.rabbit {background-position:50% 92%}
+.owl {background-position:100% 100%}
+.shell .assembly {gap:3cqw}
+.shell .assembly .word-slot {
+  width:19cqw;
+  height:18cqw;
+  font:14cqw/1 Jua,sans-serif;
+  border:3px dashed #956338;
+  color:#70503b;
+  background:#fff9ee;
+}
+.shell .assembly .filled {background:#a4bdd2 var(--grain);background-blend-mode:multiply;border:solid #7892af;color:#152c46}
+.shell .operator,.shell .letter-goal {font:10cqw/1 Jua,sans-serif;color:inherit}
+.shell .letter-goal {font-size:17cqw}
+.shell #feedback {grid-area:feedback;margin:0;font:5.8cqw/1.2 Jua,sans-serif;text-align:center;color:inherit}
+.shell #choices,.shell #next {grid-area:choices;width:96%;gap:2cqw;margin:0}
+.shell #choices .choice {
+  aspect-ratio:1.06;
+  min-height:0;
+  background:#becb8c var(--grain);
+  background-blend-mode:multiply;
+  border:3px solid #72411b35;
+  border-radius:18% 15% 19% 14%;
+  box-shadow:inset 0 0 0 4px #fff5cf70,0 5px #83552d70;
+  color:#142949;
+}
+.shell #choices .choice:nth-child(2) {background-color:#ffbf49}
+.shell #choices .choice:nth-child(3) {background-color:#f49472}
+.shell .choice-symbol {font:18cqw/.95 Jua,sans-serif}
+.shell .choice-caption {font:6cqw/1 Jua,sans-serif;color:#402415;margin:0}
+.shell .choice.hint {outline:5px solid #176543}
+.shell #next {background:#ffca56;color:#48290e;font:26px Jua,sans-serif}
+body:is([data-phase="between"],[data-phase="won"]) .shell #choices {visibility:hidden}
+.shell #next:not([hidden]) {position:relative;z-index:2}
+@media (orientation:portrait), (max-width:759px), (max-height:499px) {
+  .shell header {display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+  .shell header .intro {display:block;text-align:center;flex:1;margin:0}
+  .shell header .intro h1 {font:700 6.5cqw 'Gamja Flower',sans-serif}
+  .shell header .round-label {font-size:13px;padding:3px 8px;display:inline-block}
+  body[data-game] .shell header .header-actions {width:93px;flex:none;gap:4px;flex-wrap:nowrap}
+  body[data-game="blocks"] .shell header .header-actions .small {width:44px;min-width:44px;min-height:44px;padding:0;font-size:0}
+  .shell #settings::before {content:'⚙';font-size:24px}
+  .shell #sound::before {content:'';display:block;width:28px;height:28px;margin:auto;background:url('../../../shared/storybook/speaker.svg') center/contain no-repeat}
+  .shell #sound[aria-pressed=false]::before {background-image:linear-gradient(135deg,transparent 45%,#bc503d 46% 54%,transparent 55%),url('../../../shared/storybook/speaker.svg')}
+  .shell header .park-home {width:60px;height:62px}
+}
+@media (orientation:landscape) and (min-width:760px) and (min-height:500px) {
+  body[data-game="blocks"].story-mode main.shell .lesson {
+    grid-template-areas:"question question" "scene board" "scene feedback" "scene choices";
+    grid-template-columns:45% 51%;
+    gap:.6cqw 1.5%;
+    justify-content:center;
+  }
+  body[data-game="blocks"].story-mode main.shell .battle-question {
+    width:98%;
+    background:#ffc39d var(--grain);
+    background-blend-mode:multiply;
+  }
+  body[data-game="blocks"] main.shell .battle-question::after {display:none}
+  main.shell .lesson .story-reward {width:100%}
+  .workshop-word {font-size:10cqw}
+  .word-art {width:15cqw;margin-right:1.6cqw}
+  .shell .assembly {gap:1.3cqw}
+  .shell #board .word-slot {width:11cqw;height:10.5cqw;font-size:8cqw}
+  .shell .operator {font-size:6cqw}
+  .shell .letter-goal {font-size:10cqw}
+  body.story-mode main.shell #feedback {font:2.7cqw/1.15 Jua,sans-serif}
+  .shell #choices {gap:1.6cqw}
+  .shell .choice-symbol {font-size:9cqw}
+  .shell .choice-caption {font-size:3.2cqw}
+}
