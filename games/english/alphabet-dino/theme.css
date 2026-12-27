@@ -1,3 +1,5 @@
+@import url('../../../shared/storybook/tablet.css');
+
 @font-face {
   font-family: 'Gamja Flower';
   src: url('../../../shared/font/storybook/GamjaFlower-Regular.woff2') format('woff2');
