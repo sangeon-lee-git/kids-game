@@ -2,6 +2,8 @@
 
 [놀이터 입장](https://sangeon-lee-git.github.io/kids-game/)
 
+[작업 진행 기록과 다음 할 일](PROGRESS.md)
+
 [다음 작업을 위한 개발 인수인계](HANDOFF.md)
 
 [게임 조작 방식 목록과 개발 기준](docs/INTERACTION_PATTERNS.md) · [현재 조작 방식 분포](docs/GAMES.md#조작-방식-분포)
