@@ -2,13 +2,17 @@
 
 ## 이어서 할 일 · 2026-12-27
 
-다음 화면 작업은 **태블릿 가로 화면 우선**으로 진행한다. 기존 그림책 게임 4개의 가로 배치 개편은 제안 단계이며 첫 대상은 아직 정하지 않았다.
+그림책 게임 4개의 **태블릿 가로 화면**을 구현했다. 다음 개편 대상은 미정이다.
 
 | 작업 | 확인한 상태 | 이어서 할 일 |
 |---|---|---|
 | 신규 게임 10개 | `codex/ten-more-game-plans`에 미커밋 기획서와 조작 방식 문서가 있음 | 보류 중. 재개 시 해당 작업 폴더에서 변경 내역부터 확인 |
 
 ## 최근 완료
+
+- 2026-12-27 · [PR #23](https://github.com/sangeon-lee-git/kids-game/pull/23) — 꽃길·기차·공룡·이야기 [가로 배치](shared/storybook/tablet.css) 검토 완료. PWA 버전 `c16d1a5cdbbe862d`. [main 배포 이력](https://github.com/sangeon-lee-git/kids-game/actions/workflows/pages/pages-build-deployment?query=branch%3Amain)
+
+- 2026-12-27 · 꽃길·기차·공룡·이야기의 가로 화면을 Chromium에서 1200×900 및 1024×768로 각각 다섯 문제씩 진행했다. 1280×720 첫 화면도 확인했다. 390×844 세로 화면에서 꽃길은 기존처럼 스크롤이 필요하다.
 
 - 2026-12-27 · [PR #22](https://github.com/sangeon-lee-git/kids-game/pull/22) — 태블릿 가로 화면 기준과 진행 기록 갱신 절차를 [공통 지침](AGENTS.md)에 통합했다. 새 게임 기획서 양식과 README 링크를 반영했다. 기존 게임 화면은 변경하지 않았다.
 

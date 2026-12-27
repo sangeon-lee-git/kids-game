@@ -1,0 +1,304 @@
+/* Loaded only by the four illustrated games. Scale to the shorter screen constraint. */
+@media (orientation: landscape) and (min-width: 760px) and (min-height: 500px) {
+  body[data-game].story-mode main.shell {
+    --ink: #55371f;
+    --blue: #395b80;
+    --paper: url(paper.jpg);
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    width: min(100%, 134dvh, 1440px);
+    max-width: none;
+    min-height: 100dvh;
+    margin: auto;
+    padding: 0;
+    gap: 0;
+    color: var(--ink);
+    background: transparent;
+  }
+  body.story-mode main.shell > header {
+    display: flex;
+    flex-wrap: nowrap;
+    height: 11cqw;
+    padding: 0 4%;
+    margin: 0;
+    gap: 2cqw;
+    background: none;
+  }
+  body.story-mode main.shell header .park-home {
+    position: static;
+    align-self: center;
+    display: grid;
+    place-items: center;
+    width: 7.3cqw;
+    height: 7.1cqw;
+    min-width: 48px;
+    min-height: 48px;
+    border: none;
+    padding: 0;
+    background: #ffca56 var(--paper);
+    background-blend-mode: multiply;
+    border-radius: 35%;
+    box-shadow: 0 4px #ce9f5788;
+  }
+  main.shell header .park-home span { display:none }
+  body.story-mode main.shell header .park-home img {
+    display:block;
+    width:5.5cqw;
+    height:5.5cqw;
+    content:url(house.png);
+  }
+  body.story-mode main.shell header .intro {
+    display:flex;
+    flex:1;
+    position:static;
+    height:auto;
+    align-items:center;
+    justify-content:space-between;
+    margin:0;
+    padding:0;
+  }
+  body.story-mode main.shell .intro h1 {
+    display:block;
+    margin:0;
+    color:var(--ink);
+    font:bold 5cqw/1.14 'Gamja Flower',sans-serif;
+    border-bottom:.45cqw solid #bbc388;
+    border-radius:12%;
+  }
+  main.shell .intro h1::after { display:none }
+  body.story-mode main.shell #roundLabel {
+    background:var(--blue);
+    color:#fff3ce;
+    padding:.8cqw 2cqw;
+    border-radius:4cqw;
+    font:bold 2.5cqw/1.3 'Gowun Dodum',sans-serif;
+  }
+  body[data-game].story-mode main.shell header > .header-actions {
+    position:static;
+    display:flex;
+    flex:0 0 auto;
+    width:auto;
+    gap:1.3cqw;
+    margin:0;
+  }
+  body.story-mode main.shell header button.small,
+  body.story-mode main.shell .battle-question #listen {
+    display:grid;
+    place-items:center;
+    position:static;
+    flex:none;
+    width:max(44px,6cqw);
+    height:max(44px,6cqw);
+    min-width:44px;
+    padding:0;
+    font-size:0;
+    background:#fff7e7;
+    border:3px solid #99b2be;
+    border-radius:50%;
+    color:var(--blue);
+    box-shadow:0 3px #839caa;
+  }
+  body.story-mode main.shell #settings::before {content:'⚙';font:4cqw/1 sans-serif}
+  body.story-mode main.shell #sound::before {
+    content:'';
+    display:block;
+    width:71%;
+    height:71%;
+    background:url(speaker.svg) center/contain no-repeat;
+  }
+  body.story-mode main.shell #sound, body.story-mode main.shell #listen {grid-template:100% / 100%}
+  body.story-mode main.shell #sound::after, body.story-mode main.shell #listen::before,
+  body.story-mode main.shell #listen::after {display:none}
+  body.story-mode main.shell #sound[aria-pressed="false"]::before {
+    background-image:linear-gradient(135deg,transparent 45%,#bc503d 46% 54%,transparent 55%),url(speaker.svg);
+  }
+  body.story-mode main.shell .lesson {
+    display:block;
+    margin:0;
+    padding:0;
+    width:100%;
+    position:relative;
+  }
+  body.story-mode main.shell .battle-question {
+    display:flex;
+    flex-direction:row-reverse;
+    align-items:center;
+    justify-content:center;
+    gap:2cqw;
+    height:7.6cqw;
+    min-height:54px;
+    width:85%;
+    margin:0 auto 1cqw;
+    padding:0 3%;
+    border-radius:5cqw;
+    background:#ffe5b985;
+  }
+  body.story-mode main.shell .battle-question::after {
+    content:'';
+    position:absolute;
+    right:-3cqw;
+    width:7cqw;
+    height:8cqw;
+    background:url(../../games/inference/pattern/assets/tulip.png) center/contain no-repeat;
+  }
+  main.shell .lesson .battle-question {position:relative}
+  body.story-mode main.shell .battle-question #listen {
+    background:#cbdfe9 url(speaker.svg) center/70% no-repeat;
+    border:none;
+    box-shadow:none;
+    width:max(44px,5.2cqw);
+    height:max(44px,5.2cqw);
+  }
+  body.story-mode main.shell #question {
+    position:static;
+    background:none;
+    width:auto;
+    height:auto;
+    color:var(--ink);
+    font:900 clamp(19px,2.8cqw,40px)/1.2 'Gowun Dodum',sans-serif;
+  }
+  body.story-mode main.shell #board {max-width:none;margin:auto;min-height:0}
+  body.story-mode main.shell #feedback {margin:.4cqw auto;min-height:0;font:bold 1.65cqw/1.3 'Gowun Dodum',sans-serif;text-align:center}
+  body.story-mode main.shell #next {margin:.5cqw auto;min-height:44px;padding:.6cqw 2cqw;font-size:max(17px,1.7cqw)}
+  body.story-mode main.shell > .bottom, main.shell > .story-reward .story-top {display:none}
+  body.story-mode main.shell > .story-reward .story-caption {
+    position:absolute;
+    top:0;
+    clip-path:inset(50%);
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    margin:0;
+  }
+  body.story-mode main.shell > .story-reward {order:4;max-width:none;width:100%;margin:auto auto 0;padding:0;border:none;background:none;box-shadow:none}
+  main.shell > .story-reward .story-art {margin:0;border-radius:0}
+
+  /* Flower path */
+  body[data-game="pattern"] main.shell #board {
+    display:grid;
+    grid-template-columns:51cqw 34cqw;
+    grid-template-rows:auto auto;
+    gap:1.5cqw 5cqw;
+    justify-content:center;
+    align-content:center;
+    padding-top:2cqw;
+  }
+  main.shell #board .interaction-grid {grid-area:1/1/3/2;max-width:none;gap:1cqw}
+  main.shell #board .interaction-cell {aspect-ratio:1.12}
+  main.shell #board .pattern-rule {grid-area:1/2;align-self:end;border-radius:2.5cqw;padding:1cqw}
+  main.shell .pattern-rule::before {content:'따라갈 규칙';display:block;font:bold 2.4cqw 'Gowun Dodum';margin-bottom:.6cqw}
+  main.shell .pattern-rule-group-repeat, main.shell .pattern-separator {display:none}
+  main.shell .pattern-rule-group {background:none}
+  main.shell .pattern-repeat-mark {display:block}
+  main.shell .pattern-example {width:6cqw;flex-basis:6cqw}
+  main.shell .pattern-rule-status {font-size:1.55cqw}
+  main.shell #board .interaction-grid + .interaction-arrows {
+    grid-area:2/2;
+    align-self:start;
+    width:auto;
+    grid-template-columns:repeat(3,8cqw);
+    gap:1cqw;
+    justify-self:center;
+  }
+  main.shell [data-direction="ArrowUp"] {grid-area:1/2}
+  main.shell [data-direction="ArrowLeft"] {grid-area:2/1}
+  main.shell [data-direction="ArrowDown"] {grid-area:2/2}
+  main.shell [data-direction="ArrowRight"] {grid-area:2/3}
+  main.shell .pattern-garden-scene, main.shell .train-journey-scene {
+    width:100%;
+    aspect-ratio:auto;
+    height:10cqw;
+    mask-image:linear-gradient(transparent,#000 25%);
+  }
+  main.shell .pattern-garden-scene {background-position:center bottom}
+  main.shell .pattern-garden-scene img {object-fit:contain}
+  main.shell:has(#next:not([hidden])) .pattern-garden-scene {height:5.5cqw}
+
+  /* Train */
+  main.shell #board .train-count {width:92%;max-width:none;padding:0}
+  main.shell #board .train-engine {max-width:24cqw;max-height:22cqw}
+  main.shell #board .train-wagon {max-width:18cqw}
+  main.shell #board .train-wagon-number {font-size:5.2cqw}
+  body[data-game="train"] main.shell #choices {width:53%;gap:2.5cqw;margin:0 auto}
+  body[data-game="train"] main.shell .choice {aspect-ratio:1.7;min-height:48px}
+  body[data-game="train"] main.shell .choice-symbol {font-size:5.5cqw}
+  main.shell .train-answer-prompt {font-size:1.7cqw;margin:.4cqw}
+  main.shell .train-journey-scene {height:13cqw}
+  main.shell .train-journey-backdrop {object-position:center 70%}
+  main.shell .train-journey-marker img {max-height:8cqw;object-fit:contain}
+  main.shell:has(#next:not([hidden])) .train-journey-marker img {max-height:4.5cqw}
+  main.shell:has(#next:not([hidden])) .train-journey-scene {height:7cqw}
+
+  /* Dinosaur */
+  body[data-game="alphabet-dino"] main.shell .lesson {
+    display:grid;
+    grid-template-columns:42% 52%;
+    grid-template-rows:auto 23cqw auto auto auto;
+    justify-content:center;
+    gap:1cqw 2%;
+    grid-template-areas:"question question" "scene cards" "actions cards" "message cards" "continue cards";
+  }
+  main.shell .lesson:has(.interaction-memory) .battle-question {grid-area:question}
+  body[data-game="alphabet-dino"] main.shell #board {display:contents}
+  main.shell #board .interaction-memory {
+    grid-area:cards;
+    max-width:none;
+    width:fit-content;
+    justify-self:center;
+    grid-template-columns:repeat(var(--memory-columns),15.5cqw);
+    gap:1.6cqw;
+  }
+  main.shell #board .interaction-card {width:100%;min-height:0;height:16.5cqw;font-size:8.5cqw}
+  main.shell .interaction-card svg {max-height:10cqw;height:9cqw}
+  main.shell #board .interaction-status {display:none}
+  main.shell #board .interaction-memory + .interaction-arrows {grid-area:actions}
+  main.shell #board .interaction-preview {min-height:44px;font-size:1.8cqw;background-color:#ffcd69}
+  main.shell .lesson:has(.interaction-memory) #feedback {grid-area:message}
+  main.shell .lesson:has(.interaction-memory) #next {grid-area:continue}
+  main.shell .lesson:has(.interaction-memory) #choices:empty {display:none}
+  main.shell .lesson .story-reward {grid-area:scene}
+  main.shell .lesson .story-art, main.shell .dino-hatch-scene {height:23cqw;min-height:0;overflow:visible}
+  main.shell .dino-hatch-hero {height:22cqw}
+  main.shell .dino-egg-wrap {transform:scale(1.15);margin-bottom:1.5cqw}
+  main.shell #board .interaction-arrows .interaction-preview {
+    background:#ffcf68 var(--paper);
+    background-blend-mode:multiply;
+    border-color:#ce9f57;
+    padding:.6cqw 2cqw;
+    font-size:1.85cqw;
+  }
+  main.shell:has(.dino-hatch-scene)::after {
+    content:'';
+    height:11cqw;
+    margin-top:auto;
+    background:url(../../games/inference/pattern/assets/garden.jpg) center bottom/cover;
+    mask-image:linear-gradient(transparent,black 45%);
+  }
+
+  /* Story */
+  body[data-game="story-order"] main.shell .lesson {
+    display:grid;
+    grid-template-columns:59% 35%;
+    grid-template-areas:"question question" "book options" "response next";
+    align-items:center;
+    justify-content:center;
+    gap:1cqw 2%;
+  }
+  body[data-game="story-order"] main.shell .battle-question {grid-area:question}
+  body[data-game="story-order"] main.shell #board {grid-area:book;width:100%;container-type:inline-size}
+  body[data-game="story-order"] main.shell #choices {grid-area:options;flex-wrap:wrap;margin:0;gap:1cqw}
+  body[data-game="story-order"] main.shell #choices .choice {width:15cqw;height:14.6cqw;border-radius:3cqw}
+  body[data-game="story-order"] main.shell #feedback {grid-area:response}
+  body[data-game="story-order"] main.shell #next {grid-area:next;width:90%}
+  body[data-game="story-order"] main.shell > .story-reward {width:39%;margin:auto auto 0}
+  body[data-game="story-order"] main.shell {
+    background:url(../../games/inference/pattern/assets/garden.jpg) center bottom / 100% auto no-repeat;
+    background-size:100% 10cqw;
+  }
+  main.shell > .story-reward .garden {mask-image:linear-gradient(to right,transparent,#000 4% 96%,transparent)}
+  main.shell:has(.book) > .story-reward .garden {width:100%}
+  body[data-game="story-order"] main.shell:has(#next:not([hidden])) > .story-reward {width:30%}
+}
