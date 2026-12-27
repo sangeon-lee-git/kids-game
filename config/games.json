@@ -39,6 +39,7 @@
         "driver": "interaction"
       },
       "reward": "robot",
+      "stylesheet": "theme.css",
       "interaction": "ordered-choice"
     },
     {
