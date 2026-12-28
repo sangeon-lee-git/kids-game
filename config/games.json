@@ -283,6 +283,7 @@
         "driver": "interaction"
       },
       "reward": "zoo",
+      "stylesheet": "theme.css",
       "interaction": "memory-pairs"
     },
     {

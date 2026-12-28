@@ -2,14 +2,17 @@
 
 ## 이어서 할 일 · 2026-12-28
 
-그림책 게임 5개를 배포했다. [UI 후보 1번](docs/UI_STYLES.md) 숲속 별빛 대전의 16비트 픽셀 구현 후 [격투 연출 강화](games/hangul/battle/DESIGN.md)를 마치고 배포 승인을 받았다.
+그림책 5개와 픽셀 1개를 배포했다. [영어 동물 친구 · 클레이 동물원](games/english/animal-listen/DESIGN.md)은 배포 승인을 받았다.
 
 | 작업 | 확인한 상태 | 이어서 할 일 |
 |---|---|---|
-| 숲속 별빛 대전 | codex/forest-impact · [구현 및 검증](games/hangul/battle/DESIGN.md) · 8개 조합과 오프라인 완주 확인 | 다섯 기술, 방패, 두 음성 검증 완료. 실기기 음량 확인은 별도 · [현재 게임](games/hangul/battle/index.html). [배포 이력](https://github.com/sangeon-lee-git/kids-game/actions) · PWA 3c6dcf781416dd3d |
+| 영어 동물 친구 | codex/animal-clay-game · 짝짓기, 오프라인 두 캐릭터 완주 및 음성 재생 확인 · PWA 89a1d227a6422ea5 | [공개 게임](https://sangeon-lee-git.github.io/kids-game/games/english/animal-listen/) · [배포 이력](https://github.com/sangeon-lee-git/kids-game/actions) |
+| 이야기 순서 대전 | 320px에서 집 버튼 약 58×57px로 전체 홈 검사 중단 | 별도 작업에서 64px 기준과 배치 점검 |
 | 신규 게임 10개 | `codex/ten-more-game-plans`에 미커밋 기획서와 조작 방식 문서가 있음 | 보류 중. 재개 시 해당 작업 폴더에서 변경 내역부터 확인 |
 
 ## 최근 완료
+
+- 2026-12-28 · [PR #26](https://github.com/sangeon-lee-git/kids-game/pull/26) 숲속 별빛 대전 main 병합 및 [배포](https://github.com/sangeon-lee-git/kids-game/actions/runs/52310697475) 완료. 오프라인 다섯 기술과 결말 확인. 실기기 음량 비교는 미확인.
 
 - 2026-12-27 · [PR #25](https://github.com/sangeon-lee-git/kids-game/pull/25) — UI 스타일 목록 main 병합과 배포 완료.
 

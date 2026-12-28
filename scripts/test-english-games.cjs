@@ -69,6 +69,10 @@ const { findGame, completeGame, interactionRound, ready } = require('./lib/brows
     await page.click('#memoryReset');
     await completeGame(page, findGame('animal-listen'));
     const labels = await page.locator('#battleResult .story-finale [data-detail-label]').allTextContents();
+    const joined = await page.locator('#battleResult .zoo-friend.revealed').evaluateAll(items => items.map(item => item.dataset.item));
+    assert.equal(new Set(joined).size, 5);
+    assert.deepEqual(joined, labels.map(label => label.toLowerCase()));
+    assert.deepEqual(await page.locator('#learned .english-review').evaluateAll(items => items.map(item => item.dataset.item)), joined);
     for (const label of labels) assert.ok(await page.locator('.english-review').filter({hasText:label}).count());
     await visit('rainbow-colors');
     assert.ok(await page.locator('.english-target .english-swatch').isVisible());
