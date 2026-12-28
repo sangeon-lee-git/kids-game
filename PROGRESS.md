@@ -2,11 +2,11 @@
 
 ## 이어서 할 일 · 2026-12-28
 
-그림책 게임 5개를 배포했다. [UI 후보 1번](docs/UI_STYLES.md) 숲속 별빛 대전의 16비트 픽셀 구현 후 [격투 연출 강화](games/hangul/battle/DESIGN.md)를 마치고 로컬 검토 중이다.
+그림책 게임 5개를 배포했다. [UI 후보 1번](docs/UI_STYLES.md) 숲속 별빛 대전의 16비트 픽셀 구현 후 [격투 연출 강화](games/hangul/battle/DESIGN.md)를 마치고 배포 승인을 받았다.
 
 | 작업 | 확인한 상태 | 이어서 할 일 |
 |---|---|---|
-| 숲속 별빛 대전 | codex/forest-impact · [구현 및 검증](games/hangul/battle/DESIGN.md) · 8개 조합과 오프라인 완주 확인 | 다섯 기술, 방패, 두 음성 검증 완료. 실제 기기에서 효과음 크기 검토 후 PR · [현재 게임](games/hangul/battle/index.html). 미배포 · PWA 3c6dcf781416dd3d |
+| 숲속 별빛 대전 | codex/forest-impact · [구현 및 검증](games/hangul/battle/DESIGN.md) · 8개 조합과 오프라인 완주 확인 | 다섯 기술, 방패, 두 음성 검증 완료. 실기기 음량 확인은 별도 · [현재 게임](games/hangul/battle/index.html). [배포 이력](https://github.com/sangeon-lee-git/kids-game/actions) · PWA 3c6dcf781416dd3d |
 | 신규 게임 10개 | `codex/ten-more-game-plans`에 미커밋 기획서와 조작 방식 문서가 있음 | 보류 중. 재개 시 해당 작업 폴더에서 변경 내역부터 확인 |
 
 ## 최근 완료
