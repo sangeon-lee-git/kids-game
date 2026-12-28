@@ -69,6 +69,35 @@ const {findGame,completeGame,ready}=require('./lib/browser-games.cjs');
     console.log('LEGACY STORY PASS',hero,'battle',mode,total);
    }
   }
+  const fightPage = await browser.newPage({viewport:{width:1024,height:768},reducedMotion:'no-preference',serviceWorkers:'block'});
+  fightPage.on('pageerror',e=>errors.push(e.message));
+  await fightPage.addInitScript(()=>localStorage.setItem('kids-park.sound','off'));
+  await fightPage.goto(base+'games/hangul/battle/?hero=dogyeom');
+  await ready(fightPage);
+  const strike = () => fightPage.evaluate(()=>{
+    const answer = [...$('choices').children].find(b=>b.textContent===deck[index].s);
+    answer.click();
+    answer.dispatchEvent(new MouseEvent('click'));
+  });
+  await strike();
+  await fightPage.click('#settings');
+  await fightPage.click('#apply');
+  await ready(fightPage);
+  assert.equal(await fightPage.locator('#arena').getAttribute('data-done'),'0');
+  assert.equal(await fightPage.locator('#arena').getAttribute('data-move'),null);
+  await fightPage.evaluate(()=>[...$('choices').children].find(b=>b.textContent!==deck[index].s).click());
+  assert.equal(await fightPage.locator('#arena').getAttribute('data-move'),'guard');
+  for (const [i,move] of ['punch','kick','beam','combo','wave'].entries()) {
+    await strike();
+    await fightPage.waitForSelector('#next');
+    assert.equal(await fightPage.locator('#arena').getAttribute('data-impact'),move);
+    assert.equal(await fightPage.locator('#rivalMeter').getAttribute('aria-valuenow'),String(80-20*i));
+    await fightPage.click('#next');
+  }
+  await fightPage.waitForSelector('#result:not([hidden])');
+  assert.equal(await fightPage.locator('#arena').getAttribute('data-move'),null);
+  await fightPage.close();
+  console.log('FOREST COMBAT PASS');
   assert.deepEqual(errors,[]);
  } finally {await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1});

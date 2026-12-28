@@ -36,22 +36,27 @@ body.battle-mode{background:#020929;overflow:auto;color:#fff7d9}
 #rivalFill{height:100%;background:#13f9ff}
 #rivalMeter:after{content:'';position:absolute;inset:.4cqw;background:repeating-linear-gradient(90deg,transparent 0 18%,var(--night) 18% 20%)}
 [data-place="4"] #rivalMeter{top:4%!important}
-#magic{position:absolute;top:38%;left:34%;font-size:9cqw;color:#fffcd0;text-shadow:0 0 1cqw orange;opacity:0}
-#arena[data-move]:not([data-move=guard]) .landscape{animation:scrollWood .55s steps(12) forwards;filter:brightness(1.16)}
-#arena[data-move]:not([data-move=guard]) #player{animation:strike .5s steps(8) forwards}
-#arena[data-move=kick] #player{animation-name:leap}
-#arena[data-move]:not([data-move=guard]) #magic{animation:spell .5s steps(9)}
-#arena[data-move=beam] #magic{scale:2 1;color:cyan}
-#arena[data-move=wave] #magic{scale:3}
-#arena[data-move=guard] #magic{color:#57ffff;border:5px solid;border-radius:50%;animation:blockHit .65s}
-#arena[data-move=guard] #opponent{animation:counter .45s}
-#arena[data-done="5"] #opponent{opacity:0;transition:opacity .4s}
+/* Attack frames share a baseline, with one row per hero. */
+#player[data-pose] {
+  background-image:url(poses.png);
+  background-size:400% 200%;
+  background-position:var(--column,0%) 0;
+  clip-path:inset(1% 1% 2% 1%);
+  bottom:6%;
+}
+[data-hero=dogyeom] #player[data-pose]{background-position-y:100%}
+#player[data-pose=cross]{background:url(cross.png) 0 0/200% 100%}
+[data-hero=dogyeom] #player[data-pose=cross]{background-position-x:100%}
+#player[data-pose=punch]{--column:33.3333%}
+#player[data-pose=kick]{--column:66.6667%}
+#player[data-pose=cast]{--column:100%}
+#magic{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+#rivalMeter{z-index:2}
+#arena[data-move]:not([data-move=guard]) #rivalFill{transition:width .1s steps(2)}
+#arena[data-move]:not([data-move=guard]):not([data-done="0"]) .landscape{filter:brightness(1.12)}
+#arena[data-impact] .landscape{animation:scrollWood .23s steps(8) .06s forwards}
 @keyframes scrollWood{to{transform:translateX(-5%)}}
-@keyframes strike{45%{transform:translateX(50%)}to{transform:translateX(12%)}}
-@keyframes leap{45%{transform:translate(65%,-20%) rotate(-12deg)}to{transform:translateX(12%)}}
-@keyframes spell{30%{opacity:1}85%{opacity:1;transform:translateX(34cqw)}}
-@keyframes blockHit{10%,80%{opacity:1}}
-@keyframes counter{50%{transform:translateX(-60%)}}
+@media(max-aspect-ratio:1/1){#player[data-pose]{bottom:9%}}
 #arena.gentle *,#arena.gentle{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){#forest *{animation:none!important;transition:none!important}}
 #forest #battleLesson{display:grid;position:relative;grid-template-columns:23% 9% 68%;grid-template-rows:35% 65%;border:.5cqw solid var(--gold);border-radius:3cqw;margin:.5cqw;padding:0 3% 2%;background:var(--night)}
@@ -115,4 +120,3 @@ body :is(#result,#parent) .card{color:#fff7da;background:#071545;border:4px soli
 #sceneAvatar{display:none}
 #forest .keycap.wrong:not(.hint){box-shadow:inset 0 0 0 .7cqw #f47536}
 #forest #arena[data-move=guard] #player{filter:drop-shadow(0 0 8px cyan)}
-#forest #arena[data-move=guard] #magic{clip-path:polygon(50% 0,100% 20%,90% 73%,50% 100%,10% 73%,0 20%);background:#00689b;line-height:1.1}

@@ -1,11 +1,226 @@
 'use strict';
-function combat(kind) {
-  uiTone(kind === 'guard' ? 'pair' : 'win');
-  const arena = $('arena');
-  arena.removeAttribute('data-move');
-  void arena.offsetWidth;
-  arena.dataset.move = kind === 'guard' ? kind : ['punch','kick','beam','kick','wave'][index];
+// Time offsets in milliseconds from the answer tap. Only the last hit scores.
+const attacks = ['punch', 'kick', 'beam', 'combo', 'wave'];
+const hits = { punch:[210], kick:[250], beam:[260], combo:[140,340], wave:[300], guard:[185] };
+const arena = $('arena'), player = $('player'), rival = $('opponent');
+const effects = $('magic'), pen = effects.getContext('2d');
+const poses = new Image(), cross = new Image(), actors = new Image();
+poses.src = 'poses.png';
+cross.src = 'cross.png';
+actors.src = 'actors.png';
+let frame, activeSound, guardTimer;
+
+function stopImpact() {
+  activeSound?.stop();
+  activeSound = null;
 }
+function impactSound(kind) {
+  if (!sound || !audioContext || !$('parent').hidden) return;
+  stopImpact();
+  const [start, end, length] = {
+    punch:[235,48,.095], kick:[420,66,.13], beam:[1650,240,.14],
+    combo:[330,80,.08], wave:[700,45,.22], guard:[630,1180,.09]
+  }[kind];
+  const osc = audioContext.createOscillator(), gain = audioContext.createGain();
+  const now = audioContext.currentTime;
+  osc.type = kind === 'beam' ? 'sawtooth' : 'triangle';
+  osc.frequency.setValueAtTime(start, now);
+  osc.frequency.exponentialRampToValueAtTime(end, now + length);
+  gain.gain.setValueAtTime(.001, now);
+  gain.gain.linearRampToValueAtTime(kind === 'beam' ? .025 : .075, now + .005);
+  gain.gain.exponentialRampToValueAtTime(.001, now + length);
+  osc.connect(gain).connect(audioContext.destination);
+  osc.start(now);
+  osc.stop(now + length);
+  activeSound = osc;
+  osc.onended = () => {
+    if (activeSound === osc) activeSound = null;
+    gain.disconnect();
+  };
+}
+
+function clearCombat() {
+  clearTimeout(guardTimer);
+  cancelAnimationFrame(frame);
+  stopImpact();
+  pen.clearRect(0, 0, effects.width, effects.height);
+  player.removeAttribute('data-pose');
+  player.style.transform = rival.style.transform = rival.style.opacity = '';
+  arena.removeAttribute('data-move');
+  arena.removeAttribute('data-impact');
+}
+const clamp = n => Math.min(1, Math.max(0, n));
+function star(x, y, size, color, rays = 8) {
+  pen.fillStyle = color;
+  pen.beginPath();
+  for (let i = 0; i < rays * 2; i++) {
+    const a = i * Math.PI / rays, r = i % 2 ? size * .43 : size;
+    pen.lineTo(Math.round(x + Math.sin(a)*r), Math.round(y - Math.cos(a)*r));
+  }
+  pen.closePath();
+  pen.fill();
+}
+function burst(x, y, age, size, color, finale) {
+  const progress = clamp(age / (finale ? 540 : 240));
+  if (progress >= 1) return;
+  pen.globalAlpha = 1 - progress * progress;
+  const radius = size * (1 - progress);
+  star(x, y, radius, color);
+  star(x, y, radius * .71, '#fff9af');
+  star(x, y, radius * .48, 'white', 4);
+  const count = finale ? 32 : 12;
+  for (let i = 0; i < count; i++) {
+    const a = i * 2.4, d = size * (.55 + progress * (1 + i % 4 * .44));
+    star(x + Math.sin(a)*d, y + Math.cos(a)*d, size*.12, i%2 ? color : 'white', 4);
+  }
+  pen.globalAlpha = 1;
+}
+function bolt(x, end, y, size, color) {
+  pen.beginPath();
+  pen.moveTo(x,y);
+  for (let i=1; i<10; i++) pen.lineTo(x+(end-x)*i/10, y+(i%2 ? 1 : -1)*size*.19);
+  pen.lineTo(end,y);
+  pen.strokeStyle = color;
+  pen.lineWidth = size*.29;
+  pen.stroke();
+  pen.lineWidth = size*.09;
+  pen.strokeStyle = 'white';
+  pen.stroke();
+}
+
+function starWave(x, end, y, size) {
+  const width = end - x;
+  const fade = pen.createLinearGradient(x, y, end, y);
+  fade.addColorStop(0, '#ff970055');
+  fade.addColorStop(1, '#ffbc00');
+  pen.fillStyle = fade;
+  pen.beginPath();
+  pen.moveTo(x, y);
+  pen.lineTo(end, y - size*.75);
+  pen.lineTo(end, y + size*.75);
+  pen.fill();
+  for (let i = 1; i <= 3; i++) {
+    pen.strokeStyle = i === 3 ? 'white' : '#fff686';
+    pen.lineWidth = 3;
+    pen.beginPath();
+    pen.ellipse(x + width*i/4, y, size*i*.11, size*i*.34, 0, 0, Math.PI*2);
+    pen.stroke();
+  }
+}
+function combat(kind) {
+  clearCombat();
+  arena.dataset.move = kind;
+  const guard = kind === 'guard', kick = kind === 'kick', wave = kind === 'wave';
+  const ranged = wave || kind === 'beam', quiet = reducedMotion() || arena.classList.contains('gentle');
+  const times = hits[kind], last = times.at(-1);
+  const start = performance.now();
+  let sounded = 0;
+  if (sound && window.AudioContext) {
+    try {
+      audioContext ||= new AudioContext();
+      if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+    } catch { /* Visual feedback still works without audio. */ }
+  }
+  // Work at a low pixel resolution. Derive contact from the two sprite boxes,
+  // including the narrower gap between fighters in portrait mode.
+  const area = arena.getBoundingClientRect(), p = player.getBoundingClientRect();
+  const r = rival.getBoundingClientRect(), unit = area.width / 420;
+  effects.width = 420;
+  effects.height = Math.round(area.height / unit);
+  pen.imageSmoothingEnabled = false;
+  const hand = (p.left - area.left + p.width*.91) / unit;
+  const targetX = (r.left - area.left + r.width*.14) / unit;
+  const targetY = (r.top - area.top + r.height*(kick ? .48 : .62)) / unit;
+  const handY = (p.top - area.top + p.height*(kick ? .50 : .51)) / unit;
+  const size = Math.min(35, effects.height*.18);
+  function draw(now) {
+    const t = quiet ? last : now-start;
+    pen.clearRect(0,0,effects.width,effects.height);
+    while (sounded < times.length && t >= times[sounded]) {
+      sounded++;
+      if (!quiet || sounded === times.length) impactSound(kind);
+      if (!guard && sounded === times.length) {
+        updateMeter();
+        if (!quiet) arena.dataset.impact = kind;
+      }
+    }
+    const first = kind === 'combo' && t < 240;
+    const age = t - (first ? times[0] : last);
+    const x = guard ? hand : targetX;
+    const y = guard ? handY : targetY - (first ? size*.30 : 0);
+    if (guard) {
+      if (!quiet && age < 0) bolt(targetX, targetX+(hand-targetX)*t/last, y, size*.6, '#ac80ff');
+      pen.fillStyle = '#0063b9';
+      pen.strokeStyle = '#81ffff';
+      pen.lineWidth = 3;
+      pen.beginPath();
+      for (const [dx,dy] of [[0,-1], [.7,-.65],[.55,.5],[0,1],[-.55,.5],[-.7,-.65]]) pen.lineTo(x+dx*size,y+dy*size);
+      pen.closePath();
+      pen.fill();
+      pen.stroke();
+      star(x,y,size*.48,'#e2ffff',4);
+      if (age >= 0 && !quiet) burst(x+size*.64,y,age,size*.56,'cyan');
+    } else if (quiet) {
+      star(x,y,size,'#ffd436',5);
+      star(x,y,size*.6,'#fffce5',5);
+      if (wave) rival.style.opacity = 0;
+    } else {
+      const reach = clamp((age+115)/115) * (1-clamp((age-60)/(first ? 40 : 145)));
+      const lift = kick ? Math.sin(reach*Math.PI)*size*.65 : 0;
+      if (reach > 0 || (ranged && t > 80 && age < 180)) {
+        player.dataset.pose = ranged ? 'cast' : kick ? 'kick' : first ? 'cross' : 'punch';
+      } else if (age < 0) player.dataset.pose = 'ready';
+      else player.removeAttribute('data-pose');
+      const dx = ranged ? 0 : (x-hand)*reach;
+      const dy = ranged ? (y-handY)*clamp(t/120)*(1-clamp((age-60)/140)) : (y-handY)*reach-lift;
+      player.style.transform = 'translate('+dx*unit+'px,'+dy*unit+'px)';
+      if (ranged && age < 160) {
+        const tip = hand+(x-hand)*clamp((age+100)/100);
+        const color = wave ? '#ffb500' : '#00bfff';
+        if (tip > hand) {
+          if (wave) starWave(hand, tip, handY+dy, size);
+          else bolt(hand, tip, handY+dy, size, color);
+        }
+        star(tip,handY+dy,size*clamp(t/last)*(wave ? 1.15 : .6),color,5);
+        star(tip,handY+dy,size*clamp(t/last)*.4,'white',5);
+      }
+      if (kick && reach > .2) {
+        pen.beginPath();
+        pen.arc(hand+dx-size, handY+dy, size*1.05,-1.9,.98);
+        pen.arc(hand+dx-size*1.32,handY+dy,size*1.15,.89,-1.62,true);
+        pen.fillStyle = '#ffac23';
+        pen.fill();
+      }
+      if (!ranged && age > -120 && age < 90) {
+        for (let i=0;i<7;i++) {
+          pen.fillStyle = i%2 ? '#fff1b0' : '#d59958';
+          pen.fillRect(74-i*reach*6, effects.height*.85-(i%3)*reach*5,5,4);
+        }
+      }
+      if (age >= 0) {
+        const bounce = Math.sin(Math.PI*clamp((age-60)/(first ? 40 : 185)));
+        rival.style.transform = 'translate('+bounce*12+'%,'+bounce*(kick ? -14 : -4)+'%) scale('+(1-bounce*.15)+','+(1+bounce*.06)+')';
+        burst(x,y,age,size*(first ? .65 : wave ? 1.4 : 1),kind==='beam' ? '#23e9ff' : '#ff9418',wave);
+        if (wave && age > 60) {
+          const f = clamp((age-60)/440);
+          rival.style.opacity = 1-clamp(f*6);
+          const w = r.width/unit;
+          const cx = (r.left-area.left)/unit+w*(.355+.28*f);
+          const cy = (r.top-area.top)/unit+w*(.08+.48*f*f-.19*Math.sin(f*Math.PI));
+          pen.globalAlpha = 1-f*f;
+          if (actors.naturalWidth) pen.drawImage(actors,actors.naturalWidth*.678,actors.naturalHeight*.53,
+            actors.naturalWidth*.145,actors.naturalHeight*.12,cx,cy,w*.29,w*.24);
+          pen.globalAlpha = 1;
+          burst(targetX+w*.35,y,age-60,size*1.5,'#ffda25',true);
+        }
+      }
+    }
+    if (!quiet && t < last + (wave ? 620 : 290)) frame = requestAnimationFrame(draw);
+    else if (guard) guardTimer = setTimeout(clearCombat, quiet ? 460 : 60);
+  }
+  draw(start);
+}
+
 function prompt() {
   const q = deck[Math.min(index, deck.length - 1)];
   return mode === 'match'
@@ -16,7 +231,7 @@ function resetEffects() {
   clearTimeout(nextTimer);
   effectTimers.forEach(clearTimeout);
   effectTimers = [];
-  $('arena').removeAttribute('data-move');
+  clearCombat();
 }
 function render() {
   resetEffects();
@@ -79,12 +294,12 @@ function choose(letter, button) {
   phase = 'animating';
   button.classList.add('correct');
   [...$('choices').children].forEach((b) => (b.disabled = true));
-  combat('strike');
+  const move = attacks[index];
   index++;
   hangulStory.update(index);
   $('feedback').textContent = hangulStory.theme.lines[index];
   storySpeech(index);
-  updateMeter();
+  combat(move);
   nextTimer = setTimeout(() => {
     phase = 'between';
     const b = document.createElement('button');
@@ -107,6 +322,7 @@ function choose(letter, button) {
   }, reducedMotion() || $('arena').classList.contains('gentle') ? 0 : 560);
 }
 function finish() {
+  resetEffects();
   phase = 'result';
   $('resultBadge').textContent = round + '번째 숲속 탐험 완료';
   $('resultTitle').textContent =
@@ -144,3 +360,11 @@ $('listen').onclick = () => {
   if (deck.length) say(prompt());
 };
 startHangul();
+$('sound').addEventListener('click', stopImpact);
+$('settings').addEventListener('click', () => {
+  clearCombat();
+  updateMeter();
+});
+$('apply').addEventListener('click', resetEffects);
+window.addEventListener('park:leave', resetEffects);
+window.addEventListener('pagehide', resetEffects);
