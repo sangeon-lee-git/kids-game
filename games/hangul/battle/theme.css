@@ -1,0 +1,122 @@
+@font-face{font-family:Jua;src:url(../../../shared/font/Jua-Regular.ttf)}
+body.battle-mode{background:#020929;overflow:auto;color:#fff7d9}
+#forest{
+  --gold:#ffd43d;--night:#041044;
+  width:min(100%,155dvh);height:100dvh;min-height:350px;max-width:none;
+  padding:0;margin:auto;display:grid;gap:0;border:0;grid-template-rows:10% 53% 37%;
+  container-type:size;background:var(--night);font-family:Jua,sans-serif;
+}
+#forest header{display:flex;align-items:center;gap:2cqw;background:none;margin:0;padding:0 2%;border:0;box-shadow:none;flex-wrap:nowrap}
+#forest h1{font:4.7cqw Jua;margin:0 auto 0 0;color:#fff7d9;white-space:nowrap}
+#forest #progress,#forest header button,#forest .park-home,#forest #listen{
+  background:var(--night);color:#fff7d9;box-shadow:inset 0 0 0 .38cqw var(--gold);
+  border:0;border-radius:22%;position:relative;display:grid;place-items:center;min-width:0;min-height:0;
+  width:min(7cqw,8.7cqh);height:auto;aspect-ratio:1;padding:0;margin:0;font-size:0;
+}
+#forest #progress{font-size:3.4cqw;width:15cqw;aspect-ratio:auto;height:min(77%,9cqw);border-radius:3cqw}
+#forest .park-home>*{display:none}
+#forest header button:before,#forest #listen:before,#forest .park-home:before{
+  content:'';position:absolute;inset:19%;display:block;width:62%;height:62%;background:var(--gold);
+  clip-path:polygon(0 38%,24% 38%,55% 10%,55% 90%,24% 62%,0 62%,0 38%,65% 38%,65% 28%,75% 28%,75% 72%,65% 72%,65% 38%,85% 38%,85% 12%,96% 12%,96% 88%,85% 88%,85% 38%);
+}
+#forest #sound[aria-pressed=false]:before{background:#abb6ce;clip-path:polygon(0 38%,24% 38%,55% 10%,55% 90%,24% 62%,0 62%)}
+#forest .park-home:before{clip-path:polygon(0 45%,50% 0,100% 45%,100% 53%,87% 53%,87% 100%,62% 100%,62% 65%,38% 65%,38% 100%,13% 100%,13% 53%,0 53%)}
+#forest #settings:before{content:'⚙';clip-path:none;background:none;color:var(--gold);font: bold min(5cqw,6cqh)/1 sans-serif;inset:auto;width:auto;height:auto}
+#forest #arena{display:block!important;position:relative;isolation:isolate;overflow:hidden}
+.landscape{position:absolute;inset:0 -7%;background:url(woods.png) center top/100% 460%;image-rendering:pixelated;z-index:-1}
+[data-place="1"] .landscape{background-size:100% 542%;background-position-y:27%}
+[data-place="2"] .landscape{background-size:100% 542%;background-position-y:50.2%}
+[data-place="3"] .landscape{background-size:100% 575%;background-position-y:72.1%}
+[data-place="4"] .landscape{background-size:100% 448%;background-position-y:99.5%}
+#player,#opponent{position:absolute;width:min(32cqw,41cqh);aspect-ratio:1;bottom:2%;left:24%;translate:-50% 0;background:url(actors.png) 0 0/200% 200%;image-rendering:pixelated;clip-path:inset(0 8% 0 0)}
+[data-hero=dogyeom] #player{background-position:0 100%}
+#opponent{left:74%;bottom:9%;width:min(35cqw,42cqh);background-position:100% 0;clip-path:none}
+[data-place="4"] #opponent{background-position:100% 100%;width:min(40cqw,45cqh);bottom:0}
+#forest #rivalMeter{position:absolute;top:13%;left:74%;translate:-50%;width:18%;height:9%;padding:.4cqw;background:var(--night);border:.3cqw solid var(--gold);box-shadow:0 0 0 .3cqw var(--night);border-radius:1cqw}
+#rivalFill{height:100%;background:#13f9ff}
+#rivalMeter:after{content:'';position:absolute;inset:.4cqw;background:repeating-linear-gradient(90deg,transparent 0 18%,var(--night) 18% 20%)}
+[data-place="4"] #rivalMeter{top:4%!important}
+/* Attack frames share a baseline, with one row per hero. */
+#player[data-pose] {
+  background-image:url(poses.png);
+  background-size:400% 200%;
+  background-position:var(--column,0%) 0;
+  clip-path:inset(1% 1% 2% 1%);
+  bottom:6%;
+}
+[data-hero=dogyeom] #player[data-pose]{background-position-y:100%}
+#player[data-pose=cross]{background:url(cross.png) 0 0/200% 100%}
+[data-hero=dogyeom] #player[data-pose=cross]{background-position-x:100%}
+#player[data-pose=punch]{--column:33.3333%}
+#player[data-pose=kick]{--column:66.6667%}
+#player[data-pose=cast]{--column:100%}
+#magic{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
+#rivalMeter{z-index:2}
+#arena[data-move]:not([data-move=guard]) #rivalFill{transition:width .1s steps(2)}
+#arena[data-move]:not([data-move=guard]):not([data-done="0"]) .landscape{filter:brightness(1.12)}
+#arena[data-impact] .landscape{animation:scrollWood .23s steps(8) .06s forwards}
+@keyframes scrollWood{to{transform:translateX(-5%)}}
+@media(max-aspect-ratio:1/1){#player[data-pose]{bottom:9%}}
+#arena.gentle *,#arena.gentle{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){#forest *{animation:none!important;transition:none!important}}
+#forest #battleLesson{display:grid;position:relative;grid-template-columns:23% 9% 68%;grid-template-rows:35% 65%;border:.5cqw solid var(--gold);border-radius:3cqw;margin:.5cqw;padding:0 3% 2%;background:var(--night)}
+.ask{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:3cqw}
+#forest #question{font: min(5cqw,7cqh) Jua;margin:0;color:#fff7df}
+#forest #target,#forest .keycap,#forest #next{display:grid;place-items:center;border:0;min-width:0;min-height:0;padding:0;font: min(14cqw,17cqh)/1 Jua;border-radius:3cqw}
+#forest #target{background:#003346;border:.65cqw solid #1cbaba;color:white}
+.arrow{background:var(--gold);width:60%;height:32%;place-self:center;clip-path:polygon(0 30%,50% 30%,50% 0,100% 50%,50% 100%,50% 70%,0 70%)}
+#forest #choices{display:grid;gap:1.5cqw;margin:0;padding:0}
+#forest .keycap,#forest #next{background:linear-gradient(#ffed77,#ffcf24);color:var(--night);box-shadow:inset 0 -.8cqw #c46800,inset 0 -1.3cqw #ffa300,inset 0 0 0 .45cqw #ffb919,inset 0 0 0 .78cqw #fffab6}
+#forest button:active{transform:translateY(.4cqw)}
+#forest .keycap:is(.hint,.correct){background:#caffe1;box-shadow:inset 0 0 0 .9cqw #00c66f}
+#forest #feedback{position:absolute;bottom:105%;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;background:#03113def;color:white;padding:.5em 1em;font-size:clamp(16px,2.3cqw,32px);border-radius:1em;margin:0}
+#feedback:empty,#forest .waiting-next :is(.arrow,#choices){display:none}
+#forest #next{grid-column:2/-1;margin:0 0 0 3cqw;font-size:5cqw}
+@media(max-aspect-ratio:1/1){
+  #forest{grid-template-rows:10% 41% 49%;min-height:490px}
+  #forest #battleLesson{grid-template-columns:30% 70%;grid-template-rows:48% 48%;padding:3%;gap:4% 0}
+  #forest #target{grid-area:1/1;font-size:19cqw}
+  #forest .ask{grid-area:1/2;flex-direction:column-reverse}
+  #forest .arrow{display:none}
+  #forest #choices,#forest #next{grid-area:2/1/3/-1;margin:0}
+  #forest #next{font-size:8cqw}
+  #forest .keycap{font-size:20cqw}
+  #forest header button,#forest #listen,#forest .park-home{width:max(11cqw,44px)}
+  #forest #settings:before{font-size:8cqw}
+  #forest #progress{font-size:5cqw}
+  #forest h1{font-size:5.4cqw}
+  #player,#opponent{width:46%;bottom:6%}
+  #opponent{bottom:23%}
+  [data-place="4"] #opponent{width:49%;bottom:17%}
+  #forest #rivalMeter{width:30%;top:20%}
+  .landscape{inset:0 -43%}
+}
+#forest header .park-home{align-self:center}
+#forest button:focus-visible,#forest a:focus-visible{outline:3px solid white;outline-offset:1px}
+#forest #arena[data-done="1"] .landscape:after{content:'';position:absolute;left:89%;top:44%;width:2%;aspect-ratio:1;background:#fff7aa;box-shadow:0 0 3cqw 1cqw #ffc300}
+#forest #arena[data-done="3"] .landscape{filter:brightness(1.2) saturate(1.4)}
+#forest #arena[data-done="4"] .landscape{filter:brightness(1.1)}
+#forest #arena[data-done="5"] .landscape{filter:saturate(1.25)}
+body :is(#result,#parent) .card{color:#fff7da;background:#071545;border:4px solid #ffd340;font-family:Jua,sans-serif;box-shadow:0 7px #ac6100;max-height:92dvh;overflow:auto}
+.overlay .card :is(h2,p,label,#learned){color:#fff7da}
+#result .victory-party,#result .victory-ribbon,#result .story-top,#result .story-steps,#result .story-caption,#result .story-art svg{display:none}
+#result .story-finale{padding:0;border:0;background:none}
+#result .story-art{aspect-ratio:3;background:url(woods.png) center bottom/100% 448%}
+#result .card #again,#parent #apply{background:#ffd43d;color:#041044}
+@media(max-aspect-ratio:1/1){
+  #forest .ask #listen{width:44px}
+  #forest #progress{height:42px}
+  #forest #arena #rivalMeter{top:17%}
+  #forest #arena[data-place="4"] #rivalMeter{top:8%!important}
+  #forest #arena[data-done="1"] .landscape:after{display:none}
+}
+
+#parent .card :is(.close,#voicePreview),#result #learned{color:#ffdf67}
+#parent #voicePreview{background:#10255c}
+#parent .parent-fields{background:none}
+#parent .badge,#result .badge{color:#031044;background:#ffdf67}
+.scene-curtain{background:#031044 url(woods.png) center top/auto 460%}
+.scene-curtain .scene-load{background:#051446ee;border:4px solid #ffd43d;border-radius:24px;padding:16px}
+#sceneAvatar{display:none}
+#forest .keycap.wrong:not(.hint){box-shadow:inset 0 0 0 .7cqw #f47536}
+#forest #arena[data-move=guard] #player{filter:drop-shadow(0 0 8px cyan)}

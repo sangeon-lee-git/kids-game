@@ -47,9 +47,16 @@ const {findGame,completeGame,ready}=require('./lib/browser-games.cjs');
     const stage=page.locator('.story-reward:not(.story-finale)');
     await page.evaluate(()=>{const b=[...$('choices').children].find(b=>b.textContent!==deck[index].s);b.click();b.click()});
     assert.equal(await stage.getAttribute('data-stage'),'0');assert.equal(await page.locator('#choices .hint').count(),1);
+    const arena = page.locator('#arena');
+    assert.ok(await arena.isVisible());
+    assert.equal(await arena.getAttribute('data-hero'), hero);
+    assert.equal(await page.locator('#choices button').count(), total);
     for(let i=0;i<5;i++) {
+     assert.equal(await arena.getAttribute('data-place'), String(i));
+     assert.equal(await page.locator('#rivalMeter').getAttribute('aria-valuenow'), String(100-i*20));
      await page.evaluate(()=>{const b=[...$('choices').children].find(b=>b.textContent===deck[index].s);b.click();b.dispatchEvent(new MouseEvent('click'))});
      await page.waitForSelector('#next');assert.equal(await stage.getAttribute('data-stage'),String(i+1));
+     assert.equal(await arena.getAttribute('data-done'), String(i+1));
      await page.locator('#next').evaluate(b=>{b.click();b.click()});
     }
     await page.waitForSelector('#result:not([hidden])');assert.equal(await page.locator('.story-finale').count(),1);
@@ -62,6 +69,35 @@ const {findGame,completeGame,ready}=require('./lib/browser-games.cjs');
     console.log('LEGACY STORY PASS',hero,'battle',mode,total);
    }
   }
+  const fightPage = await browser.newPage({viewport:{width:1024,height:768},reducedMotion:'no-preference',serviceWorkers:'block'});
+  fightPage.on('pageerror',e=>errors.push(e.message));
+  await fightPage.addInitScript(()=>localStorage.setItem('kids-park.sound','off'));
+  await fightPage.goto(base+'games/hangul/battle/?hero=dogyeom');
+  await ready(fightPage);
+  const strike = () => fightPage.evaluate(()=>{
+    const answer = [...$('choices').children].find(b=>b.textContent===deck[index].s);
+    answer.click();
+    answer.dispatchEvent(new MouseEvent('click'));
+  });
+  await strike();
+  await fightPage.click('#settings');
+  await fightPage.click('#apply');
+  await ready(fightPage);
+  assert.equal(await fightPage.locator('#arena').getAttribute('data-done'),'0');
+  assert.equal(await fightPage.locator('#arena').getAttribute('data-move'),null);
+  await fightPage.evaluate(()=>[...$('choices').children].find(b=>b.textContent!==deck[index].s).click());
+  assert.equal(await fightPage.locator('#arena').getAttribute('data-move'),'guard');
+  for (const [i,move] of ['punch','kick','beam','combo','wave'].entries()) {
+    await strike();
+    await fightPage.waitForSelector('#next');
+    assert.equal(await fightPage.locator('#arena').getAttribute('data-impact'),move);
+    assert.equal(await fightPage.locator('#rivalMeter').getAttribute('aria-valuenow'),String(80-20*i));
+    await fightPage.click('#next');
+  }
+  await fightPage.waitForSelector('#result:not([hidden])');
+  assert.equal(await fightPage.locator('#arena').getAttribute('data-move'),null);
+  await fightPage.close();
+  console.log('FOREST COMBAT PASS');
   assert.deepEqual(errors,[]);
  } finally {await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1});
