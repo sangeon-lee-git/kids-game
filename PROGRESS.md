@@ -2,11 +2,12 @@
 
 ## 이어서 할 일 · 2026-12-28
 
-그림책 5개와 픽셀 1개를 배포했다. 다음 후보는 [영어 동물 친구 · 클레이 동물원](games/english/animal-listen/DESIGN.md)이다.
+그림책 5개와 픽셀 1개를 배포했다. [영어 동물 친구 · 클레이 동물원](games/english/animal-listen/DESIGN.md)은 로컬 검토 중이다.
 
 | 작업 | 확인한 상태 | 이어서 할 일 |
 |---|---|---|
-| 영어 동물 친구 | codex/animal-clay-plan · 규칙 확인 및 [가로 시안](docs/animal-clay.png) 작성 | 기획과 스타일 검토 후 구현. 기존 게임은 그대로 유지 |
+| 영어 동물 친구 | codex/animal-clay-game · 짝짓기, 오프라인 두 캐릭터 완주 및 음성 재생 확인 · PWA 89a1d227a6422ea5 | [로컬 게임](games/english/animal-listen/index.html)과 [시안](docs/animal-clay.png) 비교 후 PR 검토. 미배포 |
+| 이야기 순서 대전 | 320px에서 집 버튼 약 58×57px로 전체 홈 검사 중단 | 별도 작업에서 64px 기준과 배치 점검 |
 | 신규 게임 10개 | `codex/ten-more-game-plans`에 미커밋 기획서와 조작 방식 문서가 있음 | 보류 중. 재개 시 해당 작업 폴더에서 변경 내역부터 확인 |
 
 ## 최근 완료

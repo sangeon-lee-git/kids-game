@@ -90,6 +90,9 @@ const StoryScenes = (() => {
     root.querySelectorAll('[data-pair]').forEach(el=>el.classList.toggle('met',Number(el.dataset.pair)<=completed));
     root.querySelectorAll('[data-detail-label]').forEach(el=>el.textContent=details[el.dataset.detailLabel]?.label || '');
     root.querySelectorAll('[data-detail-icon]').forEach(el=>{ const d=details[el.dataset.detailIcon]; if(d?.icon) el.textContent=d.icon; });
+    root.querySelectorAll('[data-detail-key]').forEach(el => {
+      el.dataset.item = details[el.dataset.detailKey]?.id || '';
+    });
     root.style.setProperty('--balloon-x',[95,95,180,285,385,490][stage]+'px');
     root.style.setProperty('--balloon-y',[179,179,167,150,135,120][stage]+'px');
   }

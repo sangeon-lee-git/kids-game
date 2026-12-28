@@ -43,6 +43,7 @@ const Interaction = (() => {
     function paintCard(button, card, opened) {
       button.replaceChildren();
       if (!opened) {
+        button.classList.remove('audio-only');
         if(kind==='letters')button.innerHTML='<svg class="memory-egg-mark" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 5C20 5 10 24 10 43c0 15 9 23 22 23s22-8 22-23C54 24 44 5 32 5Z" fill="#fff0cb" stroke="#9b805a" stroke-width="3"/><circle cx="23" cy="27" r="3" fill="#c9815d"/><circle cx="39" cy="20" r="2.5" fill="#c9815d"/><circle cx="41" cy="43" r="4" fill="#c9815d"/><circle cx="24" cy="50" r="2.5" fill="#c9815d"/></svg>';
         else button.textContent='?';
         return;
@@ -51,7 +52,16 @@ const Interaction = (() => {
       if (kind==='shadow') {button.innerHTML=BattleArt.icon(q.id,card.side===1);return;}
       if (kind==='letters') {button.textContent=base.letterDifficulty?.()==='challenge'&&card.side===1?q.word.toLowerCase():q.word;return;}
       if (card.side===0) {
-        button.textContent=Park.rememberedSound() && !preview && !matched.has(q.id) ? '🔊' : q.word+' · '+q.meaning;
+        const listening = Park.rememberedSound() && !preview && !matched.has(q.id);
+        button.classList.toggle('audio-only', listening);
+        if (listening) button.textContent = '🔊';
+        else {
+          const meaning = document.createElement('span');
+          meaning.textContent = q.meaning;
+          const word = document.createElement('span');
+          word.textContent = q.word;
+          button.append(word, ' · ', meaning);
+        }
       } else button.textContent=q.icon;
     }
     const activity={...base, begin, dispose, promptLines:()=>[['memory-match',prompt,'battle']],
@@ -62,16 +72,17 @@ const Interaction = (() => {
       const cards=groups[round<2?0:1] || [{q,side:0},{q,side:1}];
         const grid=el('div','interaction-memory');grid.style.setProperty('--memory-columns',cards.length===4?'2':'3');
         const header=el('p','interaction-status',round<2?'첫 카드판 · 2쌍':'다음 카드판 · 3쌍');
-        const previewButton=el('button','small interaction-preview','👀 모두 보기');previewButton.id='memoryPreview';previewButton.type='button';
+        const previewLabel = kind === 'animals' ? '모두 보기' : '👀 모두 보기';
+        const previewButton=el('button','small interaction-preview',previewLabel);previewButton.id='memoryPreview';previewButton.type='button';
         const resetButton=el('button','small interaction-preview','선택 지우기');resetButton.id='memoryReset';resetButton.type='button';resetButton.hidden=true;resetButton.onclick=()=>{if(!isPlaying())return;clearTimeout(timer);selected=[];locked=false;preview=false;retryButton.hidden=true;redraw();};
         const retryButton=el('button','small interaction-preview','다시 볼게요');retryButton.id='memoryRetry';retryButton.type='button';retryButton.hidden=true;retryButton.onclick=()=>{if(!isPlaying())return;clearTimeout(timer);selected=[];locked=false;retryButton.hidden=true;feedback.textContent='천천히 다시 찾아 보자!';redraw();};
         const easyPreview=kind==='letters'&&base.letterDifficulty?.()==='easy'&&(round===0||round===2);
-        preview=easyPreview;locked=easyPreview;previewButton.textContent=easyPreview?'준비됐어요':'👀 모두 보기';
+        preview=easyPreview;locked=easyPreview;previewButton.textContent=easyPreview?'준비됐어요':previewLabel;
         const buttons=cards.map((card,index)=>{
           const b=el('button','interaction-card');b.type='button';b.dataset.pair=card.q.id;b.dataset.side=card.side;b.dataset.cardIndex=index;
           b.onclick=()=>{
             if (!isPlaying() || locked || matched.has(card.q.id)) return;
-            if (selected.includes(index)) {if(kind!=='shadow')say(card.q);return;}
+            if (selected.includes(index)) {if(kind==='letters'||(kind==='animals'&&card.side===0))say(card.q);return;}
             selected.push(index); if(kind==='letters'||(kind==='animals'&&card.side===0))say(card.q);
             redraw();
             if(selected.length<2)return;
@@ -98,7 +109,7 @@ const Interaction = (() => {
         };
         previewButton.onclick=()=>{
           if(!isPlaying())return;
-          if(preview){preview=false;locked=false;previewButton.textContent='👀 모두 보기';feedback.textContent='두 카드를 차례로 열어 짝을 찾아 봐!';redraw();return;}
+          if(preview){preview=false;locked=false;previewButton.textContent=previewLabel;feedback.textContent='두 카드를 차례로 열어 짝을 찾아 봐!';redraw();return;}
           if(locked)return;
           selected=[];preview=true;locked=true;previewButton.textContent=easyPreview?'준비됐어요':'확인했어요';redraw();
         };

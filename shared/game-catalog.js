@@ -230,6 +230,7 @@ const GameCatalog = {
       "art": "<span class=\"big-symbol\">🐶</span><i>✦</i>",
       "engine": "battle",
       "reward": "zoo",
+      "stylesheet": "theme.css",
       "interaction": "memory-pairs"
     },
     {
