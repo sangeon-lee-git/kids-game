@@ -47,9 +47,16 @@ const {findGame,completeGame,ready}=require('./lib/browser-games.cjs');
     const stage=page.locator('.story-reward:not(.story-finale)');
     await page.evaluate(()=>{const b=[...$('choices').children].find(b=>b.textContent!==deck[index].s);b.click();b.click()});
     assert.equal(await stage.getAttribute('data-stage'),'0');assert.equal(await page.locator('#choices .hint').count(),1);
+    const arena = page.locator('#arena');
+    assert.ok(await arena.isVisible());
+    assert.equal(await arena.getAttribute('data-hero'), hero);
+    assert.equal(await page.locator('#choices button').count(), total);
     for(let i=0;i<5;i++) {
+     assert.equal(await arena.getAttribute('data-place'), String(i));
+     assert.equal(await page.locator('#rivalMeter').getAttribute('aria-valuenow'), String(100-i*20));
      await page.evaluate(()=>{const b=[...$('choices').children].find(b=>b.textContent===deck[index].s);b.click();b.dispatchEvent(new MouseEvent('click'))});
      await page.waitForSelector('#next');assert.equal(await stage.getAttribute('data-stage'),String(i+1));
+     assert.equal(await arena.getAttribute('data-done'), String(i+1));
      await page.locator('#next').evaluate(b=>{b.click();b.click()});
     }
     await page.waitForSelector('#result:not([hidden])');assert.equal(await page.locator('.story-finale').count(),1);

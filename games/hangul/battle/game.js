@@ -1,6 +1,10 @@
 'use strict';
 function combat(kind) {
   uiTone(kind === 'guard' ? 'pair' : 'win');
+  const arena = $('arena');
+  arena.removeAttribute('data-move');
+  void arena.offsetWidth;
+  arena.dataset.move = kind === 'guard' ? kind : ['punch','kick','beam','kick','wave'][index];
 }
 function prompt() {
   const q = deck[Math.min(index, deck.length - 1)];
@@ -12,44 +16,23 @@ function resetEffects() {
   clearTimeout(nextTimer);
   effectTimers.forEach(clearTimeout);
   effectTimers = [];
-  for (const [id, classes] of Object.entries({
-    hero: ['attack', 'kick', 'beam', 'guarding'],
-    rival: ['hit', 'countering'],
-    energy: ['fire'],
-    arena: ['beam', 'finisher', 'shaking'],
-    impact: ['burst'],
-    slash: ['active'],
-    shield: ['active'],
-    counterShot: ['active'],
-    combatLabel: ['active'],
-    combo: ['pulse'],
-  }))
-    $(id).classList.remove(...classes);
+  $('arena').removeAttribute('data-move');
 }
 function render() {
+  resetEffects();
   $('battleLesson').classList.remove('waiting-next');
   mistakes = 0;
   const q = deck[index];
-  $('step').textContent =
-    mode === 'match'
-      ? '첫걸음 · 같은 글자 찾기'
-      : '한 걸음 더 · 그림 첫 글자 찾기';
-  $('roundLabel').textContent = '숲속 탐험 · ' + round + ' / 3';
+  $('progress').textContent = (index + 1) + ' / 5';
+  $('progress').setAttribute('aria-label', round + '번째 탐험, 5문제 중 ' + (index + 1) + '번째');
+  $('arena').dataset.place = index;
+  $('arena').dataset.hero = Park.hero;
   $('target').textContent = mode === 'match' ? q.s : q.emoji;
   $('target').setAttribute('aria-label', mode === 'match' ? q.s : q.word);
   $('question').textContent =
     mode === 'match' ? '같은 글자를 찾아줘!' : q.word + '의 첫 글자는?';
-  $('feedback').textContent = '글자를 맞혀서 숲에 불빛을 밝혀요.';
-  $('bubble').textContent = '글자 마법, 준비됐나요?';
+  $('feedback').textContent = '';
   updateMeter();
-  $('dots').replaceChildren();
-  for (let n = 0; n < 5; n++) {
-    const d = document.createElement('span');
-    d.className =
-      'dot' + (n < index ? ' done' : '') + (n === index ? ' current' : '');
-    $('dots').append(d);
-  }
-  $('dots').setAttribute('aria-label', `5문제 중 ${index + 1}번째`);
   const options = shuffle([
     q,
     ...shuffle(bank.filter((x) => x.s !== q.s)).slice(0, optionCount - 1),
@@ -58,7 +41,7 @@ function render() {
   $('choices').replaceChildren();
   options.forEach((item) => {
     const b = document.createElement('button');
-    b.className = 'choice';
+    b.className = 'keycap';
     b.textContent = item.s;
     b.setAttribute('aria-label', item.s + ' 선택');
     b.onclick = () => choose(item.s, b);
@@ -71,7 +54,7 @@ function updateMeter() {
   const left = 5 - index;
   $('rivalFill').style.width = left * 20 + '%';
   $('rivalMeter').setAttribute('aria-valuenow', left * 20);
-  $('energyNote').textContent = '구름 에너지 ' + left + ' / 5';
+  $('arena').dataset.done = index;
 }
 function choose(letter, button) {
   if (phase !== 'playing') return;
@@ -96,21 +79,17 @@ function choose(letter, button) {
   phase = 'animating';
   button.classList.add('correct');
   [...$('choices').children].forEach((b) => (b.disabled = true));
-  combat('strike', index);
+  combat('strike');
   index++;
   hangulStory.update(index);
   $('feedback').textContent = hangulStory.theme.lines[index];
   storySpeech(index);
   updateMeter();
-  $('dots').children[index - 1].classList.add('done');
   nextTimer = setTimeout(() => {
-    resetEffects();
     phase = 'between';
     const b = document.createElement('button');
     b.id = 'next';
     b.className = 'primary';
-    b.style.cssText =
-      'display:block;max-width:360px;margin:17px auto 0;font-size:17px;padding:14px';
     b.textContent = index === 5 ? hangulStory.theme.resultButton : '다음 문제 →';
     b.onclick = () => {
       if (phase !== 'between') return;
@@ -125,7 +104,7 @@ function choose(letter, button) {
     $('feedback').after(b);
     $('battleLesson').classList.add('waiting-next');
     if ($('parent').hidden) b.focus();
-  }, 0);
+  }, reducedMotion() || $('arena').classList.contains('gentle') ? 0 : 560);
 }
 function finish() {
   phase = 'result';
@@ -148,33 +127,15 @@ function finish() {
     Park.narrate(lines);
   }
 }
-const arenaPointer = (e) => {
-  if (hangulStory) return;
-  if (
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-    $('arena').classList.contains('gentle')
-  )
-    return;
-  const box = $('arena').getBoundingClientRect();
-  const x = ((e.clientX - box.left) / box.width - 0.5) * 10,
-    y = ((e.clientY - box.top) / box.height - 0.5) * 7;
-  $('arena').style.setProperty('--view-x', x + 'px');
-  $('arena').style.setProperty('--view-y', y + 'px');
-};
-$('arena').addEventListener('pointermove', arenaPointer);
-$('arena').addEventListener('pointerleave', () => {
-  $('arena').style.setProperty('--view-x', '0px');
-  $('arena').style.setProperty('--view-y', '0px');
-});
 function begin() {
-  resetEffects();
   stopVoice();
   resetStory();
+  // The pixel arena presents the shared story progress and narration.
+  hangulStory.root.hidden = true;
   deck = shuffle(bank).slice(0, 5);
   index = 0;
   phase = 'playing';
   $('again').textContent = '다음 모험으로!';
-  $('combo').textContent = '★ 0 HIT';
   render();
   $('listen').focus();
   if (sound) Park.narrate([hangulStory.voice(0), [clips[prompt()].slice(0, -4), prompt(), 'hangul']]);

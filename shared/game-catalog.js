@@ -126,6 +126,7 @@ const GameCatalog = {
       "skill": "글자 익히기",
       "art": "<span class=\"wand\">★</span><i>✧</i><b>✦</b>",
       "engine": "hangul-battle",
+      "stylesheet": "theme.css",
       "reward": "forest",
       "interaction": "choice"
     },
