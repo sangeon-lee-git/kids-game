@@ -1,5 +1,9 @@
 # 작업 진행 기록
 
+## 난이도 개선 계획 · 2026-12-29
+
+PR #30 병합·배포 및 공개 파일 56개 대조 완료. codex/difficulty-roadmap에서 [7개 게임 개선 계획](docs/DIFFICULTY_ROADMAP.md)과 [재개 프롬프트](docs/NEXT_DIFFICULTY.md)를 로컬에 작성했다. 기존 규칙을 확인하고 문서 링크를 검사했다. 다음은 별 합체·그림 조각 DESIGN.md 작성과 사용자 검토다. 난이도 변경은 미구현이며 이번 문서는 PR·배포 전이다.
+
 ## 세 게임 통합 · 2026-12-29
 
 codex/felt-tools에 원목 그림 조각, 클레이 별 합체, 펠트 척척 도구를 통합했다. 도구는 생활 상황 32개, F1 질문 32개, 기본 보통과 도전 두 번 전달을 적용했다. 1,500개 배치와 예비 배치, 세 단계 전달, 두 기존 게임의 양쪽 캐릭터 완주, 음성 정책과 점검 화면, 조작, 오프라인 20개 완주와 PWA 85개 검사 통과. 최종 로컬 버전 a59c78acd6ecaa0e. [PR 및 병합 상태](https://github.com/sangeon-lee-git/kids-game/pulls?q=is%3Apr+head%3Acodex%2Ffelt-tools) · [배포 기록](https://github.com/sangeon-lee-git/kids-game/deployments)
