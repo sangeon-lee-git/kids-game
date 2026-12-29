@@ -61,6 +61,14 @@ const games = catalog.games;
       console.log('OFFLINE PASS', id);
     }
     check(await page.evaluate(async () => {
+      const bank = await (await fetch(Park.url('config/f1-learning.json'))).json();
+      const ctx = new AudioContext();
+      for (const id of Object.keys(bank)) {
+        const response = await fetch(Park.url('shared/voice/' + id + '.ogg?v=voices3'));
+        const clip = await ctx.decodeAudioData(await response.arrayBuffer());
+        if (clip.duration < 0.25 || clip.duration > 4) throw Error(id);
+      }
+      await ctx.close();
       for (const speaker of ['sohee','vivian']) {
         for (const key of ['battle/story-balloon', ...Park.games.map(game => game.reward).filter(Boolean).map(kind => 'story/' + kind + '-5'), ...Object.keys(SoheeLines).filter(key => key.startsWith('english/') || key.startsWith('park/count-') || key.startsWith('battle/train-'))]) {
           const response = await fetch(Park.url('shared/voice/' + speaker + '/' + key + '.ogg?v=voices3'));
@@ -95,7 +103,7 @@ const games = catalog.games;
       window.Audio = OriginalAudio;
       return calls;
     });
-    check(routed.length === 3 && routed[0].includes('/sohee/park/count-3.') && routed[1].includes('/sohee/battle/') && routed[2].includes('/sohee/english/'), 'offline device voice falls back to saved Korean and English recordings: ' + JSON.stringify(routed));
+    check(routed.length === 3 && routed[0].includes('/f1/park/count-3.') && routed[1].includes('/sohee/battle/') && routed[2].includes('/sohee/english/'), 'offline device voice falls back to saved Korean and English recordings: ' + JSON.stringify(routed));
     await page.goto(base + 'unknown-page/');
     check((await page.locator('h1').textContent()).includes('놀이공원'), 'offline unknown route has a useful fallback');
     await page.goto(base);

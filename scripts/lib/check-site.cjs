@@ -74,6 +74,17 @@ function checkSite(root = ROOT) {
     assert.equal(recording.audio_sha256, crypto.createHash('sha256').update(bytes).digest('hex'), 'Recording changed: ' + key);
     voices++;
   }
+  const f1 = JSON.parse(read('config/f1-learning.json'));
+  for (const [key, text] of lines) {
+    if (/^(english\/|park\/count-\d+$)/.test(key)) assert.equal(f1['f1/'+key]?.text, text, key);
+  }
+  for (const [id, item] of Object.entries(f1)) {
+    assert.match(id, /^f1\/(english|park|hangul)\/[a-z0-9-]+$/);
+    const bytes = fs.readFileSync(path.join(root, 'shared/voice', id+'.ogg'));
+    assert.equal(bytes.subarray(0,4).toString(), 'OggS', id);
+    assert.equal(item.audio_sha256, crypto.createHash('sha256').update(bytes).digest('hex'), id);
+    voices++;
+  }
   const manifest = JSON.parse(read('manifest.webmanifest'));
   assert.equal(manifest.scope, './');
   assert.equal(manifest.display, 'standalone');

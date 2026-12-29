@@ -78,6 +78,13 @@ const storage = 'kids-park.voice-review.v1';
     // Waiting for the controller through evaluate avoids promise predicates in browser polling.
     await page.evaluate(() => navigator.serviceWorker.controller ? true : new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true })));
     await context.setOffline(true);
+    const f1 = await context.newPage();
+    await f1.goto(base + 'voice-review.html?voice=f1');
+    await f1.waitForSelector('[data-speaker="f1"]');
+    assert.equal(await f1.locator('.voice').count(), Object.keys(require('../config/f1-learning.json')).length);
+    await f1.locator('.voice button').first().click();
+    await f1.waitForFunction(() => window.reviewAudio.at(-1)?.currentTime > 0);
+    await f1.close();
     await page.reload(); await page.waitForSelector('.clip');
     await sohee.locator('button').click();
     await page.waitForFunction(() => window.reviewAudio[0]?.currentTime > 0);

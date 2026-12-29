@@ -97,6 +97,7 @@ if (require.main === module) (async () => {
       await page.screenshot({ path: path.join(output, id + '-desktop.png'), fullPage: true });
     }
     await page.click('#settings');
+    await page.selectOption('#audioMode', 'full');
     await page.selectOption('#voiceSelect', 'vivian');
     await page.selectOption('#motionSelect', 'gentle');
     await page.click('#apply');

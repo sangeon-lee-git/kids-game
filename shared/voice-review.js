@@ -2,7 +2,9 @@
 (async () => {
   const at = id => document.getElementById(id);
   const storageKey = 'kids-park.voice-review.v1';
-  const speakers = { sohee: '소희', vivian: 'Vivian' };
+  const f1 = new URLSearchParams(location.search).get('voice') === 'f1';
+  let lines = SoheeLines;
+  const speakers = f1 ? { f1: 'F1' } : { sohee: '소희', vivian: 'Vivian' };
   const groups = { battle: '대전', park: '공통 학습', hangul: '한글', story: '이야기 보상', english: '영어 학습' };
   const states = { pending: '미점검', ok: '확인 완료', fix: '수정 필요' };
   let records = {}, metadata, active;
@@ -13,10 +15,11 @@
     records = saved;
   } catch { at('saveStatus').textContent = '기존 기록을 읽을 수 없습니다. 이 화면의 기록은 내보내기로 보관해 주세요.'; }
   try {
-    const response = await fetch('config/voice-recordings.json');
+    const response = await fetch(f1 ? 'config/f1-learning.json' : 'config/voice-recordings.json');
     if (!response.ok) throw new Error();
     metadata = await response.json();
-    for (const key of Object.keys(SoheeLines)) for (const speaker of Object.keys(speakers)) {
+    if (f1) lines = Object.fromEntries(Object.entries(metadata).map(([id, item]) => [id.slice(3), item.text]));
+    for (const key of Object.keys(lines)) for (const speaker of Object.keys(speakers)) {
       if (!metadata[speaker + '/' + key]?.audio_sha256) throw new Error();
     }
   } catch {
@@ -64,9 +67,9 @@
         (!at('filter').value || values.includes(at('filter').value)));
       if (!row.node.hidden) shown++;
     }
-    at('summary').textContent = `대본 ${rows.length}개 중 ${shown}개 표시 · 녹음 ${rows.length * 2}개 · 확인 완료 ${complete} · 수정 필요 ${fix} · 재점검 필요 ${stale}`;
+    at('summary').textContent = `대본 ${rows.length}개 중 ${shown}개 표시 · 녹음 ${rows.length * Object.keys(speakers).length}개 · 확인 완료 ${complete} · 수정 필요 ${fix} · 재점검 필요 ${stale}`;
   }
-  for (const [key, text] of Object.entries(SoheeLines)) {
+  for (const [key, text] of Object.entries(lines)) {
     const card = element('article', '', 'clip');
     card.dataset.key = key;
     card.append(element('div', `${groups[key.split('/')[0]] || key.split('/')[0]} · ${key}`, 'key'), element('h2', text));
@@ -145,7 +148,7 @@
   at('export').disabled = false;
   at('export').onclick = () => {
     const entries = [];
-    for (const [key, text] of Object.entries(SoheeLines)) for (const speaker of Object.keys(speakers)) {
+    for (const [key, text] of Object.entries(lines)) for (const speaker of Object.keys(speakers)) {
       const id = speaker + '/' + key;
       entries.push({ key, speaker, text, audio_sha256: metadata[id].audio_sha256, status: status(id, text), memo: records[id]?.memo || '', previous_review: records[id] || null });
     }
