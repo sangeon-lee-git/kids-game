@@ -19,6 +19,9 @@ def inventory():
     korean.update('모 모자 구 구두 부 부엉이'.split())
     for text in sorted(korean):
         terms['hangul/' + '-'.join(str(ord(c)) for c in text)] = text
+    tools = (ROOT / 'games/thinking/tools/game.js').read_text(encoding='utf8')
+    prompts = json.loads(tools.split('const toolPrompts = ',1)[1].split(';',1)[0])
+    terms.update({'tools/task-'+str(i):text for i,text in enumerate(prompts)})
     return terms
 
 
@@ -47,7 +50,7 @@ def main():
         seed = 78 if text in ('열셋', '하') else 123 if retry else 42+demo.index(text) if text in demo else int(hashlib.sha256(key.encode()).hexdigest()[:7],16)
         settings = dict(text=text, model='Supertonic 3', voice='F1', speed=.83 if retry else .78,
                         pitch_ratio=1.035, steps=10, seed=seed, language='en' if key.startswith('english/') else 'ko',
-                        prompt=text + ('.' if retry else '!'))
+                        prompt=text if text.endswith('?') else text + ('.' if retry else '!'))
         uid = 'f1/'+key
         old = records.get(uid, {})
         if path.exists() and old == dict(settings, audio_sha256=sha(path)):

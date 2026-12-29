@@ -5,7 +5,7 @@
   const f1 = new URLSearchParams(location.search).get('voice') === 'f1';
   let lines = SoheeLines;
   const speakers = f1 ? { f1: 'F1' } : { sohee: '소희', vivian: 'Vivian' };
-  const groups = { battle: '대전', park: '공통 학습', hangul: '한글', story: '이야기 보상', english: '영어 학습' };
+  const groups = { tools: '척척 도구 대전', battle: '대전', park: '공통 학습', hangul: '한글', story: '이야기 보상', english: '영어 학습' };
   const states = { pending: '미점검', ok: '확인 완료', fix: '수정 필요' };
   let records = {}, metadata, active;
   const rows = [];

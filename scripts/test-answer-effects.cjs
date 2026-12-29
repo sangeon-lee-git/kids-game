@@ -1,10 +1,10 @@
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
 const {createServer} = require('./serve.cjs');
-const {catalog, ready} = require('./lib/browser-games.cjs');
+const {catalog, ready, toolPath} = require('./lib/browser-games.cjs');
 const {gameDirectory} = require('./lib/catalog.cjs');
 
-async function answer({id,engine,interaction, correct}) {
+async function answer({id,engine,interaction, correct, route}) {
   const all = selector => [...document.querySelectorAll(selector)];
   const pick = (buttons, test) => buttons.find(b => Boolean(test(b)) === correct).click();
   if (id === 'battle') return pick(all('#choices button'), b => b.textContent === deck[index].s);
@@ -36,10 +36,7 @@ async function answer({id,engine,interaction, correct}) {
     throw Error('Expected a branching path');
   }
   if (id === 'tools') {
-    const dest = Number(correct ? board.dataset.toolCell : board.dataset.wrongCells.split(',')[0]);
-    const step = i => all('.interaction-cell')[i].click();
-    step(4); step(dest < 3 ? 1 : 5); step(dest);
-    if (correct) { step(dest < 3 ? 1 : 5); step(4); step(7); step(6); }
+    for(const cell of route) all('.interaction-cell')[cell].click();
     return;
   }
   all('.interaction-count-item').forEach(b => b.click());
@@ -64,7 +61,8 @@ async function answer({id,engine,interaction, correct}) {
       await page.goto('http://127.0.0.1:'+server.address().port+'/kids-game/'+gameDirectory(game)+'/');
       await ready(page);
       for (const correct of [false,true]) {
-        await page.evaluate(answer, {...game, correct});
+        const route = game.id==='tools' ? await page.evaluate(toolPath,correct) : [];
+        await page.evaluate(answer, {...game, correct, route});
         const frame = page.locator('.answer-effects[data-result="'+(correct?'correct':'retry')+'"] .answer-frame').first();
         await frame.waitFor({state:'visible'});
         assert.equal(await frame.evaluate(el => getComputedStyle(el).pointerEvents),'none');

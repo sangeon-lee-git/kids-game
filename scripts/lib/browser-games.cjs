@@ -56,10 +56,11 @@ async function interactionRound(page, game, partial = async () => {}) {
       const path=(await page.locator('#board').getAttribute('data-route')).split(',');const i=path.indexOf(await map.getAttribute('data-position'));
       for(const cell of path.slice(i+1))await click('.interaction-cell[data-cell="'+cell+'"]');
     }else{
-      const target=Number(await page.locator('#board').getAttribute('data-tool-cell'));const goal=Number(await page.locator('#board').getAttribute('data-goal-cell'));const blocked=(await page.locator('#board').getAttribute('data-wrong-cells')).split(',').map(Number);
-      function route(from,to,avoid){const queue=[[from]],seen=new Set([from]);while(queue.length){const path=queue.shift(),end=path.at(-1);if(end===to)return path.slice(1);for(let i=0;i<9;i++){if(seen.has(i)||avoid.includes(i)||Math.abs(i%3-end%3)+Math.abs(Math.floor(i/3)-Math.floor(end/3))!==1)continue;seen.add(i);queue.push([...path,i]);}}throw Error('No path');}
-      for(const cell of route(Number(await map.getAttribute('data-position')),target,[...blocked,goal]))await click('.interaction-cell[data-cell="'+cell+'"]');
-      for(const cell of route(target,goal,[]))await click('.interaction-cell[data-cell="'+cell+'"]');
+      for(let delivery=0;delivery<2;delivery++){
+        const route=await page.evaluate(toolPath,true);
+        for(const cell of route) await click('.interaction-cell[data-cell="'+cell+'"]');
+        if(await page.locator('#next').isVisible())break;
+      }
     }
   } else throw Error('Unknown interaction '+game.id);
   await page.waitForSelector('body[data-phase="between"]');
@@ -112,4 +113,28 @@ async function completeGame(page, game, root = ROOT) {
   await page.waitForSelector(resultSelector(game));
   assert.equal(await page.evaluate(id => localStorage.getItem('kids-park.clear.' + id), game.id), '1', `${game.id}: completion stamp`);
 }
-module.exports = { catalog, findGame, resultSelector, ready, battleAnswer, completeGame, interactionRound };
+// Independent shortest path over the rendered grid, including obstacle tiles.
+function toolPath(correct) {
+  const board = document.getElementById('board');
+  const w = Number(board.dataset.width);
+  const start = Number(board.querySelector('.interaction-grid').dataset.position);
+  const goal = Number(board.dataset.goalCell);
+  const target = Number(board.dataset.toolCell);
+  const wrong = board.dataset.wrongCells.split(',').map(Number);
+  const rocks = [...board.querySelectorAll('.blocked')].map(b=>Number(b.dataset.cell));
+  function route(from,to,avoid) {
+    const queue = [[from]], seen = new Set([from,...avoid]);
+    for(const path of queue) {
+      const end=path.at(-1);
+      if(end===to)return path.slice(1);
+      for(let i=0;i<w*w;i++) {
+        if(seen.has(i)||Math.abs(i%w-end%w)+Math.abs(Math.floor(i/w)-Math.floor(end/w))!==1)continue;
+        seen.add(i);queue.push([...path,i]);
+      }
+    }
+    throw Error('No path to '+to);
+  }
+  if(!correct)return route(start,wrong[0],[...rocks,...wrong.slice(1),goal,target]);
+  return [...route(start,target,[...rocks,...wrong,goal]),...route(target,goal,[...rocks,...wrong])];
+}
+module.exports = { toolPath, catalog, findGame, resultSelector, ready, battleAnswer, completeGame, interactionRound };

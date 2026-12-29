@@ -174,7 +174,7 @@ const Park = (() => {
         audio.play().catch(onFailure);
       }
       const hasRecording = Object.hasOwn(SoheeLines, path);
-      if (voice === 'f1') {
+      if (voice === 'f1' || group === 'tools') {
         recording('f1', () => device());
       } else if (voice === 'device') {
         if (!navigator.onLine && hasRecording) {
