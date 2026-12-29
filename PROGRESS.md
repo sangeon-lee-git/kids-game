@@ -1,5 +1,9 @@
 # 작업 진행 기록
 
+## 난이도 1차 기획 · 2026-12-29
+
+codex/difficulty-roadmap · 0c718e5에서 재개. origin/main 97617db와 기준 일치, 시작 시 변경 없음. 두 game.js와 공통 출제·음성·설정, 테스트를 대조했다. 별 쉬움은 순서를 합쳐도 6쌍이며, 그림 원본은 한 장당 512×512다. 로드맵 조합 수를 바로잡고 [별 합체](games/numbers/star-combine/DESIGN.md)·[그림 조각](games/thinking/picture-pieces/DESIGN.md)와 [공통 변경안](HANDOFF.md)을 작성했다. 단계별 후보 6·25·75쌍을 열거하고 추가 링크 대상 15건과 git diff --check를 확인했다. 로컬 문서 단계로 사용자 승인 대기 중이다. 의견이 있으면 기획서부터 수정해 다시 공유한다. 승인 후 두 게임의 출제 및 테스트가 현재 문제를 식별하는 방식부터 작업한다. 코드·자산 변경, 플레이 검증, PR·병합·배포는 하지 않았다.
+
 ## 난이도 개선 계획 · 2026-12-29
 
 PR #30 병합·배포 및 공개 파일 56개 대조 완료. codex/difficulty-roadmap에서 [7개 게임 개선 계획](docs/DIFFICULTY_ROADMAP.md)과 [재개 프롬프트](docs/NEXT_DIFFICULTY.md)를 로컬에 작성했다. 기존 규칙을 확인하고 문서 링크를 검사했다. 다음은 별 합체·그림 조각 DESIGN.md 작성과 사용자 검토다. 난이도 변경은 미구현이며 이번 문서는 PR·배포 전이다.
