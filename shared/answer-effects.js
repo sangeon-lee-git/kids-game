@@ -14,7 +14,7 @@ const AnswerEffects = (() => {
     shadows: ['', '', 'spark', 'triangle', [385,770], [350,280]],
     'story-order': ['.page-right', '.book', 'page', 'triangle', [340,510], [270]],
     pattern: ['.interaction-cell.current', '.interaction-cell.current', 'petal', 'sine', [470,705], [310,260]],
-    detective: ['.answer.hit', '.clue-tile', 'paw', 'sine', [980,1470], [368]],
+    detective: ['.clue-icons', '.clue-tile', 'paw', 'sine', [980,1470], [368]],
     tools: ['.scene-card', '.scene-card', 'block', 'triangle', [395,790], [245]],
     'picture-pieces': ['.puzzle-grid', '.active-target', 'spark', 'triangle', [525,700], [330]],
     basket: ['.basket-caption', '.sample-row', 'merge', 'sine', [450,900], [295]],
@@ -66,7 +66,8 @@ const AnswerEffects = (() => {
       Object.assign(frame.style, {left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
       if (!index || cards) {
         const badge = document.createElement('b');
-        badge.textContent = correct ? '✓' : '↻';
+        // Zoo cards already carry their own painted check.
+        badge.textContent = !correct ? '↻' : id === 'animal-listen' ? '🐾' : '✓';
         frame.append(badge);
       }
       if (correct && !quiet && marks[motif]) {

@@ -68,7 +68,7 @@ async function answer({id,engine,interaction, correct}) {
         const frame = page.locator('.answer-effects[data-result="'+(correct?'correct':'retry')+'"] .answer-frame').first();
         await frame.waitFor({state:'visible'});
         assert.equal(await frame.evaluate(el => getComputedStyle(el).pointerEvents),'none');
-        assert.equal(await frame.locator('b').textContent(), correct ? '✓' : '↻');
+        assert.equal(await frame.locator('b').textContent(), !correct ? '↻' : game.id === 'animal-listen' ? '🐾' : '✓');
         if (!correct) {
           await page.evaluate(() => document.getElementById('memoryRetry')?.click());
           if (game.id==='pairs') await page.waitForFunction(()=>!memoryLock);
