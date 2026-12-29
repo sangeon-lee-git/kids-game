@@ -11,7 +11,7 @@ const activity={
     Array.from({length:6},(_,i)=>
       `<div class="robot-body scene-part" data-reveal="${i}" style="background-position:${i%3*50}% ${i<3?0:100}%"></div>`
     ).join('')+'</div>',
-  deck:()=>Park.shuffled([['ga','가','ㄱ','ㅏ','가방','bag'],['na','나','ㄴ','ㅏ','나비','butterfly'],['mo','모','ㅁ','ㅗ','모자','cap'],['gu','구','ㄱ','ㅜ','구두','shoes'],['to','토','ㅌ','ㅗ','토끼','rabbit'],['bu','부','ㅂ','ㅜ','부엉이','owl']].map(([id,label,c,v,word,art])=>({id,label,word,art,answer:[c,v],prompt:word+'의 첫 글자 ‘'+label+'’를 만들자!',voice:'blocks-'+id}))),
+  deck:()=>Park.shuffled([['ga','가','ㄱ','ㅏ','가방','bag'],['na','나','ㄴ','ㅏ','나비','butterfly'],['mo','모','ㅁ','ㅗ','모자','cap'],['gu','구','ㄱ','ㅜ','구두','shoes'],['to','토','ㅌ','ㅗ','토끼','rabbit'],['bu','부','ㅂ','ㅜ','부엉이','owl']].map(([id,label,c,v,word,art])=>({id,label,word,art,learningText:word+'. '+label,answer:[c,v],prompt:word+'의 첫 글자 ‘'+label+'’를 만들자!',voice:'blocks-'+id}))),
   show(q,{board,el,choices,picture,win,feedback}){
     const name=el('div','workshop-word');
     name.append(picture('',q.word,'word-art '+q.art),el('b','',q.label),el('span','',q.word.slice(1)));

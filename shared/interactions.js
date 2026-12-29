@@ -52,7 +52,7 @@ const Interaction = (() => {
       if (kind==='shadow') {button.innerHTML=BattleArt.icon(q.id,card.side===1);return;}
       if (kind==='letters') {button.textContent=base.letterDifficulty?.()==='challenge'&&card.side===1?q.word.toLowerCase():q.word;return;}
       if (card.side===0) {
-        const listening = Park.rememberedSound() && !preview && !matched.has(q.id);
+        const listening = Park.speechEnabled() && !preview && !matched.has(q.id);
         button.classList.toggle('audio-only', listening);
         if (listening) button.textContent = '🔊';
         else {
@@ -100,7 +100,7 @@ const Interaction = (() => {
             const card=cards[i],b=buttons[i],done=matched.has(card.q.id),opened=done||preview||selected.includes(i);
             b.classList.toggle('open',opened);b.classList.toggle('matched',done);
             b.disabled=done||locked;
-            const name=kind==='animals'&&card.side===0&&Park.rememberedSound()&&!preview&&!done?'영어 음성':card.q.label;
+            const name=kind==='animals'&&card.side===0&&Park.speechEnabled()&&!preview&&!done?'영어 음성':card.q.label;
             b.setAttribute('aria-label',opened?name+(done?' 짝 찾음':' 카드'):(i+1)+'번째 카드 · 뒤집기');
             paintCard(b,card,opened);
           }

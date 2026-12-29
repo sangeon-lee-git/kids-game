@@ -121,7 +121,7 @@
     for (let i = 0; i < 5; i++) at('dots').append(el('span', 'dot' + (i < completed ? ' done' : '') + (i === round ? ' current' : '')));
     at('dots').setAttribute('aria-label', '맞힌 문제 ' + completed + '개, 전체 5개');
   }
-  function speak() { if (activeVoice) Park.narrate(activity.promptLines?.(deck[round], activeVoice) || [activeVoice]); }
+  function speak(manual = false) { if (activeVoice) Park.narrate(activity.promptLines?.(deck[round], activeVoice) || [activeVoice], { manual }); }
   function question(text, key, group = 'battle', words = text) {
     at('question').textContent = text;
     activeVoice = [key, words, group];
@@ -234,6 +234,7 @@
     const q = deck[round];
     at('board').dataset.question = q.id;
     question(q.prompt, q.voice, q.voiceGroup, q.voiceText);
+    if (q.learningText) activeVoice.push(q.learningText);
     activity.show(q, { board: at('board'), el, choices, win, question, feedback: at('feedback'), round, deck, hero,
       complete: matched => {
         if (phase !== 'playing' || settings.open) return;
@@ -297,13 +298,14 @@
   };
   at('again').onclick = start;
   result.addEventListener('cancel', e => e.preventDefault());
-  at('listen').onclick = speak;
+  at('listen').onclick = () => speak(true);
   Park.soundButton(at('sound'), speak);
   at('sound').addEventListener('click', () => {
     if (phase === 'playing' || phase === 'defending') activity.refreshPrompt?.(deck[round], at('board'));
   });
   at('settings').onclick = () => {
     Park.hush();
+    Park.openAudioSettings(at('voiceSelect'));
     at('voiceSelect').value = Park.voiceChoice();
     at('motionSelect').value = Park.read('battle.motion') === 'gentle' ? 'gentle' : 'strong';
     activity.openSettings?.(settings);
@@ -313,6 +315,7 @@
   at('settingsClose').onclick = () => settings.close();
   settings.addEventListener('close', () => { Park.hush(); at('settings').focus(); });
   at('apply').onclick = () => {
+    Park.saveAudioSettings();
     Park.write('voice', at('voiceSelect').value);
     Park.write('battle.motion', at('motionSelect').value);
     activity.applySettings?.(settings);

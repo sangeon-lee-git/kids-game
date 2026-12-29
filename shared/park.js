@@ -33,6 +33,43 @@ const Park = (() => {
   const heroId = new URLSearchParams(location.search).get('hero');
   const hero = Object.hasOwn(characters, heroId) ? heroId : 'jeongwon';
   const rememberedSound = () => read('sound') !== 'off';
+  const audioMode = () => !rememberedSound() ? 'mute'
+    : ['effects', 'full'].includes(read('audioMode')) ? read('audioMode') : 'learning';
+  const speechEnabled = () => ['learning', 'full'].includes(audioMode());
+
+  function openAudioSettings(voice) {
+    let select = document.getElementById('audioMode');
+    if (!select) {
+      const label = document.createElement('label');
+      label.innerHTML = '소리 방식<select id="audioMode"><option value="learning">학습 음성만</option><option value="full">전체 음성</option><option value="effects">효과음만</option><option value="mute">전체 무음</option></select>';
+      (voice.labels[0] || voice).before(label);
+      select = label.querySelector('select');
+    }
+    select.value = audioMode();
+    const preview = document.getElementById('voicePreview') || document.getElementById('voiceListen');
+    function refreshPreview() {
+      hush();
+      preview.disabled = voice.disabled = ['effects', 'mute'].includes(select.value);
+    }
+    select.onchange = refreshPreview;
+    refreshPreview();
+  }
+  function saveAudioSettings() {
+    const mode = document.getElementById('audioMode').value;
+    stopAudio();
+    if (mode !== 'mute') write('audioMode', mode);
+    write('sound', mode === 'mute' ? 'off' : 'on');
+    window.dispatchEvent(new Event('park:audio'));
+  }
+  // Keep recorded narration intact in full mode. Mixed Korean clips
+  // have no standalone pronunciation, so read only the learning text.
+  function learningLines(lines) {
+    return lines.flatMap(line => {
+      const [key, , group = 'park', term] = line;
+      if (group === 'english' || (group === 'park' && /^count-\d+$/.test(key))) return [line];
+      return term ? [['term', term, 'learning']] : [];
+    });
+  }
   let clip,
     generation = 0,
     context;
@@ -59,9 +96,13 @@ const Park = (() => {
       context = undefined;
     }
   }
-  function narrate(lines, { voice = voiceChoice(), preview = false } = {}) {
+  function narrate(lines, { voice = voiceChoice(), preview = false, manual = false } = {}) {
+    if (!preview) {
+      if (!speechEnabled()) return;
+      if (!manual && audioMode() === 'learning') lines = learningLines(lines);
+      if (!lines.length) return;
+    }
     hush();
-    if (!preview && !rememberedSound()) return;
     const token = generation;
     function play(i) {
       if (i >= lines.length || token !== generation) return;
@@ -162,13 +203,14 @@ const Park = (() => {
     button.onclick = () => {
       const enabled = !rememberedSound();
       write('sound', enabled ? 'on' : 'off');
-      hush();
+      stopAudio();
       paint();
       if (enabled) {
         tone();
         onEnable?.();
       }
     };
+    window.addEventListener('park:audio', paint);
     window.addEventListener('pageshow', paint);
   }
   window.addEventListener('pagehide', stopAudio);
@@ -183,7 +225,7 @@ const Park = (() => {
     gameUrl,
     homeUrl,
     hero,
-    rememberedSound,
+    rememberedSound, speechEnabled, audioMode, openAudioSettings, saveAudioSettings,
     narrate,
     voiceChoice,
     hush,

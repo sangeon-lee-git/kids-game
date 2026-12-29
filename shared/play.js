@@ -36,7 +36,7 @@ function promptVoice() {
   Park.narrate(audioLines);
 }
 Park.soundButton(at('sound'), promptVoice);
-at('listen').onclick = promptVoice;
+at('listen').onclick = () => Park.narrate(audioLines, { manual: true });
 function progress(detail) {
   at('progress').replaceChildren();
   if (story) {

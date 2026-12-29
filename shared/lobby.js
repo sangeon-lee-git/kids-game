@@ -131,6 +131,7 @@ function audition() {
 }
 byId('voiceOpen').onclick = () => {
   Park.hush();
+  Park.openAudioSettings(voiceList);
   voiceList.value = Park.voiceChoice();
   voiceDialog.showModal();
 };
@@ -138,6 +139,7 @@ voiceList.onchange = audition;
 byId('voiceListen').onclick = audition;
 byId('voiceClose').onclick = () => voiceDialog.close();
 byId('voiceSave').onclick = () => {
+  Park.saveAudioSettings();
   Park.write('voice', voiceList.value);
   voiceDialog.close();
 };

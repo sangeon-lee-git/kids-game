@@ -17,12 +17,12 @@ const EnglishActivity = (() => {
       const target = board.querySelector('.english-target');
       if (!target) return;
       target.replaceChildren();
-      if (listening && !reveal && Park.rememberedSound()) {
+      if (listening && !reveal && Park.speechEnabled()) {
         const speaker = document.createElement('span'); speaker.textContent = '🔊'; speaker.setAttribute('aria-label', '영어 듣기 문제'); target.append(speaker); return;
       }
       if (mode === 'colors') { const swatch = document.createElement('span'); swatch.className = 'english-swatch'; swatch.style.backgroundColor = q.icon; target.append(swatch); }
       else { const picture = document.createElement('span'); picture.textContent = q.icon; target.append(picture); }
-      if ((listening && (reveal || !Park.rememberedSound())) || (mode === 'words' && reveal)) {
+      if ((listening && (reveal || !Park.speechEnabled())) || (mode === 'words' && reveal)) {
         const text = document.createElement('small'); text.textContent = `${q.word} · ${q.meaning}`; target.append(text);
       }
     };
@@ -33,7 +33,7 @@ const EnglishActivity = (() => {
       show(q, {board, el, choices}) {
         const target = el('div', 'english-target'); board.append(target); showPrompt(q, board);
         const options = [q, ...Park.shuffled(pool().filter(item => item.id !== q.id)).slice(0, count() - 1)].map(item => {
-          if (mode === 'colors') return { key:item.id,label:item.meaning,art:`<span class="english-swatch" style="background-color:${item.icon}"></span>`,hideLabel:Park.rememberedSound() };
+          if (mode === 'colors') return { key:item.id,label:item.meaning,art:`<span class="english-swatch" style="background-color:${item.icon}"></span>`,hideLabel:Park.speechEnabled() };
           if (mode === 'animals') return { key:item.id,label:item.meaning,art:`<span class="english-animal">${item.icon}</span>`,hideLabel:true };
           return { key:item.id,label:item.word, ...(mode === 'words' ? {listen:line(item)} : {}) };
         });
