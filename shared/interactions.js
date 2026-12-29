@@ -131,7 +131,7 @@ const Interaction = (() => {
   }
 
   // A grid is an actual set of neighboring cells. A move changes position only if accepted.
-  function grid(ctx, {cells,columns,start,accept,onMove,description,onFinish,onWrong,showTrail=false,preventRevisit=false,keyboard=false,wrongMessage='다음에 갈 곳을 살펴봐!'}) {
+  function grid(ctx, {cells,columns,start,accept,onMove,description,onFinish,onWrong,playerArt,showTrail=false,preventRevisit=false,keyboard=false,wrongMessage='다음에 갈 곳을 살펴봐!'}) {
     const {board,el,isPlaying,feedback,hero}=ctx;
     const map=el('div','interaction-grid');map.style.setProperty('--grid-columns',columns);
     let position=start, mistakes=0, finished=false;
@@ -147,7 +147,8 @@ const Interaction = (() => {
     const canMove=index=>adjacent(index)&&!cells[index].blocked&&(!preventRevisit||!visited.has(index));
     function draw(){
       buttons.forEach((b,i)=>{b.textContent=cells[i].text||'·';if(cells[i].art)b.innerHTML=cells[i].art;b.setAttribute('aria-label',cells[i].label||'길 '+(i+1));b.classList.toggle('current',i===position);b.classList.toggle('blocked',!!cells[i].blocked);b.classList.toggle('goal',!!cells[i].goal);b.classList.remove('hint');b.disabled=finished||!canMove(i);
-        if(i===position){const img=el('img','interaction-player');img.src=hero.image;img.alt=hero.name;b.append(img);}
+        if(i===position && playerArt) b.insertAdjacentHTML('beforeend',playerArt());
+        else if(i===position){const img=el('img','interaction-player');img.src=hero.image;img.alt=hero.name;b.append(img);}
         if(showTrail){b.classList.toggle('visited',visited.has(i));b.setAttribute('aria-current',i===position?'true':'false');b.setAttribute('aria-label',(cells[i].label||'길 '+(i+1))+(i===position?' · 현재 위치':visited.has(i)?' · 지나온 길':''));}
       });
       arrowButtons.forEach((b,i)=>{b.classList.remove('hint');b.disabled=finished||!canMove(position+directions[i][0]);});

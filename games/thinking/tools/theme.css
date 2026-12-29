@@ -1,0 +1,89 @@
+@import url('../../../shared/toy-board.css');
+body { --scene:url('../games/thinking/tools/linen.jpg'); --surround:#f0cb83; --portrait:10/18; --header:#ffe4ab; --title:#102863; --trim:#348880 }
+.shell #dots,.shell #choices,.shell .interaction-player {display:none}
+.shell #roundLabel {
+  position:absolute;top:2%;left:63.5%;width:15.5%;height:9%;display:grid;place-items:center;
+  font:4.3cqw Jua;color:#fff7ce;text-shadow:0 .24cqw #224811;white-space:nowrap;padding:0;background:none;border:0;
+}
+body.story-mode .shell .battle-question #listen {
+  top:13.5%;left:3%;width:94%;height:11%;display:flex;justify-content:center;align-items:center;gap:1.5cqw;
+  font:3.95cqw Jua;letter-spacing:-.02em;color:#102858;text-shadow:0 1px #fff9;white-space:nowrap;
+}
+.shell #listen::before {content:'';width:5cqw;height:5cqw;background:url('linen.jpg') 87.6% 4.7% / 1750% 1300%;border-radius:35%;flex-shrink:0}
+body.story-mode .shell #board {position:absolute;inset:26% 0 0;width:100%;height:74%;display:block}
+.shell #board .scene-card {
+  position:absolute;left:2.1%;top:2%;width:42.1%;height:73.5%;padding:0;margin:0;overflow:hidden;
+  border-radius:7%;max-width:none;box-shadow:inset 0 0 10px #583b18;background:#8bbede;border:none;
+}
+.patch {display:block;position:absolute;inset:6%;background-size:400% 400%;background-repeat:no-repeat;pointer-events:none}
+.sheet-0 {background-image:url('items.png')}
+.sheet-1 {background-image:url('items2.png')}
+.scene-card .patch {inset:-.65%}
+.situation.sheet-0 {background-image:url('before.jpg')}
+.situation.sheet-1 {background-image:url('before2.jpg')}
+.resolved.sheet-0 {background-image:url('after.jpg')}
+.resolved.sheet-1 {background-image:url('after2.jpg')}
+.resolved {animation:reveal .42s ease-out}
+@keyframes reveal {from {opacity:.1;transform:scale(.91)}}
+.shell #board .interaction-grid {
+  position:absolute;left:46.7%;width:52.1%;top:1.2%;height:93.5%;max-width:none;
+  grid-auto-rows:minmax(0,1fr);gap:.65cqw;
+}
+.shell .interaction-cell {
+  padding:0;min-width:0;min-height:0;overflow:hidden;isolation:isolate;
+  background:linear-gradient(145deg,#89d68bc9,#5ba778d9),url('linen.jpg') 99% 96% / 260% auto;
+  border:1px solid #7db177;border-radius:16%;
+  box-shadow:0 .38cqw .2cqw #59361265,inset 0 .25cqw .3cqw #ffffcaac,inset 0 -.35cqw .3cqw #29674366;
+}
+.shell .interaction-cell::before {
+  content:'';position:absolute;inset:4%;border:clamp(1px,.23cqw,3px) dashed #fff4b4;border-radius:14%;pointer-events:none;
+}
+.shell .interaction-cell.current {background-color:#d0f885;box-shadow:inset 0 0 0 .35cqw #167667,0 3px 4px #493b1955}
+.shell .interaction-cell.blocked {background:#adc3a5}
+.shell .interaction-cell:not(:disabled):active {transform:translateY(3px);filter:brightness(1.15)}
+.shell .interaction-cell.hint {outline:4px solid #ffca19;outline-offset:-4px}
+.shell .walker {inset:1%;z-index:1;animation:hop .24s ease-out}
+.shell .held {inset:43% 1% 1% 43%;z-index:2;filter:drop-shadow(0 0 3px #fff)}
+.shell .current.goal .item {inset:10% 65% 45% 0}
+@keyframes hop {from{transform:translateY(-12%)}}
+.shell .instruction {
+  position:absolute;bottom:25.5%;left:4%;width:38%;padding:.48em .1em;
+  background:#fff2ceee;color:#3a2d11;border-radius:1em;text-align:center;font:2.3cqw Jua;
+  box-shadow:0 2px 4px #25190042;pointer-events:none;
+}
+.shell .interaction-arrows {
+  position:absolute;left:1.4%;width:44%;height:18%;bottom:2%;display:grid;
+  grid-template-columns:repeat(4,1fr);gap:.7cqw;max-width:none;margin:0;padding:0;
+}
+.shell .interaction-arrows .small {
+  width:100%;height:100%;position:relative;border:0;background:none;color:transparent;
+  border-radius:24%;box-shadow:none;min-width:0;min-height:0;padding:0;
+}
+.shell .interaction-arrows .small:disabled {background:#fff0cf99;opacity:1}
+.shell .interaction-arrows .small:active {background:#ad57024a}
+body.story-mode .shell #next:not([hidden]) {left:23%;bottom:3%;font-size:3cqw;max-width:45%}
+body[data-phase=between] .interaction-arrows {visibility:hidden}
+@media (orientation:portrait){
+  body.story-mode .shell .battle-question #listen {
+    background:#acd7f4;border:2px dashed #fff;border-radius:4cqw;top:max(65px,14.5cqw);
+    height:13cqw;left:1%;width:98%;font-size:4.55cqw;white-space:normal;line-height:1.1;
+  }
+  .shell #roundLabel {top:24%;left:4%;background:#467431;border-radius:2em;width:22%;height:5%;font-size:6cqw}
+  body.story-mode .shell #board {inset:21% 0 0;width:100%;height:79%}
+  .shell #board .scene-card {width:31%;height:31cqw;top:0;left:34.5%}
+  .shell .instruction {left:68%;width:30%;bottom:auto;top:4%;font-size:4cqw;padding:.4em;word-break:keep-all}
+  .shell #board .interaction-grid {width:93%;height:93cqw;top:23%;left:3.5%;gap:1.4cqw}
+  .shell .interaction-arrows {width:74%;left:13%;bottom:1%;height:15cqw;background:url('linen.jpg') 1% 99.6%/220% auto;border-radius:3cqw}
+  .shell .interaction-arrows .small {min-height:44px}
+  body.story-mode .shell #next:not([hidden]) {left:50%;bottom:1%;max-width:90%;font-size:5.5cqw}
+}
+.first-result {animation:fade-away 1.25s forwards;opacity:0}
+@keyframes fade-away {0%,65%{opacity:1}100%{opacity:0}}
+
+.shell #board .up-next {position:absolute;left:34%;top:4%;width:9%;aspect-ratio:1;border:.35cqw solid #fff2cd;box-shadow:0 .25cqw .5cqw #64392144;border-radius:20%;z-index:2;pointer-events:none}
+.up-next .patch {inset:0;border-radius:18%}
+.up-next::after {content:"2";position:absolute;left:-10%;top:-10%;background:#226c6a;color:white;font:bold 1.6cqw/1.5 sans-serif;width:1.5em;text-align:center;border-radius:50%}
+@media (orientation:portrait){
+  .shell #board .up-next {left:10%;top:11%;width:13%}
+  .up-next::after {font-size:2.8cqw}
+}

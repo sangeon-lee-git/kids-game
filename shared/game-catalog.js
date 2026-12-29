@@ -71,6 +71,7 @@ const GameCatalog = {
       "art": "<span class=\"big-symbol\">★＋</span><i>✦</i>",
       "engine": "battle",
       "reward": "spaceship",
+      "stylesheet": "theme.css",
       "interaction": "count-choice"
     },
     {
@@ -98,6 +99,7 @@ const GameCatalog = {
     },
     {
       "id": "tools",
+      "stylesheet": "theme.css",
       "area": "thinking",
       "name": "척척 도구 대전",
       "description": "알맞은 도구를 골라 회전목마를 고쳐요.",
@@ -116,6 +118,7 @@ const GameCatalog = {
       "art": "<span class=\"big-symbol\">🧩</span><i>✧</i>",
       "engine": "battle",
       "reward": "puzzle",
+      "stylesheet": "theme.css",
       "interaction": "ordered-choice"
     },
     {

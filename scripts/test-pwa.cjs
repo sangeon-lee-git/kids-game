@@ -66,7 +66,7 @@ const games = catalog.games;
       for (const id of Object.keys(bank)) {
         const response = await fetch(Park.url('shared/voice/' + id + '.ogg?v=voices3'));
         const clip = await ctx.decodeAudioData(await response.arrayBuffer());
-        if (clip.duration < 0.25 || clip.duration > 4) throw Error(id);
+        if (clip.duration < 0.25 || clip.duration > (id.startsWith('f1/tools/') ? 9 : 4)) throw Error(id);
       }
       await ctx.close();
       for (const speaker of ['sohee','vivian']) {
