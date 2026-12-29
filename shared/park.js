@@ -169,20 +169,49 @@ const Park = (() => {
     }
     play(0);
   }
-  function tone(notes = [523, 784]) {
+  // A short filtered noise burst gives paper, leaves and wind their texture.
+  function rustle(ctx, motif, correct) {
+    const duration = correct ? 0.23 : 0.13;
+    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * duration), ctx.sampleRate);
+    const samples = buffer.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    const start = ctx.currentTime;
+    const hz = { page: 2600, flight: 780, petal: 3600, shell: 4200 }[motif];
+    filter.frequency.setValueAtTime(hz, start);
+    filter.frequency.exponentialRampToValueAtTime(motif === 'flight' ? 1950 : hz / 3, start + duration);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(0.095, start + (motif === 'flight' ? 0.08 : 0.012));
+    gain.gain.linearRampToValueAtTime(0, start + duration);
+    source.connect(filter).connect(gain).connect(ctx.destination);
+    source.start();
+    source.onended = () => { source.disconnect(); filter.disconnect(); gain.disconnect(); };
+  }
+  function tone(notes = [523, 784], {type = "sine", effect, correct} = {}) {
     if (!rememberedSound()) return;
     try {
       context ||= new (window.AudioContext || window.webkitAudioContext)();
       if (context.state === 'suspended') context.resume().catch(() => {});
+      if (effect === 'page' || effect === 'flight' || effect === 'shell' || (effect === 'petal' && !correct))
+        rustle(context, effect, correct);
       notes.forEach((note, i) => {
         const osc = context.createOscillator(),
           gain = context.createGain();
         const t = context.currentTime + i * 0.095;
-        osc.type = 'sine';
-        osc.frequency.value = note;
+        osc.type = type;
+        osc.frequency.setValueAtTime(note, t);
+        if (effect) {
+          const slide = ['steam','rainbow','paw','flight','merge'].includes(effect);
+          const end = slide && correct ? 1.32 : correct ? 0.98 : 0.76;
+          osc.frequency.exponentialRampToValueAtTime(note * end, t + 0.095);
+        }
         gain.gain.setValueAtTime(0.001, t);
-        gain.gain.exponentialRampToValueAtTime(0.1, t + 0.014);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.23);
+        gain.gain.exponentialRampToValueAtTime(effect ? 0.055 : 0.1, t + (effect ? 0.006 : 0.014));
+        gain.gain.exponentialRampToValueAtTime(0.001, t + (effect && !['steam','star','spark'].includes(effect) ? 0.115 : 0.23));
         osc.connect(gain);
         gain.connect(context.destination);
         osc.start(t);

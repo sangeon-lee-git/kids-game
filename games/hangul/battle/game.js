@@ -139,6 +139,7 @@ function combat(kind) {
     while (sounded < times.length && t >= times[sounded]) {
       sounded++;
       if (!quiet || sounded === times.length) impactSound(kind);
+      if (sounded === times.length) AnswerEffects.show(!guard);
       if (!guard && sounded === times.length) {
         updateMeter();
         if (!quiet) arena.dataset.impact = kind;

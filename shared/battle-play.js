@@ -69,7 +69,7 @@
   }
   function combat(guard) {
     clearEffects();
-    if (story) { Park.tone(guard ? [392, 294] : [523, 659, 784]); return; }
+    if (story) return;
     const heroBox = at('hero'), rivalBox = at('rival');
     const heroMiddle = heroBox.offsetTop + heroBox.offsetHeight / 2;
     const rivalMiddle = rivalBox.offsetTop + rivalBox.offsetHeight / 2;
@@ -109,7 +109,6 @@
       at('impactText').textContent = final ? '콰앙!' : '팡!';
       at('slash').classList.add('active');
     }
-    Park.tone(guard ? [392, 294] : final ? [392, 523, 659, 1046] : [523, 659, 784]);
   }
   function meter() {
     at('rivalFill').style.width = (5 - completed) * 20 + '%';
@@ -133,6 +132,7 @@
     setPhase('defending');
     lockChoices(true);
     combat(true);
+    AnswerEffects.show(false);
     at('feedback').textContent = story ? (mistakes >= 2 ? '반짝이는 테두리를 살펴봐!' : '괜찮아, 다시 골라 봐.') : mistakes >= 2 ? '반짝 방패! 테두리가 반짝이는 답을 살펴봐.' : '반짝 방패! 괜찮아, 다시 골라 봐.';
     Park.narrate([['retry', '천천히 다시 해 보자.'], ...(activeVoice?.[2] === 'english' ? [activeVoice] : [])]);
     if (mistakes >= 2) {
@@ -144,7 +144,7 @@
       if (!settings.open && focusTarget?.isConnected) focusTarget.focus({ preventScroll: true });
     }, gentle() ? 320 : 920);
   }
-  function win() {
+  function win(option, cards) {
     if (phase !== 'playing') return;
     setPhase('attacking');
     completed++;
@@ -161,8 +161,10 @@
       at('next').textContent = completed === 5 ? story.theme.resultButton : '다음 문제 →';
       at('next').hidden = false;
       at('next').focus({ preventScroll: true });
+      AnswerEffects.show(true, cards);
       return;
     }
+    AnswerEffects.show(true, cards);
     at('feedback').textContent = '★ 맞았어! 구름 에너지가 한 칸 줄었어.';
     Park.narrate([['right', '맞았어! 별 하나를 모았어.']]);
     later(() => {
@@ -202,6 +204,7 @@
         if (option.key !== correctKey) { wrong(); return; }
         button.classList.add('correct');
         onCorrect(option);
+        if (phase === 'playing') AnswerEffects.show(true);
       };
       at('choices').append(button);
     }
@@ -236,13 +239,13 @@
     question(q.prompt, q.voice, q.voiceGroup, q.voiceText);
     if (q.learningText) activeVoice.push(q.learningText);
     activity.show(q, { board: at('board'), el, choices, win, question, feedback: at('feedback'), round, deck, hero,
-      complete: matched => {
+      complete: (matched, cards) => {
         if (phase !== 'playing' || settings.open) return;
         const index = deck.findIndex(item => item.id === matched.id);
         if (index < round) return;
         [deck[round], deck[index]] = [deck[index], deck[round]];
         activeVoice = [matched.voice, matched.voiceText || matched.prompt, matched.voiceGroup || 'battle'];
-        win();
+        win(null, cards);
       },
       picture: (markup, label, className = 'picture-card') => {
         const card = el('div', className);

@@ -19,8 +19,8 @@ function buildGames({ root = ROOT, check = false } = {}) {
   for (const game of catalog.games) {
     const engine = engines[game.engine];
     const template = fs.readFileSync(path.join(root, 'templates/games', game.engine + '.html'), 'utf8');
-    const css = [...engine.css, 'countdown', 'home-nav'];
-    const scripts = ['voice/sohee/lines', 'characters/catalog', 'game-catalog', 'park', 'activity-validation', 'home-nav', 'countdown', ...engine.scripts];
+    const css = [...engine.css, 'countdown', 'home-nav', 'answer-effects'];
+    const scripts = ['voice/sohee/lines', 'characters/catalog', 'game-catalog', 'park', 'answer-effects', 'activity-validation', 'home-nav', 'countdown', ...engine.scripts];
     if (game.reward) { css.push('story-rewards'); scripts.push('story-rewards-data', 'story-scenes', 'story-rewards'); }
     if (game.engine === 'battle' && game.interaction !== 'choice') { css.push('interactions'); scripts.push('interactions'); }
     if (game.area === 'english') { css.push('english-play'); scripts.push('english-activity'); }

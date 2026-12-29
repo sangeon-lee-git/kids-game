@@ -1,8 +1,10 @@
 # 작업 진행 기록
 
-## 이어서 할 일 · 2026-12-29
+## 작업 현황 · 2026-12-29
 
-- codex/game-feedback에서 확정된 음성 정책 6cd17d5를 포함하고 [게임별 연출 검토안](HANDOFF.md)을 20개 기획서에 기록했다. 기획 검토 후 연출 구현, 검증, 통합 PR과 main 병합, Pages 배포 확인 순서로 진행한다.
+- codex/game-feedback에서 확정된 음성 정책 6cd17d5를 포함하고 [게임별 연출 검토안](HANDOFF.md)을 20개 기획서에 기록했다. 검토 승인 후 공통 연출과 게임별 효과음을 구현했다. 두 캐릭터 40회 완주, 20개 음성 정책 검사, 85개 PWA 검사와 오프라인 완주 통과. 최종 오프라인 버전 232fd6c14adb9ad7. [PR 및 병합 상태](https://github.com/sangeon-lee-git/kids-game/pulls?q=is%3Apr+head%3Acodex%2Fgame-feedback) · [Pages 배포 이력](https://github.com/sangeon-lee-git/kids-game/actions/workflows/pages/pages-build-deployment)
+
+### 이전 단계 · 음성 정책 확정 전
 
 - 전체 20개 게임 [공통 음성 정책](HANDOFF.md) 적용. codex/learning-voice-policy에서 로컬 검토 중. 기본 학습 음성만, 전체 음성, 효과음만, 전체 무음. 한글 단독 발음은 기기 한국어 음성을 사용하므로 태블릿에서 청취 확인이 남았다.
 - 20개 게임 시작 음성 호출과 설정 전환 검사, 영어 게임 검사, 콘텐츠 및 정적 검사, PWA 목록 검증 통과. 오프라인 버전 4411cc53c5dc5a2a. PR 및 배포 전.

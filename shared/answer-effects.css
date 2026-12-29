@@ -1,0 +1,36 @@
+.answer-effects {
+  position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:90;
+  --ink:#157458; --light:#a6f3ba;
+}
+.answer-effects[data-result=retry] { --ink:#9c510e; --light:#ffda85 }
+.answer-frame {
+  position:absolute; box-sizing:border-box; border-radius:16px;
+  outline:3px solid var(--ink); outline-offset:-2px;
+  box-shadow:inset 0 0 0 5px #fff9,0 0 12px 3px var(--light);
+}
+[data-result=retry] .answer-frame { outline-style:dashed }
+.answer-frame b {
+  position:absolute; top:-5px; right:-4px; z-index:1; display:grid; place-items:center;
+  width:clamp(23px,3.4vmin,34px); aspect-ratio:1; border-radius:50%;
+  background:var(--ink); color:white; border:2px solid #fff; font:bold clamp(17px,2.6vmin,26px)/1 system-ui;
+}
+.answer-frame i {
+  position:absolute; top:22%; font:800 clamp(17px,3vmin,28px)/1 system-ui;
+  color:#ffce38; text-shadow:0 1px 2px #813f09,0 0 4px white;
+  animation:answer-rise .66s ease-out both;
+}
+[data-motif=petal] .answer-frame i {color:#ff90b9}
+[data-motif=steam] .answer-frame i {color:white}
+[data-motif=pixel] .answer-frame {border-radius:0;outline-width:5px}
+[data-motif=pixel][data-result=retry] .answer-frame b {clip-path:polygon(50% 0,100% 20%,90% 75%,50% 100%,10% 75%,0 20%);border-radius:0}
+[data-motif=underline][data-result=correct] .answer-frame {border-bottom:5px solid var(--ink)}
+[data-motif=rainbow][data-result=correct] .answer-frame {border-radius:50%;box-shadow:0 0 0 3px #62a4f1,0 0 0 6px #72cb82,0 0 0 9px #ffd965,0 0 0 12px #ed8074}
+[data-motif=page][data-result=retry] .answer-frame::after {
+  content:'➜'; display:grid; place-items:center; height:100%; color:var(--ink); font-size:clamp(18px,4vmin,34px);
+}
+[data-motif=flight] .answer-frame i {color:#267cca;animation-name:answer-flight}
+[data-motif=merge] .answer-frame i {animation-direction:reverse}
+.answer-effects:not(.still) .answer-frame {animation:answer-ring .7s ease-out both}
+@keyframes answer-ring {0%{opacity:.4;transform:scale(.96)}25%{opacity:1;transform:scale(1.025)}80%{opacity:1}100%{opacity:0}}
+@keyframes answer-rise {from{transform:translate(-50%,0) scale(.4)}to{transform:translate(calc(-50% + var(--spread)),-48px) scale(1.12);opacity:0}}
+@keyframes answer-flight {from{transform:translate(-65px,20px) rotate(-15deg)}to{transform:translate(50px,-35px) rotate(-30deg)}}

@@ -94,11 +94,11 @@ function flipMemory(i) {
     memoryPairs++;
     hangulStory.update(memoryPairs);
     storySpeech(memoryPairs);
-    uiTone('pair');
+    const pair = memorySelected;
     memorySelected = [];
     $('memoryStatus').textContent = a.s + '와 ' + a.word + '! 짝꿍을 찾았어요!';
-    sfx('block');
     renderMemory();
+    AnswerEffects.show(true, pair.map(n => $('memoryGrid').children[n]));
     if (memoryPairs === memoryCards.length / 2) {
       memoryLock = true;
       renderMemory();
@@ -122,6 +122,7 @@ function flipMemory(i) {
   memoryLock = true;
   $('memoryStatus').textContent = '괜찮아! 어디 있었는지 기억하고 다시 찾아요.';
   renderMemory();
+  AnswerEffects.show(false, memorySelected.map(n => $('memoryGrid').children[n]));
   memoryTimer = setTimeout(() => {
     memorySelected.forEach((n) => (memoryCards[n].open = false));
     memorySelected = [];
