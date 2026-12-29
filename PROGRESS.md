@@ -1,6 +1,16 @@
 # 작업 진행 기록
 
-## 이어서 할 일 · 2026-12-28
+## 작업 현황 · 2026-12-29
+
+- codex/game-feedback에서 확정된 음성 정책 6cd17d5를 포함하고 [게임별 연출 검토안](HANDOFF.md)을 20개 기획서에 기록했다. 검토 승인 후 공통 연출과 게임별 효과음을 구현했다. 두 캐릭터 40회 완주, 20개 음성 정책 검사, 85개 PWA 검사와 오프라인 완주 통과. [PR #28](https://github.com/sangeon-lee-git/kids-game/pull/28)을 열고 태블릿 1024×768, 휴대폰 390×844, PC 1366×900에서 정오답 표시를 확인했다. 숲속 별빛 대전 가장자리, 이야기 순서 화살표, 동물 친구 중복 체크, 동물 탐정 표시 위치를 보정했다. 오프라인 버전 ef7b3509989de898. [main 병합 확인](https://github.com/sangeon-lee-git/kids-game/pull/28) · [Pages 배포 확인](https://github.com/sangeon-lee-git/kids-game/deployments)
+
+### 이전 단계 · 음성 정책 확정 전
+
+- 전체 20개 게임 [공통 음성 정책](HANDOFF.md) 적용. codex/learning-voice-policy에서 로컬 검토 중. 기본 학습 음성만, 전체 음성, 효과음만, 전체 무음. 한글 단독 발음은 기기 한국어 음성을 사용하므로 태블릿에서 청취 확인이 남았다.
+- 20개 게임 시작 음성 호출과 설정 전환 검사, 영어 게임 검사, 콘텐츠 및 정적 검사, PWA 목록 검증 통과. 오프라인 버전 4411cc53c5dc5a2a. PR 및 배포 전.
+- 이야기 순서 대전 집 버튼 수정은 별도 codex/story-home-size 브랜치에 보존했다.
+
+## 이전 기록 · 2026-12-28
 
 그림책 5개와 픽셀 1개를 배포했다. [영어 동물 친구 · 클레이 동물원](games/english/animal-listen/DESIGN.md)은 배포 승인을 받았다.
 

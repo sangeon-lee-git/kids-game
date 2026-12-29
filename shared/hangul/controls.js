@@ -52,10 +52,13 @@ function uiTone(kind) {
 function stopVoice() {
   Park.hush();
 }
-function say(text, selectedMode = Park.voiceChoice()) {
+function hangulLine(text) {
+  const term = /^(.*)\. (?:같은 글자|첫 글자)를 찾아 줘\.$/.exec(text)?.[1];
+  return [clips[text].slice(0, -4), text, 'hangul', term];
+}
+function say(text, selectedMode = Park.voiceChoice(), manual = false) {
   if (!sound || !Object.hasOwn(clips, text)) return;
-  const key = clips[text].slice(0, -4);
-  Park.narrate([[key, text, 'hangul']], { voice: selectedMode });
+  Park.narrate([hangulLine(text)], { voice: selectedMode, manual });
 }
 function lockScene() {
   document.querySelector('main').inert =
@@ -135,6 +138,7 @@ function startHangul() {
     });
   $('settings').onclick = () => {
     stopVoice();
+    Park.openAudioSettings($('voiceSelect'));
     $('voiceSelect').value = Park.voiceChoice();
     $('countSelect').value = String(optionCount);
     if (isBattle) {
@@ -147,11 +151,12 @@ function startHangul() {
   };
   $('parentClose').onclick = closeSettings;
   $('voicePreview').onclick = () => {
-    if (sound)
-      say('토리와 함께 한글 마법을 시작해 볼까요?', $('voiceSelect').value);
-    else $('voicePreview').textContent = '상단에서 소리를 먼저 켜 주세요';
+    const text = '토리와 함께 한글 마법을 시작해 볼까요?';
+    Park.narrate([hangulLine(text)], { voice: $('voiceSelect').value, preview: true });
   };
   $('apply').onclick = () => {
+    Park.saveAudioSettings();
+    syncSound();
     Park.write('voice', $('voiceSelect').value);
     optionCount = Number($('countSelect').value);
     round = 1;

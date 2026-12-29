@@ -52,7 +52,7 @@ const Interaction = (() => {
       if (kind==='shadow') {button.innerHTML=BattleArt.icon(q.id,card.side===1);return;}
       if (kind==='letters') {button.textContent=base.letterDifficulty?.()==='challenge'&&card.side===1?q.word.toLowerCase():q.word;return;}
       if (card.side===0) {
-        const listening = Park.rememberedSound() && !preview && !matched.has(q.id);
+        const listening = Park.speechEnabled() && !preview && !matched.has(q.id);
         button.classList.toggle('audio-only', listening);
         if (listening) button.textContent = '🔊';
         else {
@@ -88,8 +88,10 @@ const Interaction = (() => {
             if(selected.length<2)return;
             const a=cards[selected[0]], other=cards[selected[1]];
             if(a.q.id===other.q.id&&a.side!==other.side){
-              matched.add(a.q.id); selected=[];redraw(); complete(a.q);
+              const pair = selected.map(i => buttons[i]);
+              matched.add(a.q.id); selected=[];redraw(); complete(a.q, pair);
             } else {
+              AnswerEffects.show(false, selected.map(i => buttons[i]));
               locked=true;feedback.textContent='괜찮아! 두 카드를 살펴보고 다시 찾아 봐.';retryButton.hidden=false;
             }
           };
@@ -100,7 +102,7 @@ const Interaction = (() => {
             const card=cards[i],b=buttons[i],done=matched.has(card.q.id),opened=done||preview||selected.includes(i);
             b.classList.toggle('open',opened);b.classList.toggle('matched',done);
             b.disabled=done||locked;
-            const name=kind==='animals'&&card.side===0&&Park.rememberedSound()&&!preview&&!done?'영어 음성':card.q.label;
+            const name=kind==='animals'&&card.side===0&&Park.speechEnabled()&&!preview&&!done?'영어 음성':card.q.label;
             b.setAttribute('aria-label',opened?name+(done?' 짝 찾음':' 카드'):(i+1)+'번째 카드 · 뒤집기');
             paintCard(b,card,opened);
           }
@@ -154,8 +156,8 @@ const Interaction = (() => {
     function move(index){
       if(finished||!isPlaying()||!canMove(index))return;
       const result=accept(index,position);
-      if(!result){mistakes++;feedback.textContent=wrongMessage;onWrong?.(mistakes);if(mistakes>=2){buttons.forEach((b,i)=>{if(canMove(i)&&description(i,position))b.classList.add('hint');});if(showTrail)arrowButtons.forEach((b,i)=>{const target=position+directions[i][0];if(!b.disabled&&description(target,position))b.classList.add('hint');});}return;}
-      position=index;visited.add(index);mistakes=0;const done=onMove(index);finished=done===true;draw();if(finished)onFinish();
+      if(!result){AnswerEffects.show(false);mistakes++;feedback.textContent=wrongMessage;onWrong?.(mistakes);if(mistakes>=2){buttons.forEach((b,i)=>{if(canMove(i)&&description(i,position))b.classList.add('hint');});if(showTrail)arrowButtons.forEach((b,i)=>{const target=position+directions[i][0];if(!b.disabled&&description(target,position))b.classList.add('hint');});}return;}
+      position=index;visited.add(index);mistakes=0;const done=onMove(index);finished=done===true;draw();if(finished)onFinish();else if(showTrail)AnswerEffects.show(true);
     }
     map.append(...buttons);arrows.append(...arrowButtons);board.append(map,arrows);draw();
     const keydown = event => {

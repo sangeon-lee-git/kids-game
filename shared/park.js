@@ -33,6 +33,43 @@ const Park = (() => {
   const heroId = new URLSearchParams(location.search).get('hero');
   const hero = Object.hasOwn(characters, heroId) ? heroId : 'jeongwon';
   const rememberedSound = () => read('sound') !== 'off';
+  const audioMode = () => !rememberedSound() ? 'mute'
+    : ['effects', 'full'].includes(read('audioMode')) ? read('audioMode') : 'learning';
+  const speechEnabled = () => ['learning', 'full'].includes(audioMode());
+
+  function openAudioSettings(voice) {
+    let select = document.getElementById('audioMode');
+    if (!select) {
+      const label = document.createElement('label');
+      label.innerHTML = '소리 방식<select id="audioMode"><option value="learning">학습 음성만</option><option value="full">전체 음성</option><option value="effects">효과음만</option><option value="mute">전체 무음</option></select>';
+      (voice.labels[0] || voice).before(label);
+      select = label.querySelector('select');
+    }
+    select.value = audioMode();
+    const preview = document.getElementById('voicePreview') || document.getElementById('voiceListen');
+    function refreshPreview() {
+      hush();
+      preview.disabled = voice.disabled = ['effects', 'mute'].includes(select.value);
+    }
+    select.onchange = refreshPreview;
+    refreshPreview();
+  }
+  function saveAudioSettings() {
+    const mode = document.getElementById('audioMode').value;
+    stopAudio();
+    if (mode !== 'mute') write('audioMode', mode);
+    write('sound', mode === 'mute' ? 'off' : 'on');
+    window.dispatchEvent(new Event('park:audio'));
+  }
+  // Keep recorded narration intact in full mode. Mixed Korean clips
+  // have no standalone pronunciation, so read only the learning text.
+  function learningLines(lines) {
+    return lines.flatMap(line => {
+      const [key, , group = 'park', term] = line;
+      if (group === 'english' || (group === 'park' && /^count-\d+$/.test(key))) return [line];
+      return term ? [['term', term, 'learning']] : [];
+    });
+  }
   let clip,
     generation = 0,
     context;
@@ -59,9 +96,13 @@ const Park = (() => {
       context = undefined;
     }
   }
-  function narrate(lines, { voice = voiceChoice(), preview = false } = {}) {
+  function narrate(lines, { voice = voiceChoice(), preview = false, manual = false } = {}) {
+    if (!preview) {
+      if (!speechEnabled()) return;
+      if (!manual && audioMode() === 'learning') lines = learningLines(lines);
+      if (!lines.length) return;
+    }
     hush();
-    if (!preview && !rememberedSound()) return;
     const token = generation;
     function play(i) {
       if (i >= lines.length || token !== generation) return;
@@ -128,20 +169,49 @@ const Park = (() => {
     }
     play(0);
   }
-  function tone(notes = [523, 784]) {
+  // A short filtered noise burst gives paper, leaves and wind their texture.
+  function rustle(ctx, motif, correct) {
+    const duration = correct ? 0.23 : 0.13;
+    const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * duration), ctx.sampleRate);
+    const samples = buffer.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    const start = ctx.currentTime;
+    const hz = { page: 2600, flight: 780, petal: 3600, shell: 4200 }[motif];
+    filter.frequency.setValueAtTime(hz, start);
+    filter.frequency.exponentialRampToValueAtTime(motif === 'flight' ? 1950 : hz / 3, start + duration);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(0.095, start + (motif === 'flight' ? 0.08 : 0.012));
+    gain.gain.linearRampToValueAtTime(0, start + duration);
+    source.connect(filter).connect(gain).connect(ctx.destination);
+    source.start();
+    source.onended = () => { source.disconnect(); filter.disconnect(); gain.disconnect(); };
+  }
+  function tone(notes = [523, 784], {type = "sine", effect, correct} = {}) {
     if (!rememberedSound()) return;
     try {
       context ||= new (window.AudioContext || window.webkitAudioContext)();
       if (context.state === 'suspended') context.resume().catch(() => {});
+      if (effect === 'page' || effect === 'flight' || effect === 'shell' || (effect === 'petal' && !correct))
+        rustle(context, effect, correct);
       notes.forEach((note, i) => {
         const osc = context.createOscillator(),
           gain = context.createGain();
         const t = context.currentTime + i * 0.095;
-        osc.type = 'sine';
-        osc.frequency.value = note;
+        osc.type = type;
+        osc.frequency.setValueAtTime(note, t);
+        if (effect) {
+          const slide = ['steam','rainbow','paw','flight','merge'].includes(effect);
+          const end = slide && correct ? 1.32 : correct ? 0.98 : 0.76;
+          osc.frequency.exponentialRampToValueAtTime(note * end, t + 0.095);
+        }
         gain.gain.setValueAtTime(0.001, t);
-        gain.gain.exponentialRampToValueAtTime(0.1, t + 0.014);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.23);
+        gain.gain.exponentialRampToValueAtTime(effect ? 0.055 : 0.1, t + (effect ? 0.006 : 0.014));
+        gain.gain.exponentialRampToValueAtTime(0.001, t + (effect && !['steam','star','spark'].includes(effect) ? 0.115 : 0.23));
         osc.connect(gain);
         gain.connect(context.destination);
         osc.start(t);
@@ -162,13 +232,14 @@ const Park = (() => {
     button.onclick = () => {
       const enabled = !rememberedSound();
       write('sound', enabled ? 'on' : 'off');
-      hush();
+      stopAudio();
       paint();
       if (enabled) {
         tone();
         onEnable?.();
       }
     };
+    window.addEventListener('park:audio', paint);
     window.addEventListener('pageshow', paint);
   }
   window.addEventListener('pagehide', stopAudio);
@@ -183,7 +254,7 @@ const Park = (() => {
     gameUrl,
     homeUrl,
     hero,
-    rememberedSound,
+    rememberedSound, speechEnabled, audioMode, openAudioSettings, saveAudioSettings,
     narrate,
     voiceChoice,
     hush,

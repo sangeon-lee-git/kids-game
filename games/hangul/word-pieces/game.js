@@ -5,7 +5,7 @@ const activity = {
     ['nabi', '나비', 'butterfly', '토'], ['sagwa', '사과', 'apple', '나'],
     ['podo', '포도', 'grape', '사'], ['hama', '하마', 'hippo', '도'],
     ['tokki', '토끼', 'rabbit', '비'], ['moja', '모자', 'cap', '하'],
-  ].map(([id, label, art, extra]) => ({ id, label, art, extra, answer: [...label],
+  ].map(([id, label, art, extra]) => ({ id, label, art, extra, learningText: label, answer: [...label],
     prompt: label + ', 두 글자를 순서대로 놓아 봐!', voice: 'word-' + id }))),
   show(q, { board, el, choices, picture, feedback, win }) {
     board.append(picture(BattleArt.icon(q.art), q.label));

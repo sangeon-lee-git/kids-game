@@ -62,11 +62,11 @@ const activity = {
     choices(directions, route[1] - route[0], () => {
       step++;
       paint();
-      Park.tone([523 + step * 50]);
       if (step === route.length - 1) {
         success();
         return;
       }
+      AnswerEffects.show(true);
       optionalHint(route[step + 1] - route[step]);
       feedback.textContent = '한 칸 왔어! 다음 발판으로 가자.';
     });

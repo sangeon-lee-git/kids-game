@@ -36,7 +36,7 @@ function promptVoice() {
   Park.narrate(audioLines);
 }
 Park.soundButton(at('sound'), promptVoice);
-at('listen').onclick = promptVoice;
+at('listen').onclick = () => Park.narrate(audioLines, { manual: true });
 function progress(detail) {
   at('progress').replaceChildren();
   if (story) {
@@ -58,6 +58,7 @@ function progress(detail) {
 function wrong() {
   if (locked) return;
   mistakes++;
+  AnswerEffects.show(false);
   at('feedback').textContent =
     mistakes >= 2 ? '반짝이는 테두리를 살펴봐!' : '괜찮아, 다시 해 보자!';
   Park.narrate([['retry', '괜찮아. 다시 해 보자.']]);
@@ -77,13 +78,13 @@ function success(detail) {
     .querySelectorAll('button')
     .forEach((b) => (b.disabled = true));
   progress(detail);
-  Park.tone([523, 659, 784]);
   Park.narrate(story ? [story.voice(round + 1)] : [['right', '맞았어! 별 하나를 모았어.']]);
   at('feedback').textContent = story ? story.theme.lines[round + 1] : '★ 맞았어! 별 하나를 모았어.';
   at('next').textContent =
     round === deck.length - 1 ? (story ? story.theme.resultButton : '별 모아 보기') : '다음 놀이 ▶';
   at('next').hidden = false;
   at('next').focus({ preventScroll: true });
+  AnswerEffects.show(true);
 }
 function choices(options, correctKey, onPick) {
   ActivityValidation.choices(options, correctKey);

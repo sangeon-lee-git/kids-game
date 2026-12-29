@@ -139,6 +139,7 @@ function combat(kind) {
     while (sounded < times.length && t >= times[sounded]) {
       sounded++;
       if (!quiet || sounded === times.length) impactSound(kind);
+      if (sounded === times.length) AnswerEffects.show(!guard);
       if (!guard && sounded === times.length) {
         updateMeter();
         if (!quiet) arena.dataset.impact = kind;
@@ -354,10 +355,10 @@ function begin() {
   $('again').textContent = '다음 모험으로!';
   render();
   $('listen').focus();
-  if (sound) Park.narrate([hangulStory.voice(0), [clips[prompt()].slice(0, -4), prompt(), 'hangul']]);
+  if (sound) Park.narrate([hangulStory.voice(0), hangulLine(prompt())]);
 }
 $('listen').onclick = () => {
-  if (deck.length) say(prompt());
+  if (deck.length) say(prompt(), Park.voiceChoice(), true);
 };
 startHangul();
 $('sound').addEventListener('click', stopImpact);

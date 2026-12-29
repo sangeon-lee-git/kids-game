@@ -11,6 +11,7 @@
     "serve": "node scripts/serve.cjs",
     "precache": "node scripts/build-precache.cjs",
     "check": "node scripts/build-games.cjs --check && node scripts/check-site.cjs && node scripts/build-precache.cjs --check",
+    "test:feedback": "node scripts/test-audio-policy.cjs && node scripts/test-answer-effects.cjs",
     "test:smoke": "node scripts/test-smoke.cjs",
     "test:authoring": "node scripts/test-authoring.cjs",
     "test:games": "node scripts/test-games.cjs",
