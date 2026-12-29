@@ -41,7 +41,7 @@ const Park = (() => {
     let select = document.getElementById('audioMode');
     if (!select) {
       const label = document.createElement('label');
-      label.innerHTML = '소리 방식<select id="audioMode"><option value="learning">학습 음성만</option><option value="full">전체 음성</option><option value="effects">효과음만</option><option value="mute">전체 무음</option></select>';
+      label.innerHTML = '소리 방식<select id="audioMode"><option value="learning">학습 음성만 · F1</option><option value="full">전체 음성</option><option value="effects">효과음만</option><option value="mute">전체 무음</option></select>';
       (voice.labels[0] || voice).before(label);
       select = label.querySelector('select');
     }
@@ -49,7 +49,10 @@ const Park = (() => {
     const preview = document.getElementById('voicePreview') || document.getElementById('voiceListen');
     function refreshPreview() {
       hush();
-      preview.disabled = voice.disabled = ['effects', 'mute'].includes(select.value);
+      preview.disabled = ['effects', 'mute'].includes(select.value);
+      voice.disabled = select.value !== 'full';
+      voice.hidden = select.value === 'learning';
+      for (const label of voice.labels) label.hidden = voice.hidden;
     }
     select.onchange = refreshPreview;
     refreshPreview();
@@ -61,13 +64,15 @@ const Park = (() => {
     write('sound', mode === 'mute' ? 'off' : 'on');
     window.dispatchEvent(new Event('park:audio'));
   }
-  // Keep recorded narration intact in full mode. Mixed Korean clips
-  // have no standalone pronunciation, so read only the learning text.
+  // The F1 bank contains isolated words, not directions or story narration.
   function learningLines(lines) {
     return lines.flatMap(line => {
       const [key, , group = 'park', term] = line;
       if (group === 'english' || (group === 'park' && /^count-\d+$/.test(key))) return [line];
-      return term ? [['term', term, 'learning']] : [];
+      if (!term) return [];
+      return term.split('. ').map(word => [
+        Array.from(word, c => c.codePointAt(0)).join('-'), word, 'hangul'
+      ]);
     });
   }
   let clip,
@@ -97,9 +102,19 @@ const Park = (() => {
     }
   }
   function narrate(lines, { voice = voiceChoice(), preview = false, manual = false } = {}) {
+    if (preview && document.getElementById('audioMode')?.value === 'learning') {
+      voice = 'f1';
+      lines = [['44032', '가', 'hangul'], ['44032-48169', '가방', 'hangul']];
+    }
     if (!preview) {
       if (!speechEnabled()) return;
-      if (!manual && audioMode() === 'learning') lines = learningLines(lines);
+      if (audioMode() === 'learning') {
+        const terms = learningLines(lines);
+        if (terms.length || !manual) {
+          lines = terms;
+          voice = 'f1';
+        }
+      }
       if (!lines.length) return;
     }
     hush();
@@ -150,12 +165,18 @@ const Park = (() => {
           failed = true;
           fallback();
         };
-        audio.onended = () => play(i + 1);
+        audio.onended = () => {
+          if (voice === 'f1' && group === 'hangul' && i + 1 < lines.length)
+            setTimeout(() => play(i + 1), 360);
+          else play(i + 1);
+        };
         audio.onerror = onFailure;
         audio.play().catch(onFailure);
       }
       const hasRecording = Object.hasOwn(SoheeLines, path);
-      if (voice === 'device') {
+      if (voice === 'f1') {
+        recording('f1', () => device());
+      } else if (voice === 'device') {
         if (!navigator.onLine && hasRecording) {
           recording('sohee', () => device());
           return;

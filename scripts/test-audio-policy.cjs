@@ -16,6 +16,9 @@ const { ready } = require('./lib/browser-games.cjs');
     await page.addInitScript(() => {
       window.calls = [];
       HTMLMediaElement.prototype.play = function () {
+        if (Park.audioMode() === 'learning' && /\/(hangul|english|park\/count-)\b/.test(this.src)) {
+          if (!this.src.includes('/f1/')) throw Error(this.src);
+        }
         calls.push(this.src.split('/').slice(-2).join('/').split('.')[0]);
         queueMicrotask(() => this.onended?.());
         return Promise.resolve();
@@ -30,8 +33,8 @@ const { ready } = require('./lib/browser-games.cjs');
       const lines = await page.evaluate(() => calls);
       console.log(game.id, lines);
       if (game.area === 'hangul' && game.id !== 'pairs') {
-        assert.equal(lines.length, 1);
-        assert.match(lines[0], /^[가-힣]+(?:[.] [가-힣])?$/);
+        assert.ok(lines.length >= 1 && lines.length <= 2);
+        assert.ok(lines.every(v => /^hangul\/[0-9-]+$/.test(v)));
       } else if (game.area === 'english') {
         assert.ok(lines.every(v => v.startsWith('english/')));
       } else assert.deepEqual(lines, []);
