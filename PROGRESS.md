@@ -1,5 +1,9 @@
 # 작업 진행 기록
 
+## 원목 퍼즐과 클레이 우주 · 2026-12-29
+
+codex/wood-clay-games에서 승인된 두 화면의 기획을 기록했다. 원목 그림 조각과 4안 클레이 별 합체 구현 완료. 1024×768, 390×844에서 두 캐릭터 완주와 재시작, 320×844 및 1280×800 배치, 로컬 파일 실행, 정오답, 이야기 보상, 20개 오프라인 완주와 PWA 85개 검사를 확인했다. 버전 bd9de16632d3d4af. 로컬 검토 단계이며 PR·배포 전이다.
+
 ## 작업 현황 · 2026-12-29
 
 - codex/f1-learning에서 Supertonic 3 F1 학습 발음 103개를 제작하고 20개 게임 공통 재생과 [점검 목록](voice-review.html?voice=f1)에 연결했다. 전 항목 청취 후 열셋과 하를 재녹음했다. 20개 음성 정책, 오프라인 완주 및 PWA 85개 검사, 녹음 691개 정적 검증 통과. 버전 8aacccb244ab9ef1. 사용자 검토 및 배포 승인 완료. [PR과 main 병합 상태](https://github.com/sangeon-lee-git/kids-game/pulls?q=is%3Apr+head%3Acodex%2Ff1-learning) · [Pages 배포 이력](https://github.com/sangeon-lee-git/kids-game/deployments) · [공개 F1 점검 목록](https://sangeon-lee-git.github.io/kids-game/voice-review.html?voice=f1)

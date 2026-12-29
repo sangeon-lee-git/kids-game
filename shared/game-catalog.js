@@ -71,6 +71,7 @@ const GameCatalog = {
       "art": "<span class=\"big-symbol\">★＋</span><i>✦</i>",
       "engine": "battle",
       "reward": "spaceship",
+      "stylesheet": "theme.css",
       "interaction": "count-choice"
     },
     {
@@ -116,6 +117,7 @@ const GameCatalog = {
       "art": "<span class=\"big-symbol\">🧩</span><i>✧</i>",
       "engine": "battle",
       "reward": "puzzle",
+      "stylesheet": "theme.css",
       "interaction": "ordered-choice"
     },
     {

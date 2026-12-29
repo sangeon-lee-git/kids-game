@@ -82,6 +82,7 @@
         "driver": "battle-choice"
       },
       "reward": "spaceship",
+      "stylesheet": "theme.css",
       "interaction": "count-choice"
     },
     {
@@ -139,6 +140,7 @@
         "driver": "interaction"
       },
       "reward": "puzzle",
+      "stylesheet": "theme.css",
       "interaction": "ordered-choice"
     },
     {

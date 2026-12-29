@@ -1,0 +1,72 @@
+/* The painted landscape is a 4:3 coordinate system. All hit regions are native controls. */
+body.expansion-game.story-mode {
+  display:grid; place-items:center; margin:0; min-height:100dvh; height:auto; padding:0;
+  background:var(--surround); font-family:Jua,sans-serif;
+}
+body.story-mode main.shell {
+  position:relative; width:min(100vw,133.3333dvh); height:auto; aspect-ratio:4/3;
+  min-height:0; max-width:none; padding:0; margin:0; display:block; isolation:isolate;
+  background:var(--scene) center/100% 100% no-repeat; container-type:inline-size;
+  overflow:hidden; box-shadow:0 0 55px #0004;
+}
+.shell .story-reward,.shell h1,.shell #question,.shell #feedback,.shell .step {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); margin:0; padding:0;
+}
+.shell .bottom,.shell #heroName {display:none}
+body.story-mode .shell :is(.lesson,.intro,.battle-question,.lesson-top,.header-actions) {display:contents}
+body.story-mode .shell header {position:absolute; inset:0 0 auto; height:max(64px,13%); margin:0; padding:0; z-index:4; background:none; box-shadow:none; border:0}
+body.story-mode .shell header .park-home, body.story-mode .shell :is(#sound,#settings,#listen) {
+  position:absolute; display:grid; place-items:center; margin:0; padding:0; border:0;
+  font-size:0; color:transparent; background:transparent; box-shadow:none; text-shadow:none;
+  border-radius:32%; min-width:44px; min-height:44px; width:10%; height:100%; top:0; cursor:pointer;
+}
+body.story-mode .shell header a.park-home[href] {left:0; min-width:64px; min-height:64px; width:12%}
+.shell header .park-home :is(span,img) {opacity:0;position:absolute}
+.shell #settings {right:1%}
+.shell #sound {right:12%}
+.shell #sound[aria-pressed=false]::after {content:'';position:absolute;left:12%;top:47%;width:75%;height:5%;background:#e14d3d;transform:rotate(-45deg);border-radius:12px;box-shadow:0 0 0 2px #fff}
+body.story-mode .shell #listen {top:13%;left:3%;width:70%;height:9%;z-index:2}
+.shell :is(button,a):focus-visible {outline:4px solid #ffbd18!important;outline-offset:-4px}
+body.story-mode .shell :is(#board,#choices) {
+  position:absolute; margin:0; padding:0; background:none; border:0; box-shadow:none;
+  max-width:none; min-height:0; min-width:0; gap:0; border-radius:0;
+}
+body.story-mode .shell #choices .choice {
+  position:relative; margin:0; padding:0; min-height:0; min-width:0; width:100%; height:100%;
+  display:grid; grid-template:100% / 100%; place-items:center; border:0; outline:none; background:none; box-shadow:none;
+  transition:transform .15s; overflow:visible; opacity:1;
+}
+.shell #choices button.choice:active {transform:translateY(4px) scale(.96)}
+.shell #choices button.choice.hint {outline:5px dashed #fff680;outline-offset:-4px}
+body.story-mode .shell #next:not([hidden]) {
+  position:absolute; z-index:5; bottom:4%; left:50%; transform:translateX(-50%);
+  margin:0; border:3px solid #fffad1; padding:.45em 1em; width:max-content; max-width:94%; min-height:50px;
+  color:#412806; background:linear-gradient(#ffe983,#ffbb3b); border-radius:1em;
+  font:clamp(21px,3.3cqw,46px)/1.2 Jua,sans-serif; box-shadow:0 .16em #a56224,0 .27em .5em #34130055;
+}
+.shell:has(.story-reward.gentle) * {animation:none!important;transition:none!important}
+@media (orientation:portrait) {
+  body.story-mode main.shell {width:min(100vw,76dvh);aspect-ratio:var(--portrait);background:var(--surround)}
+  body.story-mode .shell header {height:max(64px,14cqw);background:var(--header);border-radius:0 0 4cqw 4cqw}
+  body.story-mode .shell header .park-home, body.story-mode .shell header :is(#sound,#settings) {background-image:var(--scene);background-size:var(--crop);background-position:var(--xy);width:max(12cqw,46px);height:max(12cqw,46px);top:50%;transform:translateY(-50%);background-repeat:no-repeat}
+  body.story-mode .shell header a.park-home[href] {--crop:830% 650%;--xy:0 0;left:1%;height:max(12cqw,64px);width:max(12cqw,64px)}
+  body.story-mode .shell #sound {right:max(14%,52px);--crop:955% 710%;--xy:88% 0}
+  body.story-mode .shell #settings {right:1%;--crop:955% 710%;--xy:100% 0}
+  .shell .intro h1 {position:absolute;clip-path:none;inset:0 28% auto 20%;width:auto;height:max(64px,14cqw);display:grid;place-items:center;z-index:4;font:7cqw Jua;white-space:nowrap;color:var(--title);pointer-events:none}
+  body.story-mode .shell .battle-question #listen {top:max(64px,14cqw);left:0;width:100%;height:13cqw;background:var(--scene) var(--ask) no-repeat;border-radius:3cqw}
+}
+
+body.story-mode #battleSettings,body.story-mode #battleResult {
+  background:#fff7e7;color:#42301e;border:5px solid var(--trim,#b67235);
+  border-radius:30px;box-shadow:0 10px 0 #321c1a3b,0 20px 55px #15112355;
+}
+body[data-game=star-combine] {--trim:#78caca}
+body.story-mode #battleResult .learned-item {color:#342542;background:#ffe1a4}
+body.story-mode #battleResult #again {background:#ffcf58;color:#4b2d11}
+body.story-mode .shell #choices button.choice.hint {box-shadow:0 0 0 5px #175f43,0 0 18px 6px #fff780}
+@media (orientation:landscape) and (max-height:510px) {
+  body.story-mode .shell header {height:64px}
+  body.story-mode .shell #listen {left:15%;width:62%;top:12%}
+  body.story-mode .shell #sound,body.story-mode .shell #settings {height:70%}
+  body.story-mode .shell #next:not([hidden]) {font-size:17px;min-height:40px}
+}
