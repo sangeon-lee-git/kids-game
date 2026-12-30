@@ -14,6 +14,8 @@ const SoheeLines = {
   "battle/word-moja": "모자. 모 다음에 자를 놓아 봐.",
   "battle/more": "별이 더 많은 쪽은 어디일까?",
   "battle/less": "별이 더 적은 쪽은 어디일까?",
+  "battle/combine-total": "두 통의 별을 합치면 몇 개일까?",
+  "battle/combine-hidden": "가려진 통에는 별이 몇 개일까?",
   "battle/combine-11": "한 개와 한 개를 합치면 몇 개일까?",
   "battle/combine-12": "한 개와 두 개를 합치면 몇 개일까?",
   "battle/combine-22": "두 개와 두 개를 합치면 몇 개일까?",

@@ -9,7 +9,7 @@ function walk(folder) {
   for (const entry of fs.readdirSync(path.join(root, folder), { withFileTypes: true })) {
     const name = folder + '/' + entry.name;
     if (entry.isDirectory()) walk(name);
-    else if (/\.(html|js|css|png|jpg|svg|ttf|woff2?|ogg)$/.test(name)) files.push(name);
+    else if (/\.(html|js|css|png|webp|jpg|svg|ttf|woff2?|ogg)$/.test(name)) files.push(name);
   }
 }
 walk('games');

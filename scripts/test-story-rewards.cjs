@@ -49,7 +49,8 @@ async function clickKey(page, game, key, duplicate = false) {
         const correct = await answer(page, game);
         if (round === 0) {
           const choice = game.engine === 'battle' ? '#choices button' : '#answers button';
-          for (let wrong = 0; wrong < 2; wrong++) {
+          const attempts = await page.evaluate(()=>activity.hintAfter ?? 2);
+          for (let wrong = 0; wrong < attempts; wrong++) {
             const key = await page.locator(choice).evaluateAll((buttons, answer) => buttons.find(b => b.dataset.key !== answer).dataset.key, correct);
             await clickKey(page, game, key); await ready(page, game);
             assert.equal(await stage.getAttribute('data-stage'), '0');

@@ -13,7 +13,7 @@ async function battleAnswer(page, game) {
   game ||= findGame(await page.locator('body').getAttribute('data-game'));
   return page.evaluate(driver => {
     const id = document.getElementById('board').dataset.question;
-    const q = activity.deck().find(question => question.id === id);
+    const q = (activity.currentDeck ?? activity.deck()).find(question => question.id === id);
     if (driver === 'battle-compare') {
       const buttons = [...document.querySelectorAll('#choices button')];
       const quantities = buttons.map(button => Number(button.getAttribute('aria-label').match(/\d+/)[0]));
@@ -29,7 +29,7 @@ async function interactionRound(page, game, partial = async () => {}) {
   await page.waitForSelector('body[data-phase="playing"]');
   const click = async selector => { await page.locator(selector).click(); if (!(await page.locator('#next').isVisible())) await partial(); };
   const choice = async key => { await click('#choices button[data-key="'+key+'"]'); };
-  const question = () => page.evaluate(() => activity.deck().find(q=>q.id===document.getElementById('board').dataset.question));
+  const question = () => page.evaluate(() => (activity.currentDeck ?? activity.deck()).find(q=>q.id===document.getElementById('board').dataset.question));
   if (game.interaction==='count-choice') {
     const buttons=page.locator('.interaction-count-item');
     for(let i=0;i<await buttons.count();i++){await buttons.nth(i).click();await partial();}

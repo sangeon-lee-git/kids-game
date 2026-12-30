@@ -33,7 +33,7 @@ const { ready, interactionRound, findGame } = require('./lib/browser-games.cjs')
         await page.click('#settingsClose');
         for (let round=0; round<5; round++) {
           await page.waitForSelector('body[data-phase=playing]');
-          const q = await page.evaluate(() => activity.deck().find(x=>x.id===document.getElementById('board').dataset.question));
+          const q = await page.evaluate(() => (activity.currentDeck ?? activity.deck()).find(x=>x.id===document.getElementById('board').dataset.question));
           const box = await page.locator('header .park-home').boundingBox();
           assert.ok(box.width >= 64 && box.height >= 64);
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

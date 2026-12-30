@@ -172,3 +172,37 @@ const Interaction = (() => {
   }
   return {countGroup,memory,grid,numberLine};
 })();
+
+// A new deck is only a proposal. Record questions when the player actually sees them.
+function toyLevels(id, descriptions) {
+  const levels = ['easy','normal','challenge'];
+  const key = id + '.level';
+  const level = () => levels.includes(Park.read(key)) ? Park.read(key) : 'normal';
+  const historyKey = () => id + '.recent.' + level();
+  function recent() {
+    try {
+      const data = JSON.parse(Park.read(historyKey()));
+      if (Array.isArray(data)) return data.filter(row => typeof row?.key === 'string').slice(-10);
+    } catch {}
+    return [];
+  }
+  return {
+    level, recent, hintAfter: 3,
+    addSettings(dialog) {
+      const label = document.createElement('label');
+      label.textContent = '난이도';
+      const select = document.createElement('select');
+      select.id = 'toyLevel';
+      levels.forEach((value,i) => select.add(new Option(descriptions[i],value)));
+      label.append(select);
+      dialog.querySelector('p').before(label);
+      dialog.querySelector('p').textContent = '틀려도 괜찮아요. 두 번까지 단서를 주고 세 번째에 정답을 표시해요.';
+    },
+    openSettings(dialog) { dialog.querySelector('#toyLevel').value = level(); },
+    applySettings(dialog) { Park.write(key,dialog.querySelector('#toyLevel').value); },
+    begin(deck) { this.currentDeck = deck; },
+    shown(q) {
+      Park.write(historyKey(),JSON.stringify([...recent().slice(-9),{key:q.key, layout:q.layout}]));
+    },
+  };
+}

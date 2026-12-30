@@ -39,3 +39,15 @@ body.story-mode .shell #next:not([hidden]) {left:65%;bottom:7%;font-size:2.4cqw}
 .shell [data-question=butterfly] .complete {animation-name:flutter}
 @keyframes drive {30%{transform:translateX(-4%) rotate(-2deg)}65%{transform:translateX(5%) rotate(1deg)}}
 @keyframes flutter {30%,75%{transform:translateY(-4%) scaleX(.86)}50%{transform:translateY(-7%) scaleX(1)}}
+
+.shell .puzzle-grid {grid-template:repeat(var(--size),1fr)/repeat(var(--size),1fr)}
+.shell .puzzle-grid.trace .active-target {outline:solid .8cqw #fff7b3;outline-offset:-.85cqw;box-shadow:inset 0 0 2.5cqw #ff9617}
+.shell .sample {
+  position:absolute;left:-2%;top:-23%;width:20%;aspect-ratio:1;
+  border:.55cqw solid #ffe0a2;border-radius:1cqw;box-shadow:0 .45cqw .65cqw #52281380;z-index:3;pointer-events:none
+}
+.shell .sample-marker {position:absolute;outline:.45cqw dashed white;outline-offset:-.5cqw;box-shadow:inset 0 0 0 .7cqw #5a3017}
+@media(orientation:portrait){
+  body.story-mode .shell #board {top:29%}
+  .shell .sample {left:90%;top:-19%;width:16%}
+}

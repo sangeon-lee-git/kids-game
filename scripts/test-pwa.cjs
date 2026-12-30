@@ -53,6 +53,26 @@ const games = catalog.games;
         check(await page.locator(art).evaluateAll(async (images,min)=>{await Promise.all(images.map(image=>image.decode()));return images.length>=min&&images.every(image=>image.naturalWidth>0);},id==='pattern'?13:7), id+' artwork loads offline');
       }
       await completeGame(page, game);
+      if (id==='picture-pieces' || id==='star-combine') {
+        if(id==='picture-pieces') {
+          check(await page.evaluate(async()=>{
+            const files=['tiles.png',...pictures.slice(5).map(([key])=>'art/'+key+'.webp')];
+            for(const file of files) {
+              const img=new Image();
+              img.src=file;
+              await img.decode();
+              if(file!=='tiles.png' && (img.naturalWidth!==768 || img.naturalHeight!==768)) return false;
+            }
+            return files.length===20;
+          }), 'all 24 puzzles decode offline');
+        }
+        for(const level of ['easy','challenge']) {
+          await page.evaluate(({id,level})=>Park.write(id+'.level',level),{id,level});
+          await page.reload();
+          await completeGame(page,game);
+          check(await page.evaluate(()=>activity.level())===level,id+' '+level+' offline');
+        }
+      }
       const exit = page.locator(resultSelector(game) + ' .park-home');
       check(await exit.locator('img').evaluate(img => img.complete && img.naturalWidth > 0), 'offline home picture loaded');
       await exit.click();
@@ -70,7 +90,7 @@ const games = catalog.games;
       }
       await ctx.close();
       for (const speaker of ['sohee','vivian']) {
-        for (const key of ['battle/story-balloon', ...Park.games.map(game => game.reward).filter(Boolean).map(kind => 'story/' + kind + '-5'), ...Object.keys(SoheeLines).filter(key => key.startsWith('english/') || key.startsWith('park/count-') || key.startsWith('battle/train-'))]) {
+        for (const key of ['battle/story-balloon', ...Park.games.map(game => game.reward).filter(Boolean).map(kind => 'story/' + kind + '-5'), ...Object.keys(SoheeLines).filter(key => key.startsWith('english/') || key.startsWith('park/count-') || key.startsWith('battle/train-') || key.startsWith('battle/combine-'))]) {
           const response = await fetch(Park.url('shared/voice/' + speaker + '/' + key + '.ogg?v=voices3'));
           if (!response.ok || (await response.arrayBuffer()).byteLength < 1000) return false;
         }

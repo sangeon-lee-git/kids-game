@@ -36,7 +36,7 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
           assert.equal(await page.locator('.train-wagon-empty .train-wagon-number').textContent(),'?');
           assert.ok(await page.locator('.train-wagon-art').evaluateAll(async images=>{await Promise.all(images.map(img=>img.decode()));return images.every(img=>img.naturalWidth>0);}));
         }
-        const key=game.id==='more-less'?await page.locator('#board').getAttribute('data-correct-key'):game.id==='train'?await page.locator('#board').getAttribute('data-train-answers'):await page.evaluate(()=>activity.deck().find(q=>q.id===document.querySelector('#board').dataset.question).answer);
+        const key=game.id==='more-less'?await page.locator('#board').getAttribute('data-correct-key'):game.id==='train'?await page.locator('#board').getAttribute('data-train-answers'):await page.evaluate(()=>(activity.currentDeck ?? activity.deck()).find(q=>q.id===document.querySelector('#board').dataset.question).answer);
         const wrong=page.locator(`#choices button:not([data-key="${key}"])`).first();
         for(let n=0;n<2;n++){await wrong.click();await ready();assert.equal(await stage(),'0');}
         assert.equal(await page.locator('#choices .hint').getAttribute('data-key'),key);
@@ -47,7 +47,7 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
           assert.notEqual(await page.locator('.train-journey-marker').evaluate(marker=>getComputedStyle(marker).transform),'none');
         }
       }else if(game.interaction==='ordered-choice'){
-        const q=await page.evaluate(()=>activity.deck().find(q=>q.id===document.querySelector('#board').dataset.question));
+        const q=await page.evaluate(()=>(activity.currentDeck ?? activity.deck()).find(q=>q.id===document.querySelector('#board').dataset.question));
         const wrong=page.locator(`#choices button:not([data-key="${q.answer[0]}"])`).first();
         await wrong.click();await ready();assert.equal(await stage(),'0');
         await page.locator(`#choices button[data-key="${q.answer[0]}"]`).evaluate(b=>{b.click();b.dispatchEvent(new MouseEvent('click',{bubbles:true}));});
