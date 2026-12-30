@@ -150,3 +150,29 @@ body:is([data-phase="between"],[data-phase="won"]) .shell #choices {visibility:h
   .shell .choice-symbol {font-size:9cqw}
   .shell .choice-caption {font-size:3.2cqw}
 }
+
+.word-art.new-art {background-size:contain;border-radius:20%}
+.workshop-word.long {font-size:15cqw}
+.shell .assembly .word-slot.active {border-color:#bb552b;border-style:solid;box-shadow:0 0 0 3px #ffc859}
+.shell .assembly.trace .active {background:#fff0bb}
+.shell .assembly.trace .letter-goal {text-decoration:underline dotted #b54b26}
+.shell .assembly .parts:not([hidden]) {
+  display:grid;place-items:center;width:18cqw;height:18cqw;
+  color:#442c22;font:7cqw/1 Jua,sans-serif;background:#ffe6aa;border-radius:18%
+}
+.parts.side {grid-template-columns:1fr 1fr}
+.parts.side span:nth-child(3) {grid-column:1/-1}
+.parts .current {color:#ae351f;background:#fff;border-radius:20%}
+.shell .assembly.final {gap:1.6cqw}
+.shell #board .final .word-slot {width:15cqw;height:15cqw;font-size:11cqw}
+.shell .final .operator {font-size:7cqw}
+.shell .final .parts.stack:not([hidden]) {font-size:5.8cqw}
+body[data-game="blocks"] .shell header .park-home {min-width:64px;min-height:64px}
+@media (orientation:landscape) and (min-width:760px) and (min-height:500px) {
+  .workshop-word.long {font-size:8cqw}
+  .shell .assembly.final {gap:.65cqw}
+  .shell #board .final .word-slot {width:8.3cqw;height:9cqw;font-size:6cqw}
+  .shell .final .operator {font-size:3.5cqw}
+  .shell .assembly .parts:not([hidden]) {width:10cqw;height:11cqw;font-size:4.4cqw}
+  .shell .final .parts.stack:not([hidden]) {font-size:3.5cqw}
+}

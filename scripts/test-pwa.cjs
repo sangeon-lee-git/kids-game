@@ -53,7 +53,20 @@ const games = catalog.games;
         check(await page.locator(art).evaluateAll(async (images,min)=>{await Promise.all(images.map(image=>image.decode()));return images.length>=min&&images.every(image=>image.naturalWidth>0);},id==='pattern'?13:7), id+' artwork loads offline');
       }
       await completeGame(page, game);
-      if (id==='picture-pieces' || id==='star-combine') {
+      if (['picture-pieces','star-combine','story-order','blocks'].includes(id)) {
+        if(id==='story-order' || id==='blocks'){
+          check(await page.evaluate(async id=>{
+            const files=id==='blocks' ? ['words.png',...bank.slice(6).map(q=>'words/'+q.id+'.webp')]
+              : topics.map(t=>'stories/'+t.id+'.webp');
+            for(const file of files){
+              const img=new Image();
+              img.src=file;
+              await img.decode();
+              if(file.endsWith('.webp') && (img.naturalHeight!==320 || img.naturalWidth!==(id==='blocks'?320:1280)))return false;
+            }
+            return files.length===(id==='blocks'?31:30);
+          },id),id+' complete artwork decodes offline');
+        }
         if(id==='picture-pieces') {
           check(await page.evaluate(async()=>{
             const files=['tiles.png',...pictures.slice(5).map(([key])=>'art/'+key+'.webp')];
@@ -90,7 +103,7 @@ const games = catalog.games;
       }
       await ctx.close();
       for (const speaker of ['sohee','vivian']) {
-        for (const key of ['battle/story-balloon', ...Park.games.map(game => game.reward).filter(Boolean).map(kind => 'story/' + kind + '-5'), ...Object.keys(SoheeLines).filter(key => key.startsWith('english/') || key.startsWith('park/count-') || key.startsWith('battle/train-') || key.startsWith('battle/combine-'))]) {
+        for (const key of ['battle/story-balloon', ...Park.games.map(game => game.reward).filter(Boolean).map(kind => 'story/' + kind + '-5'), ...Object.keys(SoheeLines).filter(key => key.startsWith('english/') || key.startsWith('park/count-') || key.startsWith('battle/train-') || key.startsWith('battle/combine-') || key.startsWith('battle/order-') || key.startsWith('battle/blocks-'))]) {
           const response = await fetch(Park.url('shared/voice/' + speaker + '/' + key + '.ogg?v=voices3'));
           if (!response.ok || (await response.arrayBuffer()).byteLength < 1000) return false;
         }

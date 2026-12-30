@@ -142,3 +142,19 @@ body.story-mode .story-reward, body.story-mode .story-art {
   border-radius:15%;
   transform:scale(.93);
 }
+
+.illustration.strip {background-size:400% 100%;border-radius:16%}
+.book.trace .page-left {outline:4px dashed #bd652a;outline-offset:-4px;overflow:hidden}
+.book.zoom .strip {transform:scale(1.2)}
+.shell #choices {flex-wrap:wrap}
+.shell .battle-question #question {font-size:clamp(13px,4cqw,23px);text-align:center}
+body[data-game="story-order"] .shell header .park-home {min-width:64px;min-height:64px}
+@media (orientation: landscape) and (min-width:760px) and (min-height:500px) {
+  body[data-game="story-order"] main.shell .lesson {grid-template-columns:52% 43%}
+  body[data-game="story-order"] main.shell #choices:has(:nth-child(5)) .choice {width:13.3cqw;height:13.3cqw}
+  body[data-game="story-order"] main.shell #feedback {font-size:2.1cqw;line-height:1.2}
+}
+.shell .lesson:has(.topic-hint) #question {outline:3px dashed #b56f30}
+.shell .lesson:has(.topic-hint.zoom) #choices .strip {transform:scale(1.08)}
+.shell #choices .choice:has(.strip) {overflow:hidden}
+.book .direction {position:absolute;bottom:2%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff6de;color:#385677;font:bold 3.8cqw/1.2 'Gowun Dodum',sans-serif;border-radius:3cqw;padding:0 2cqw}

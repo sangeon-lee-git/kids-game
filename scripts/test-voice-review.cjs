@@ -45,7 +45,9 @@ const storage = 'kids-park.voice-review.v1';
     assert.equal(await sohee.locator('select').inputValue(), 'fix');
     assert.equal(await sohee.locator('textarea').inputValue(), '첫 글자 발음을 다시 확인');
     await page.fill('#search', key);
-    assert.equal(await page.locator('.clip:visible').count(), 1);
+    const matches = Object.keys(lines).filter(candidate => candidate.includes(key));
+    assert.deepEqual((await page.locator('.clip:visible').evaluateAll(cards =>
+      cards.map(card => card.dataset.key))).sort(), matches.sort());
     await page.fill('#search', '없는 문장 000');
     assert.equal(await page.locator('.clip:visible').count(), 0);
     await page.fill('#search', '');

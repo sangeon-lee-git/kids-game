@@ -24,7 +24,9 @@ const catalog = readCatalog();
       localStorage.setItem('kids-park.clear.blocks', '1');
     });
     await page.goto(base);
-    const games = await page.evaluate(() => Park.games.map(({ id, area }) => ({ id, area })));
+    const ids = process.argv.slice(2);
+    const games = await page.evaluate(ids => Park.games.filter(g => !ids.length || ids.includes(g.id)).map(({ id, area }) => ({ id, area })), ids);
+    if (ids.length) assert.equal(games.length, ids.length);
     async function returned(area) {
       await page.waitForURL(base + 'index.html#' + area);
       await page.waitForSelector('.ticket');
@@ -56,7 +58,12 @@ const catalog = readCatalog();
         await home.focus();
         assert.equal(await home.evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
         if (['battle', 'blocks', 'count'].includes(id)) await page.screenshot({ path: path.join(screenshots, `home-${id}-${width}.png`), fullPage: true });
-        if (width === 320) await home.locator('img').click();
+        if (width === 320) {
+          // Illustrated headers can paint the house directly on the link's background.
+          const icon = home.locator('img');
+          if (await icon.isVisible()) await icon.click();
+          else await home.click();
+        }
         else await page.keyboard.press('Enter');
         await returned(area);
       }

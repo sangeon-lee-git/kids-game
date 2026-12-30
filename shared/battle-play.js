@@ -136,8 +136,8 @@
     at('feedback').textContent = story ? (mistakes >= 2 ? '반짝이는 테두리를 살펴봐!' : '괜찮아, 다시 골라 봐.') : mistakes >= 2 ? '반짝 방패! 테두리가 반짝이는 답을 살펴봐.' : '반짝 방패! 괜찮아, 다시 골라 봐.';
     Park.narrate([['retry', '천천히 다시 해 보자.'], ...(activeVoice?.[2] === 'english' ? [activeVoice] : [])]);
     if (activity.hintAfter) {
-      activity.revealHint(deck[round], at('board'), mistakes);
-      at('feedback').textContent = mistakes >= activity.hintAfter ? '테두리가 있는 답을 살펴봐!' : '그림에서 단서를 찾아봐!';
+      const hint = activity.revealHint(deck[round], at('board'), mistakes);
+      at('feedback').textContent = mistakes >= activity.hintAfter ? '테두리가 있는 답을 살펴봐!' : hint || '그림에서 단서를 찾아봐!';
     }
     if (mistakes >= (activity.hintAfter ?? 2)) {
       [...at('choices').children].find(b => b.dataset.key === String(correctKey))?.classList.add('hint');
