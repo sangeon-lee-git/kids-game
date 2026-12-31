@@ -1,5 +1,9 @@
 # 작업 진행 기록
 
+## 난이도 1~3차 통합 · 2026-12-31
+
+사용자 요청에 따라 codex/difficulty-phase3에서 1차 2e86779, 2차 35bf123, 3차 10935d7을 한 PR로 main에 반영한다. 원격 기준 97617db와 비교해 7개 게임의 변경을 확인했다. 생성 페이지·사이트 정적 검사와 오프라인 목록 1136427862901fb3 검사를 통과했다. 아래의 로컬 완료 기록은 각 단계 당시의 상태다. 최종 병합과 Pages 배포 이력은 [GitHub PR 목록](https://github.com/sangeon-lee-git/kids-game/pulls?q=is%3Apr+head%3Acodex%2Fdifficulty-phase3)과 [배포 기록](https://github.com/sangeon-lee-git/kids-game/deployments)에서 확인한다.
+
 ## 난이도 3차 구현 · 2026-12-31
 
 세 기획안 승인 후 codex/difficulty-phase3의 9d8f412에서 시작했다. 영어 동물 친구 → 숲속 별빛 대전 → 알파벳 공룡 순으로 구현하고 검증했다.
