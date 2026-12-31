@@ -36,7 +36,7 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
           assert.equal(await page.locator('.train-wagon-empty .train-wagon-number').textContent(),'?');
           assert.ok(await page.locator('.train-wagon-art').evaluateAll(async images=>{await Promise.all(images.map(img=>img.decode()));return images.every(img=>img.naturalWidth>0);}));
         }
-        const key=game.id==='more-less'?await page.locator('#board').getAttribute('data-correct-key'):game.id==='train'?await page.locator('#board').getAttribute('data-train-answers'):await page.evaluate(()=>activity.deck().find(q=>q.id===document.querySelector('#board').dataset.question).answer);
+        const key=game.id==='more-less'?await page.locator('#board').getAttribute('data-correct-key'):game.id==='train'?await page.locator('#board').getAttribute('data-train-answers'):await page.evaluate(()=>(activity.currentDeck ?? activity.deck()).find(q=>q.id===document.querySelector('#board').dataset.question).answer);
         const wrong=page.locator(`#choices button:not([data-key="${key}"])`).first();
         for(let n=0;n<2;n++){await wrong.click();await ready();assert.equal(await stage(),'0');}
         assert.equal(await page.locator('#choices .hint').getAttribute('data-key'),key);
@@ -47,14 +47,15 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
           assert.notEqual(await page.locator('.train-journey-marker').evaluate(marker=>getComputedStyle(marker).transform),'none');
         }
       }else if(game.interaction==='ordered-choice'){
-        const q=await page.evaluate(()=>activity.deck().find(q=>q.id===document.querySelector('#board').dataset.question));
+        const q=await page.evaluate(()=>(activity.currentDeck ?? activity.deck()).find(q=>q.id===document.querySelector('#board').dataset.question));
         const wrong=page.locator(`#choices button:not([data-key="${q.answer[0]}"])`).first();
         await wrong.click();await ready();assert.equal(await stage(),'0');
         await page.locator(`#choices button[data-key="${q.answer[0]}"]`).evaluate(b=>{b.click();b.dispatchEvent(new MouseEvent('click',{bubbles:true}));});
         assert.equal(await stage(),'0');assert.equal(await page.locator('.word-slot.filled').count(),1);
         await interactionRound(page,game,async()=>assert.equal(await stage(),'0'));
       }else if(game.interaction==='memory-pairs'){
-        assert.equal(await page.locator('.interaction-card').count(),4);
+        const singleBoard=game.id==='animal-listen';
+        assert.equal(await page.locator('.interaction-card').count(),singleBoard?10:4);
         const preview=page.locator('#memoryPreview');await preview.click();assert.equal(await stage(),'0');
         if(await preview.textContent()==='확인했어요')await preview.click();
         const cards=page.locator('.interaction-card');await cards.first().click();assert.equal(await page.locator('#memoryReset').isVisible(),true);
@@ -66,7 +67,7 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
         await interactionRound(page,game,async()=>assert.equal(await stage(),'0'));
         const matched=await page.locator('.interaction-card.matched').count();assert.equal(matched,2);
         await page.click('#next');assert.equal(await page.locator('.interaction-card.matched').count(),2);
-        await interactionRound(page,game);await page.click('#next');assert.equal(await page.locator('.interaction-card').count(),6);assert.equal(await page.locator('.interaction-card.matched').count(),0);
+        await interactionRound(page,game);await page.click('#next');assert.equal(await page.locator('.interaction-card').count(),singleBoard?10:6);assert.equal(await page.locator('.interaction-card.matched').count(),singleBoard?4:0);
         for(let i=2;i<5;i++){await interactionRound(page,game);await page.click('#next');}
         await page.waitForSelector('#battleResult[open]');assert.equal(await page.locator('.story-finale[data-stage="5"]').count(),1);
         await page.click('#again');await ready();assert.equal(await stage(),'0');console.log('INTERACTION PASS',game.id);continue;

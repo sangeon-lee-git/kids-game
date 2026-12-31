@@ -12,10 +12,11 @@ let checks = 0;
 const check = (value, message) => { assert.ok(value, message); checks++; };
 const playing = page => page.waitForSelector('body[data-phase="playing"]');
 const answer = battleAnswer;
-async function wrongTwice(page, correct) {
+async function wrongUntilHint(page, correct) {
   const before = await page.locator('#rivalMeter').getAttribute('aria-valuenow');
   const q = await page.locator('#board').getAttribute('data-question');
-  for (let i = 0; i < 2; i++) {
+  const attempts = await page.evaluate(()=>activity.hintAfter ?? 2);
+  for (let i = 0; i < attempts; i++) {
     const key = await page.locator('#choices button').evaluateAll((buttons, correct) => buttons.find(b => b.dataset.key !== correct).dataset.key, correct);
     await page.locator('#choices button').evaluateAll((buttons, key) => buttons.find(b => b.dataset.key === key).click(), key);
     await playing(page);
@@ -35,13 +36,13 @@ async function complete(page, id, mistakes = true) {
   for (let round = 0; round < 5; round++) {
     await playing(page);
     let key = await answer(page);
-    if (round === 0 && mistakes) await wrongTwice(page, key);
+    if (round === 0 && mistakes) await wrongUntilHint(page, key);
     await clickAnswer(page, key);
     if (catalog.games.find(game => game.id === id).test.driver === 'battle-steps') {
       check(await page.locator('#rivalMeter').getAttribute('aria-valuenow') === String((5 - round) * 20), 'first letter never completes the word');
       check(await page.locator('.word-slot.filled').count() === 1, 'one letter fills one slot');
       key = await answer(page);
-      if (round === 0 && mistakes) await wrongTwice(page, key);
+      if (round === 0 && mistakes) await wrongUntilHint(page, key);
       await clickAnswer(page, key);
     }
     check(await page.locator('.story-reward:not(.story-finale)').getAttribute('data-stage') === String(round + 1), 'each complete answer advances the story once');

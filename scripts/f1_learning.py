@@ -16,7 +16,10 @@ def inventory():
     terms = {k:v for k,v in lines.items() if re.match(r'english/|park/count-\d+$', k)}
     words = (ROOT / 'shared/hangul/words.js').read_text(encoding='utf8')
     korean = set(re.findall(r"(?:s|word): '([가-힣]+)'", words))
-    korean.update('모 모자 구 구두 부 부엉이'.split())
+    blocks = (ROOT / 'games/hangul/blocks/game.js').read_text(encoding='utf8')
+    entries = json.loads(blocks.split('const blockWords = ', 1)[1].split(';', 1)[0])
+    for _, word in entries:
+        korean.update((word, word[0]))
     for text in sorted(korean):
         terms['hangul/' + '-'.join(str(ord(c)) for c in text)] = text
     tools = (ROOT / 'games/thinking/tools/game.js').read_text(encoding='utf8')
@@ -46,7 +49,7 @@ def main():
     demo = '가 가방 나 나비 하나 둘 셋 A Apple Dog'.split()
     for key, text in terms.items():
         path = BANK / (key+'.ogg')
-        retry = text in ('셋', '열셋', '하')
+        retry = text in ('셋', '열셋', '하', '국', '밥', '공룡', '시계')
         seed = 78 if text in ('열셋', '하') else 123 if retry else 42+demo.index(text) if text in demo else int(hashlib.sha256(key.encode()).hexdigest()[:7],16)
         settings = dict(text=text, model='Supertonic 3', voice='F1', speed=.83 if retry else .78,
                         pitch_ratio=1.035, steps=10, seed=seed, language='en' if key.startswith('english/') else 'ko',

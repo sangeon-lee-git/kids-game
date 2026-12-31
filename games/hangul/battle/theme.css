@@ -120,3 +120,19 @@ body :is(#result,#parent) .card{color:#fff7da;background:#071545;border:4px soli
 #sceneAvatar{display:none}
 #forest .keycap.wrong:not(.hint){box-shadow:inset 0 0 0 .7cqw #f47536}
 #forest #arena[data-move=guard] #player{filter:drop-shadow(0 0 8px cyan)}
+
+#forest #question mark{background:#ffd43d;color:#041044;border-radius:.2em}
+#forest .keycap.hint{position:relative}
+#forest .keycap.hint:after{content:'▼';position:absolute;top:5%;right:7%;font:20px Jua;color:#04683a}
+#forest .ask #listen,#forest header button,#forest header .park-home{min-width:64px;min-height:64px}
+@media(max-width:560px) and (max-aspect-ratio:1/1){
+  #forest{grid-template-rows:85px minmax(0,1fr) 49%}
+  #forest header{display:grid;grid-template-columns:64px 1fr 64px 64px;grid-template-rows:1fr 1fr;gap:0 1cqw}
+  #forest header :is(.park-home,button){grid-row:1/3;width:64px}
+  #forest header h1,#forest #progress{grid-column:2;justify-self:center;margin:0}
+  #forest header h1{grid-row:1;font-size:4.6cqw}
+  #forest #progress{grid-row:2;width:75%;font-size:5.3cqw}
+  #forest #sound{grid-column:3}
+  #forest #settings{grid-column:4}
+  #forest #settings:before{font-size:32px}
+}

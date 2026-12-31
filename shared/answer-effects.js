@@ -41,6 +41,9 @@ const AnswerEffects = (() => {
     // Forest combat already has frame-synchronised sound.
     if (type) Park.tone(correct ? good : bad, { type, effect: motif, correct });
     let targets = cards || [...document.querySelectorAll(correct ? hit : retry)];
+    if (correct && id === 'blocks' && document.querySelector('.assembly .empty')) {
+      targets = [[...document.querySelectorAll('.assembly .filled')].at(-1)];
+    }
     if (correct && id === 'story-order' && !targets[0]?.classList.contains('complete')) targets = [document.querySelector('.page-left')];
     if (!correct && id === 'shadows' && targets[0]?.dataset.side !== '0') targets = [...targets].reverse();
     if (correct && id === 'more-less') targets = [targets[document.getElementById('board').dataset.correctKey === 'left' ? 0 : 1]];

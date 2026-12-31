@@ -13,7 +13,7 @@ async function battleAnswer(page, game) {
   game ||= findGame(await page.locator('body').getAttribute('data-game'));
   return page.evaluate(driver => {
     const id = document.getElementById('board').dataset.question;
-    const q = activity.deck().find(question => question.id === id);
+    const q = (activity.currentDeck ?? activity.deck()).find(question => question.id === id);
     if (driver === 'battle-compare') {
       const buttons = [...document.querySelectorAll('#choices button')];
       const quantities = buttons.map(button => Number(button.getAttribute('aria-label').match(/\d+/)[0]));
@@ -29,7 +29,7 @@ async function interactionRound(page, game, partial = async () => {}) {
   await page.waitForSelector('body[data-phase="playing"]');
   const click = async selector => { await page.locator(selector).click(); if (!(await page.locator('#next').isVisible())) await partial(); };
   const choice = async key => { await click('#choices button[data-key="'+key+'"]'); };
-  const question = () => page.evaluate(() => activity.deck().find(q=>q.id===document.getElementById('board').dataset.question));
+  const question = () => page.evaluate(() => (activity.currentDeck ?? activity.deck()).find(q=>q.id===document.getElementById('board').dataset.question));
   if (game.interaction==='count-choice') {
     const buttons=page.locator('.interaction-count-item');
     for(let i=0;i<await buttons.count();i++){await buttons.nth(i).click();await partial();}
@@ -47,9 +47,12 @@ async function interactionRound(page, game, partial = async () => {}) {
     for(const key of q.answer.slice(filled)) await choice(key);
   } else if (game.interaction==='memory-pairs') {
     const preview=page.locator('#memoryPreview');if(await preview.count()&&await preview.textContent()==='준비됐어요')await preview.click();
-    const cards=page.locator('.interaction-card:not(.matched)');const pair=await cards.first().getAttribute('data-pair');
+    const cards=page.locator('.interaction-card:not(.matched)');
+    const double = await page.locator('.interaction-card').count() === 12 && await cards.count() === 4;
+    const pair=await cards.first().getAttribute('data-pair');
     const indices=await cards.evaluateAll((buttons,pair)=>buttons.filter(b=>b.dataset.pair===pair).map(b=>b.dataset.cardIndex),pair);
     for(const index of indices)await click('.interaction-card[data-card-index="'+index+'"]');
+    if(double) await interactionRound(page,game);
   } else if (game.interaction==='grid-navigation') {
     const map=page.locator('.interaction-grid');
     if(game.id==='pattern'){

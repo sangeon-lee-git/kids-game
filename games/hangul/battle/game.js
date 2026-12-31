@@ -222,11 +222,79 @@ function combat(kind) {
   draw(start);
 }
 
+// Only this game expands the shared beginner vocabulary.
+const forestWords = [
+  ["거미","geo"],
+  ["구두","gu"],
+  ["그네","geu"],
+  ["기차","gi"],
+  ["너구리","neo"],
+  ["리본","ri"],
+  ["모자","mo"],
+  ["버스","beo"],
+  ["부엉이","bu"],
+  ["시계","si"],
+  ["감자","gam"],
+  ["공룡","gong"],
+  ["국수","guk"],
+  ["달팽이","dal"],
+  ["목도리","mok"],
+  ["물고기","mul"],
+  ["밥솥","bap"],
+  ["산타","san"],
+  ["양말","yang"],
+  ["연필","yeon"],
+  ["잠자리","jam"],
+  ["컵케이크","keop"]
+].map(([word,art]) => ({s:word[0],word,art}));
+const vowels = forestWords.slice(0,10);
+const endings = forestWords.slice(10);
+const otherEndings = {감:'강',공:'곰',국:'군',달:'담',목:'몸',물:'문',밥:'밤',산:'삼',양:'약',연:'열',잠:'장',컵:'컷'};
+const baseOf = s => String.fromCharCode(s.charCodeAt(0) - (s.charCodeAt(0)-44032)%28);
+const contrasts = Object.fromEntries(endings.map(({s})=>[s,[baseOf(s),otherEndings[s]]]));
+const plain = bank.concat(vowels).filter(q => endings.some(e=>baseOf(e.s)===q.s));
+const vowelChoices = {거:'가',구:'기',그:'거',기:'구',너:'나',리:'라',모:'마',버:'바',부:'버',시:'사'};
+let level = ['easy','standard','challenge'].includes(Park.read('battle.level')) ? Park.read('battle.level') : 'standard';
+mode = Park.read('battle.mode')==='word'?'word':'match';
+optionCount = Park.read('battle.count')==='2'?2:3;
+const historyKey = () => 'battle.recent.'+level;
+let previous, shown;
+function forestDeck() {
+  try {previous=JSON.parse(Park.read(historyKey()));} catch {previous=null;}
+  if (!Array.isArray(previous) || !previous.every(Array.isArray)) previous=[];
+  shown=[];
+  const rank = q => previous[0]?.includes(q.s) ? 2 : previous[1]?.includes(q.s) ? 1 : 0;
+  const take = (list,n) => shuffle(list).sort((a,b)=>rank(a)-rank(b)).slice(0,n);
+  const pool = level==='easy' ? take(bank,5) : level==='standard'
+    ? take(bank,2).concat(take(vowels,3)) : take(plain,2).concat(take(endings,3));
+  const positions=shuffle(Array.from({length:5},(_,i)=>i%optionCount));
+  return shuffle(pool).map((q,i)=>{
+    const similar = level==='challenge' ? contrasts[q.s] || endings.filter(e=>baseOf(e.s)===q.s).map(e=>e.s)
+      : level==='standard' && vowelChoices[q.s] ? [vowelChoices[q.s]] : [];
+    const distractors = [...new Set([...similar,...shuffle(bank).map(x=>x.s)])].filter(s=>s!==q.s);
+    const options = shuffle(distractors.slice(0,optionCount-1));
+    options.splice(positions[i],0,q.s);
+    return {...q,options};
+  });
+}
+function drawTarget(q) {
+  const target=$('target');
+  target.textContent=mode==='match'?q.s:q.emoji || '';
+  target.removeAttribute('style');
+  if(mode==='word' && q.art){
+    const pos={mo:'100% 0',gu:'0 100%',bu:'100% 100%'}[q.art];
+    target.style.background=pos ? 'url(../blocks/words.png) '+pos+'/300% 200% no-repeat' :
+      'url(../blocks/words/'+q.art+'.webp) center/contain no-repeat';
+  }
+  target.setAttribute('aria-label',mode==='match'?q.s:q.word);
+  $('question').textContent=mode==='match'?'같은 글자를 찾아줘!':q.word+'의 첫 글자는?';
+}
 function prompt() {
-  const q = deck[Math.min(index, deck.length - 1)];
-  return mode === 'match'
-    ? q.s + '. 같은 글자를 찾아 줘.'
-    : q.word + '. ' + q.s + '. 첫 글자를 찾아 줘.';
+  // The score advances before the next question appears.
+  const current = phase==='between' || phase==='animating' ? index-1 : index;
+  const q = deck[Math.min(current, deck.length - 1)];
+  if (mode==='word' && level!=='easy') return q.word+'. 첫 글자를 찾아 줘.';
+  return mode==='match' ? q.s+'. 같은 글자를 찾아 줘.' : q.word+'. '+q.s+'. 첫 글자를 찾아 줘.';
 }
 function resetEffects() {
   clearTimeout(nextTimer);
@@ -243,16 +311,14 @@ function render() {
   $('progress').setAttribute('aria-label', round + '번째 탐험, 5문제 중 ' + (index + 1) + '번째');
   $('arena').dataset.place = index;
   $('arena').dataset.hero = Park.hero;
-  $('target').textContent = mode === 'match' ? q.s : q.emoji;
-  $('target').setAttribute('aria-label', mode === 'match' ? q.s : q.word);
-  $('question').textContent =
-    mode === 'match' ? '같은 글자를 찾아줘!' : q.word + '의 첫 글자는?';
+  drawTarget(q);
+  if (!shown.includes(q.s)) {
+    shown.push(q.s);
+    Park.write(historyKey(),JSON.stringify([shown,...previous.slice(0,1)]));
+  }
   $('feedback').textContent = '';
   updateMeter();
-  const options = shuffle([
-    q,
-    ...shuffle(bank.filter((x) => x.s !== q.s)).slice(0, optionCount - 1),
-  ]);
+  const options = q.options.map(s=>({s}));
   $('choices').style.gridTemplateColumns = `repeat(${optionCount},1fr)`;
   $('choices').replaceChildren();
   options.forEach((item) => {
@@ -278,13 +344,18 @@ function choose(letter, button) {
   if (letter !== q.s) {
     mistakes++;
     combat('guard');
+    if(mode==='word'){
+      const start=document.createElement('mark');
+      start.textContent=q.s;
+      $('question').replaceChildren(start,q.word.slice(1)+'의 첫 글자는?');
+    }
     button.classList.remove('wrong');
     void button.offsetWidth;
     button.classList.add('wrong');
     $('feedback').textContent =
       mistakes >= 2
         ? '초록 테두리 글자를 함께 눌러 볼까요?'
-        : '괜찮아! 다시 듣고 골라 보자.';
+        : level==='challenge' ? '글자 아래 받침을 살펴봐!' : level==='standard' ? '모음의 방향을 살펴봐!' : '맨 앞 글자를 살펴봐!';
     say(prompt());
     if (mistakes >= 2)
       [...$('choices').children]
@@ -349,7 +420,7 @@ function begin() {
   resetStory();
   // The pixel arena presents the shared story progress and narration.
   hangulStory.root.hidden = true;
-  deck = shuffle(bank).slice(0, 5);
+  deck = forestDeck();
   index = 0;
   phase = 'playing';
   $('again').textContent = '다음 모험으로!';
@@ -360,6 +431,13 @@ function begin() {
 $('listen').onclick = () => {
   if (deck.length) say(prompt(), Park.voiceChoice(), true);
 };
+$('settings').addEventListener('click',()=>{ $('forestLevel').value=level; });
+$('apply').addEventListener('click',()=>{
+  level=$('forestLevel').value;
+  Park.write('battle.level',level);
+  Park.write('battle.mode',$('modeSelect').value);
+  Park.write('battle.count',$('countSelect').value);
+});
 startHangul();
 $('sound').addEventListener('click', stopImpact);
 $('settings').addEventListener('click', () => {

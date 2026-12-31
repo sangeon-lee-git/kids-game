@@ -57,7 +57,7 @@ const { findGame, completeGame, interactionRound, ready } = require('./lib/brows
     await page.click('#next');
     for(let round=1;round<5;round++){await interactionRound(page,findGame('alphabet-dino'));await page.click('#next');}
     await page.waitForSelector('#battleResult[open]');
-    assert.equal(await page.locator('.english-review').count(), 5);
+    assert.equal(await page.locator('.english-review').count(), 6);
     assert.match(await page.locator('.english-review').first().textContent(),/[A-Z] · [a-z]/);
     await visit('animal-listen');
     await page.evaluate(() => { window.spoken = []; Park.narrate = lines => window.spoken.push(...lines); });
@@ -68,7 +68,7 @@ const { findGame, completeGame, interactionRound, ready } = require('./lib/brows
     await page.click('#sound');assert.match(await audioCard.textContent(),/ · /);
     await page.click('#memoryReset');
     await completeGame(page, findGame('animal-listen'));
-    const labels = await page.locator('#battleResult .story-finale [data-detail-label]').allTextContents();
+    const labels = await page.locator('#battleResult .story-finale .revealed [data-detail-label]').allTextContents();
     const joined = await page.locator('#battleResult .zoo-friend.revealed').evaluateAll(items => items.map(item => item.dataset.item));
     assert.equal(new Set(joined).size, 5);
     assert.deepEqual(joined, labels.map(label => label.toLowerCase()));

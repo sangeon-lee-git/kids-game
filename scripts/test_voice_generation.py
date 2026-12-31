@@ -7,6 +7,18 @@ from unittest.mock import patch
 import voice_generation as voice
 
 class GenerationTests(unittest.TestCase):
+    def test_record_index_retries_only_transient_permission_errors(self):
+        with patch('voice_generation.time.sleep'), patch.object(Path, 'replace') as replace:
+            replace.side_effect = [PermissionError(), None]
+            voice.publish_records(Path('index.tmp'), Path('index'))
+            self.assertEqual(replace.call_count, 2)
+            replace.side_effect = PermissionError()
+            with self.assertRaises(PermissionError):
+                voice.publish_records(Path('index.tmp'), Path('index'))
+            replace.side_effect = FileNotFoundError()
+            with self.assertRaises(FileNotFoundError):
+                voice.publish_records(Path('index.tmp'), Path('index'))
+
     def test_english_settings_preserve_korean_recordings(self):
         settings = {'language': 'ko', 'max_tokens': 220, 'style': 'Korean prompt'}
         self.assertEqual(voice.settings_for(settings, 'story/robot-1'), settings)

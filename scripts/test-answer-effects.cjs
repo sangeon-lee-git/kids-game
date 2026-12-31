@@ -40,7 +40,7 @@ async function answer({id,engine,interaction, correct, route}) {
     return;
   }
   all('.interaction-count-item').forEach(b => b.click());
-  const q = activity.deck().find(item => item.id === board.dataset.question);
+  const q = (activity.currentDeck ?? activity.deck()).find(item => item.id === board.dataset.question);
   const key = board.dataset.trainAnswers?.split(',')[0] ?? board.dataset.correctKey ??
     (Array.isArray(q.answer) ? q.answer[0] : q.answer);
   pick(all('#choices button'), b => b.dataset.key === String(key));

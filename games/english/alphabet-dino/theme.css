@@ -324,3 +324,30 @@ body[data-game="alphabet-dino"] .bottom { padding-top: 7px; color: #725c40; font
 @media (prefers-reduced-motion: reduce) {
   body[data-game="alphabet-dino"] *, body[data-game="alphabet-dino"] *::before, body[data-game="alphabet-dino"] *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+#board .interaction-memory.large-board{width:100%;gap:clamp(5px,1vw,10px)}
+#board .large-board .interaction-card{width:100%;height:auto;min-height:64px;aspect-ratio:1;max-height:18vh;font-size:clamp(36px,5vw,66px);line-height:1.2}
+#board .interaction-card.pair-hint{outline:5px solid #527a55;outline-offset:-6px}
+#board .pair-hint::after{content:'★';color:#527a55;position:absolute;right:8%;top:4%;font-size:20px}
+#board .interaction-card.compare{color:#933d23;scale:1.03}
+body[data-game="alphabet-dino"] .battle-question .memory-note{font-size:clamp(15px,2.5vw,26px)}
+#pairCount{display:block;color:#354c61}
+@media(max-width:699px){
+  #board .large-board .interaction-card{max-height:11vh;font-size:clamp(32px,10vw,52px)}
+  body[data-game="alphabet-dino"] #roundLabel{white-space:normal;max-width:64px;text-align:center}
+}
+
+@media(min-width:700px){
+  main.shell #board .interaction-memory.large-board{
+    grid-template-columns:repeat(var(--memory-columns),minmax(0,1fr));width:100%;gap:1cqw;
+  }
+  main.shell #board .large-board .interaction-card{
+    min-height:64px;height:14cqw;max-height:17vh;font-size:6.5cqw;aspect-ratio:auto;
+  }
+  body[data-game="alphabet-dino"] main.shell header button.small,
+  body[data-game="alphabet-dino"] main.shell #listen{min-width:64px;min-height:64px}
+  body[data-game="alphabet-dino"] main.shell #board .interaction-preview,
+  body[data-game="alphabet-dino"] main.shell #next{min-height:64px}
+}
+body[data-game="alphabet-dino"] #battleResult #learned{margin:8px 0}
+body[data-game="alphabet-dino"] #battleResult .result-hero{height:min(9vh,74px)}

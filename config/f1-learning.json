@@ -107,6 +107,30 @@
     "text": "Cat",
     "voice": "F1"
   },
+  "f1/english/chicken": {
+    "audio_sha256": "b9a6e0c5f3d97f7c7574d0b88eae649a18d47f42a7c2d99e0ec46ff16e1b3c23",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Chicken!",
+    "seed": 64912672,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Chicken",
+    "voice": "F1"
+  },
+  "f1/english/cow": {
+    "audio_sha256": "20accafa568348f1d99b38d51b8bf9a4d2ccfcee9acf38bc7ff1cac8e7e3bbe0",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Cow!",
+    "seed": 96215172,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Cow",
+    "voice": "F1"
+  },
   "f1/english/cup": {
     "audio_sha256": "bfe5a8f45ffe99156606832a1d3dc87b972503fe127a507b06ec04cad7f27d05",
     "language": "en",
@@ -119,6 +143,18 @@
     "text": "Cup",
     "voice": "F1"
   },
+  "f1/english/deer": {
+    "audio_sha256": "49b667a11b24ae06e1af837c234c6741c0a5cb5f0c7842841ee05cc41e9746a1",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Deer!",
+    "seed": 83740700,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Deer",
+    "voice": "F1"
+  },
   "f1/english/dog": {
     "audio_sha256": "06973dabf3d83d5ff47fe817e4cceaa0472d277122ec8c7602ee01b7131629b4",
     "language": "en",
@@ -129,6 +165,18 @@
     "speed": 0.78,
     "steps": 10,
     "text": "Dog",
+    "voice": "F1"
+  },
+  "f1/english/dolphin": {
+    "audio_sha256": "a10582f80533da76e975267eeb7fd5e52f38a909d4a83d6d39f7ba866a47a1ce",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Dolphin!",
+    "seed": 151731543,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Dolphin",
     "voice": "F1"
   },
   "f1/english/duck": {
@@ -155,6 +203,66 @@
     "text": "Elephant",
     "voice": "F1"
   },
+  "f1/english/fish": {
+    "audio_sha256": "d207b6297268cd52bffb82ed92ac0ee96be91707f44c7a2af5832ff166ffceba",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Fish!",
+    "seed": 1385,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Fish",
+    "voice": "F1"
+  },
+  "f1/english/fox": {
+    "audio_sha256": "fccc536bdce3b3582ee9acdf28376af0d84c3bdbedc4c8b4df5c7e1a6e0423cb",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Fox!",
+    "seed": 108641864,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Fox",
+    "voice": "F1"
+  },
+  "f1/english/frog": {
+    "audio_sha256": "273a4ab257e56a46058bb88ec284f4b82b8867de67b1314b1b2d072fd02d0e17",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Frog!",
+    "seed": 122550075,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Frog",
+    "voice": "F1"
+  },
+  "f1/english/giraffe": {
+    "audio_sha256": "9d96429225e61c9b989504e1502871b5fb379814bf82d71be0082c98bdb9d197",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Giraffe!",
+    "seed": 7076798,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Giraffe",
+    "voice": "F1"
+  },
+  "f1/english/goat": {
+    "audio_sha256": "4ff4e89969a63ccb416f41f3ad085d7b452ad0e8374aeb1b12a13b40e963b7c6",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Goat!",
+    "seed": 121437246,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Goat",
+    "voice": "F1"
+  },
   "f1/english/green": {
     "audio_sha256": "0b56e675e04838a6dc505e8152c7fb7c1d870a34e01cc7661cb27d97497927d0",
     "language": "en",
@@ -177,6 +285,30 @@
     "speed": 0.78,
     "steps": 10,
     "text": "Hat",
+    "voice": "F1"
+  },
+  "f1/english/horse": {
+    "audio_sha256": "e09151b1bcd55286c87da3c2882e162a91c23740244387548e2b1fe6ef00cf21",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Horse!",
+    "seed": 15439088,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Horse",
+    "voice": "F1"
+  },
+  "f1/english/kangaroo": {
+    "audio_sha256": "cee3eea81b26185873013e56aa948960d720add30f46e3d7861d85cb6f568611",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Kangaroo!",
+    "seed": 144319368,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Kangaroo",
     "voice": "F1"
   },
   "f1/english/key": {
@@ -539,6 +671,54 @@
     "text": "Orange",
     "voice": "F1"
   },
+  "f1/english/owl": {
+    "audio_sha256": "da2d6c8c72be096671f894745e7feedfe8f846a1c0effc00b76d023efc2a9848",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Owl!",
+    "seed": 79035495,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Owl",
+    "voice": "F1"
+  },
+  "f1/english/panda": {
+    "audio_sha256": "eb6cc90149eb8c3d4775b37af19a2e1be3af289ca8a88dba0997d12148eb0431",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Panda!",
+    "seed": 206769151,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Panda",
+    "voice": "F1"
+  },
+  "f1/english/penguin": {
+    "audio_sha256": "2ea484f02b1be932b4b43b1d1beb2c96fb4297c24b4ce63c70a149d5442832e0",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Penguin!",
+    "seed": 112882505,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Penguin",
+    "voice": "F1"
+  },
+  "f1/english/pig": {
+    "audio_sha256": "d9e66e196edac6aecbeb40c20574883776c6a757d8826d0afec50591cc4087fd",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Pig!",
+    "seed": 76178670,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Pig",
+    "voice": "F1"
+  },
   "f1/english/pink": {
     "audio_sha256": "374944eb6d008b7e9bb91f9ee90f4485f30ace3e2785b867798f79980d4b8ecb",
     "language": "en",
@@ -587,6 +767,30 @@
     "text": "Red",
     "voice": "F1"
   },
+  "f1/english/seal": {
+    "audio_sha256": "259e497861fbc2d5c217dc163d74d341d8216142c15fca86b70f9fb2c3a93c9a",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Seal!",
+    "seed": 71961935,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Seal",
+    "voice": "F1"
+  },
+  "f1/english/sheep": {
+    "audio_sha256": "bf5b4322a6611729f8d32dfd2ee9f1fa31e7580aefb1ee93cb04821ab2b5576e",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Sheep!",
+    "seed": 98951230,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Sheep",
+    "voice": "F1"
+  },
   "f1/english/star": {
     "audio_sha256": "7c9c2fbc7ad012ac894ed2e7b53a23af0ed224bfcf995b2ca292d47a27b2c5cc",
     "language": "en",
@@ -599,6 +803,54 @@
     "text": "Star",
     "voice": "F1"
   },
+  "f1/english/tiger": {
+    "audio_sha256": "ca4f0de6b9f64ca02189213908228c5903045a2a3c1623f9c414a779831d0695",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Tiger!",
+    "seed": 41029236,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Tiger",
+    "voice": "F1"
+  },
+  "f1/english/turtle": {
+    "audio_sha256": "bbd0cdd41fe14b44cb1b1d19c080cf032b25381ae6a9c4b66cad8cc13a3c843a",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Turtle!",
+    "seed": 210850048,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Turtle",
+    "voice": "F1"
+  },
+  "f1/english/whale": {
+    "audio_sha256": "9ce7ff328fe62c58a94c6d04b5e66fd18c0ffeddce2b3ca836d712d0efe758c6",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Whale!",
+    "seed": 230219174,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Whale",
+    "voice": "F1"
+  },
+  "f1/english/wolf": {
+    "audio_sha256": "78a0201aa224d2bf2bbef160fc666ecff46e5dadc80650f036b0df509e90caa9",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Wolf!",
+    "seed": 110426464,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Wolf",
+    "voice": "F1"
+  },
   "f1/english/yellow": {
     "audio_sha256": "3b4d4217836a42eb07e67cfb47d6c6e37fd16c81efebe0a39cac0f795f05f877",
     "language": "en",
@@ -609,6 +861,18 @@
     "speed": 0.78,
     "steps": 10,
     "text": "Yellow",
+    "voice": "F1"
+  },
+  "f1/english/zebra": {
+    "audio_sha256": "e58caff536b963ca7634754a48d610ae99bf17aca04beb48da3e8b73ca7fc522",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Zebra!",
+    "seed": 101723064,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Zebra",
     "voice": "F1"
   },
   "f1/hangul/44032": {
@@ -635,6 +899,78 @@
     "text": "가방",
     "voice": "F1"
   },
+  "f1/hangul/44048": {
+    "audio_sha256": "bdfcec46aed05ab277e9d1be800b048ffa7fa30a8e0dd2fda56ca81258a42aa7",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "감!",
+    "seed": 78794720,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "감",
+    "voice": "F1"
+  },
+  "f1/hangul/44048-51088": {
+    "audio_sha256": "9b6e843a997113fdb98482ca1b754116f5091699c9ca7a1175428c9dfa3e5abd",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "감자!",
+    "seed": 213440763,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "감자",
+    "voice": "F1"
+  },
+  "f1/hangul/44144": {
+    "audio_sha256": "e242bbabde4d841f16aefcb093f4042a111e8e9800db14c06980194d4daa4438",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "거!",
+    "seed": 212588563,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "거",
+    "voice": "F1"
+  },
+  "f1/hangul/44144-48120": {
+    "audio_sha256": "e3642666473e0d2e1300d7a8609c534022b3643f69024da481f20f119d17fbaa",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "거미!",
+    "seed": 207218058,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "거미",
+    "voice": "F1"
+  },
+  "f1/hangul/44277": {
+    "audio_sha256": "1cecc444f15b2580db6d413b699b1e9ea031683d5ac4328b969cc8b06a3fbed7",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "공!",
+    "seed": 47064277,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "공",
+    "voice": "F1"
+  },
+  "f1/hangul/44277-47329": {
+    "audio_sha256": "a98ba2b9c8ae383d4a9d2462ec4daebd6ec69d537f99784ffc87984932ceaabc",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "공룡.",
+    "seed": 123,
+    "speed": 0.83,
+    "steps": 10,
+    "text": "공룡",
+    "voice": "F1"
+  },
   "f1/hangul/44396": {
     "audio_sha256": "93a696209216cad6d233dd6f8fd4365c8526fe50271fdd6f5a9075f6c32f311c",
     "language": "ko",
@@ -657,6 +993,78 @@
     "speed": 0.78,
     "steps": 10,
     "text": "구두",
+    "voice": "F1"
+  },
+  "f1/hangul/44397": {
+    "audio_sha256": "946fc3473f00978b280b6c711f61c04db76798eb50c70dc07a773eebab695ef0",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "국.",
+    "seed": 123,
+    "speed": 0.83,
+    "steps": 10,
+    "text": "국",
+    "voice": "F1"
+  },
+  "f1/hangul/44397-49688": {
+    "audio_sha256": "0f6a866a102482ad9fcdf995095fcf84b5d0098ddd73cda983a5fbcae798bea2",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "국수!",
+    "seed": 72915538,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "국수",
+    "voice": "F1"
+  },
+  "f1/hangul/44536": {
+    "audio_sha256": "ec90a9a2e4c9d659a149f0cc255be453e7a3efb191786aa83cac9a47b0d99b03",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "그!",
+    "seed": 236925993,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "그",
+    "voice": "F1"
+  },
+  "f1/hangul/44536-45348": {
+    "audio_sha256": "e0ba29285a003ba20563df12dd860378b4dfd82d22e5d1d539161d5b9c564bef",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "그네!",
+    "seed": 42287381,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "그네",
+    "voice": "F1"
+  },
+  "f1/hangul/44592": {
+    "audio_sha256": "f12a38c93d0150167d8a3fae66f90bf56c31dfc0e7123b53d32aaf369a941971",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "기!",
+    "seed": 67621547,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "기",
+    "voice": "F1"
+  },
+  "f1/hangul/44592-52264": {
+    "audio_sha256": "ded4a37b4ebc2b345e3bee98a0ef7848c1b02643c1ab870c381135fb4aba8d50",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "기차!",
+    "seed": 205636742,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "기차",
     "voice": "F1"
   },
   "f1/hangul/45208": {
@@ -683,6 +1091,30 @@
     "text": "나비",
     "voice": "F1"
   },
+  "f1/hangul/45320": {
+    "audio_sha256": "e70ef82d01b6f3ed59530482262046f5103be08cc38129fe87be04d9b21443dc",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "너!",
+    "seed": 186523667,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "너",
+    "voice": "F1"
+  },
+  "f1/hangul/45320-44396-47532": {
+    "audio_sha256": "286e381ef2530b0b5d858d4184f3116b0ba61f738fc137d45be8aa23148788df",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "너구리!",
+    "seed": 242733696,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "너구리",
+    "voice": "F1"
+  },
   "f1/hangul/45796": {
     "audio_sha256": "0315463a3db7401308e9257237aa5dafaa5688191efa61ad32ba4646ddb55148",
     "language": "ko",
@@ -707,6 +1139,30 @@
     "text": "다리",
     "voice": "F1"
   },
+  "f1/hangul/45804": {
+    "audio_sha256": "9654be0f5130f9fe694cd6c474346618ae8421ea37311f3dbd67849ff0c4c03e",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "달!",
+    "seed": 211806637,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "달",
+    "voice": "F1"
+  },
+  "f1/hangul/45804-54077-51060": {
+    "audio_sha256": "6fae707171e626dccd79db15b0b3b30476c6276ec76a78096bb70da6c8c05359",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "달팽이!",
+    "seed": 216605818,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "달팽이",
+    "voice": "F1"
+  },
   "f1/hangul/46972": {
     "audio_sha256": "0ab2c60003d8f006ebb053daac16159859cad0157fae3d2a1340d374026beb66",
     "language": "ko",
@@ -729,6 +1185,30 @@
     "speed": 0.78,
     "steps": 10,
     "text": "라디오",
+    "voice": "F1"
+  },
+  "f1/hangul/47532": {
+    "audio_sha256": "4bc0f2e5f0f6f2ee8f604140d6c3032f54807294d598338133cdb7881d923694",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "리!",
+    "seed": 217375212,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "리",
+    "voice": "F1"
+  },
+  "f1/hangul/47532-48376": {
+    "audio_sha256": "cef762303655a2c8a3091fafc336c93655b1b0b86d32ea495958b3d3bd56bd4f",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "리본!",
+    "seed": 31253270,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "리본",
     "voice": "F1"
   },
   "f1/hangul/47560": {
@@ -779,6 +1259,54 @@
     "text": "모자",
     "voice": "F1"
   },
+  "f1/hangul/47785": {
+    "audio_sha256": "c4a5b2c6fc3bbb03700f9774e27e59d56925ad7925803f54006118db71745163",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "목!",
+    "seed": 13580092,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "목",
+    "voice": "F1"
+  },
+  "f1/hangul/47785-46020-47532": {
+    "audio_sha256": "83f899ca68767f1e5f7d0423a18ea499d26922352682339eed8f02e273cc9197",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "목도리!",
+    "seed": 169716594,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "목도리",
+    "voice": "F1"
+  },
+  "f1/hangul/47932": {
+    "audio_sha256": "60f43de87ec47689d94c49ea7191133483a365053fe448e1c11fd3d47cfce9b0",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "물!",
+    "seed": 84549039,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "물",
+    "voice": "F1"
+  },
+  "f1/hangul/47932-44256-44592": {
+    "audio_sha256": "1445c1b5ed9bb7f239c0038e31d47a495e3587f309bdf2e32c4f3cd573762490",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "물고기!",
+    "seed": 69546198,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "물고기",
+    "voice": "F1"
+  },
   "f1/hangul/48148": {
     "audio_sha256": "0005ac8333efc2ed48e8f207330d22b786980e9d9daa14fc12c66d388777499c",
     "language": "ko",
@@ -801,6 +1329,54 @@
     "speed": 0.78,
     "steps": 10,
     "text": "바나나",
+    "voice": "F1"
+  },
+  "f1/hangul/48165": {
+    "audio_sha256": "4c327ff3817e2be2908a5d088dcbb815e9ea9424e78b176d0b60188f517ea8cc",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "밥.",
+    "seed": 123,
+    "speed": 0.83,
+    "steps": 10,
+    "text": "밥",
+    "voice": "F1"
+  },
+  "f1/hangul/48165-49573": {
+    "audio_sha256": "7b6291c671ad172ddd6566d6b609540be063326caa5541cc67a73b45e1a19575",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "밥솥!",
+    "seed": 112011219,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "밥솥",
+    "voice": "F1"
+  },
+  "f1/hangul/48260": {
+    "audio_sha256": "3947ae6851adce21541b01e5b6bfe7af8c24d134eb217b4a13d6b235372eeb2e",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "버!",
+    "seed": 218106553,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "버",
+    "voice": "F1"
+  },
+  "f1/hangul/48260-49828": {
+    "audio_sha256": "e1d776de5a7baf83c0e88ae3973e617eb84c153da6b629b99b0f5ac8105907e7",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "버스!",
+    "seed": 186119617,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "버스",
     "voice": "F1"
   },
   "f1/hangul/48512": {
@@ -851,6 +1427,54 @@
     "text": "사과",
     "voice": "F1"
   },
+  "f1/hangul/49328": {
+    "audio_sha256": "966f3dae1461d419b10079d0725bfb8daec19ec27afb4b25bb48254de456345f",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "산!",
+    "seed": 161207062,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "산",
+    "voice": "F1"
+  },
+  "f1/hangul/49328-53440": {
+    "audio_sha256": "d4ca69a9797ee0c7a404c22dc81d1e72fa003528f3ba13e8c0ec1d36be437540",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "산타!",
+    "seed": 106727425,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "산타",
+    "voice": "F1"
+  },
+  "f1/hangul/49884": {
+    "audio_sha256": "822a76dccdfbcd6941f80c9bb8c714052035bd03df7a97f0cc8e96af4a09b7c0",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "시!",
+    "seed": 152474669,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "시",
+    "voice": "F1"
+  },
+  "f1/hangul/49884-44228": {
+    "audio_sha256": "80af41353597a8f0f5677ab760bbd40e5f88b92c7bf0038ba0288c5c7ec53805",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "시계.",
+    "seed": 123,
+    "speed": 0.83,
+    "steps": 10,
+    "text": "시계",
+    "voice": "F1"
+  },
   "f1/hangul/50500": {
     "audio_sha256": "ae025c581f858942ff8759f537ac68d1b81564609c08c89f4ad48fd51f1a238e",
     "language": "ko",
@@ -873,6 +1497,150 @@
     "speed": 0.78,
     "steps": 10,
     "text": "아기",
+    "voice": "F1"
+  },
+  "f1/hangul/50556": {
+    "audio_sha256": "c03f2e4f6cf735696ad2183687bde0141bf95ecf99bb7424fc5306fb95584ac0",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "야!",
+    "seed": 61233131,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "야",
+    "voice": "F1"
+  },
+  "f1/hangul/50556-44396": {
+    "audio_sha256": "3a17d86a3eede6654a31b2ef4c293bbfb1e2a496dc0162820870b462c19e74b2",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "야구!",
+    "seed": 100998761,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "야구",
+    "voice": "F1"
+  },
+  "f1/hangul/50577": {
+    "audio_sha256": "b0fab37c7561f8d694dae4b46d05d1e48a9784f2bd7eb76561e31d046d1ec4d0",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "양!",
+    "seed": 185429659,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "양",
+    "voice": "F1"
+  },
+  "f1/hangul/50577-47568": {
+    "audio_sha256": "fef8ded2abdc2497580ad8307435af8f90b4c077779223275ff573ff9d90fc07",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "양말!",
+    "seed": 162178342,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "양말",
+    "voice": "F1"
+  },
+  "f1/hangul/50668": {
+    "audio_sha256": "0102a0a9237bca852ac5beb5ebf11617c6d851a92479588b15456454407345ab",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "여!",
+    "seed": 234669338,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "여",
+    "voice": "F1"
+  },
+  "f1/hangul/50668-50864": {
+    "audio_sha256": "f328eb80b15743879ecc04e90cd198fde452f36d23daac36302eaf25e198209a",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "여우!",
+    "seed": 754459,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "여우",
+    "voice": "F1"
+  },
+  "f1/hangul/50672": {
+    "audio_sha256": "f4ef560d637c175e75cef974584b25c2a62dd19e470a550c95c7caa8f081b5b0",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "연!",
+    "seed": 92219089,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "연",
+    "voice": "F1"
+  },
+  "f1/hangul/50672-54596": {
+    "audio_sha256": "e7ce0e4c14b0b5630d8133d81c6bc15e37d1c822845e3d855f4799734aaa5d45",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "연필!",
+    "seed": 144261840,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "연필",
+    "voice": "F1"
+  },
+  "f1/hangul/50836": {
+    "audio_sha256": "d560d45c302da464116482136ab5183885092c0a47115621ae62a1dd00baa146",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "요!",
+    "seed": 211539776,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "요",
+    "voice": "F1"
+  },
+  "f1/hangul/50836-50836": {
+    "audio_sha256": "7e0c8a8e011f0b4aaee86b9fa3ebaa6e828d2746f76d2b2ea7e24a7da9783362",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "요요!",
+    "seed": 96494277,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "요요",
+    "voice": "F1"
+  },
+  "f1/hangul/50976": {
+    "audio_sha256": "395d9f3bd5d99a74f6611e644a756d72dbf396ef7283b194a27ad4d9fc177895",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "유!",
+    "seed": 169605924,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "유",
+    "voice": "F1"
+  },
+  "f1/hangul/50976-47532": {
+    "audio_sha256": "f35ac5dd90149ff166ef0361a4f9f3cb74871d006d0609d64ee6428cb749e5b7",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "유리!",
+    "seed": 112844476,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "유리",
     "voice": "F1"
   },
   "f1/hangul/51088": {
@@ -899,6 +1667,30 @@
     "text": "자동차",
     "voice": "F1"
   },
+  "f1/hangul/51104": {
+    "audio_sha256": "cb48aa8aac8f153603f8658424077afa34916994028237e4208646f82da6127b",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "잠!",
+    "seed": 20946054,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "잠",
+    "voice": "F1"
+  },
+  "f1/hangul/51104-51088-47532": {
+    "audio_sha256": "30cfd6ba1be22456774dcb4a24d8ff9b83280f1749a60d389129eea1dd182228",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "잠자리!",
+    "seed": 115044977,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "잠자리",
+    "voice": "F1"
+  },
   "f1/hangul/52264": {
     "audio_sha256": "3e38d5fb1b54112356735564fa3558da897741a19dadd2143c1f0cd9d27e5d8a",
     "language": "ko",
@@ -909,6 +1701,30 @@
     "speed": 0.78,
     "steps": 10,
     "text": "차",
+    "voice": "F1"
+  },
+  "f1/hangul/52981": {
+    "audio_sha256": "3cfefb178671e5e3d1d6db3560c5eccb773c1ff44e9f6adc47d2ef648f1b5737",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "컵!",
+    "seed": 85550843,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "컵",
+    "voice": "F1"
+  },
+  "f1/hangul/52981-52992-51060-53356": {
+    "audio_sha256": "cb57a13ef43670be1f66c489998e40a80328b4a1e8a09d425b6acfb72703fe1d",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "컵케이크!",
+    "seed": 158661717,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "컵케이크",
     "voice": "F1"
   },
   "f1/hangul/53076": {
@@ -969,6 +1785,30 @@
     "speed": 0.78,
     "steps": 10,
     "text": "포도",
+    "voice": "F1"
+  },
+  "f1/hangul/54588": {
+    "audio_sha256": "b022ee11d8afcff01000628fd7f915a37f0465b444fc3f1067defbc9bd907d7c",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "피!",
+    "seed": 251411472,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "피",
+    "voice": "F1"
+  },
+  "f1/hangul/54588-50500-45432": {
+    "audio_sha256": "a606194aa1829994f830dee7dd8dc6e6e6dca02b7a2d761ddfde0a1f09e07d65",
+    "language": "ko",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "피아노!",
+    "seed": 213383556,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "피아노",
     "voice": "F1"
   },
   "f1/hangul/54616": {

@@ -59,7 +59,7 @@ const StoryRewards = (() => {
       root.querySelector('.story-count').textContent = value + ' / ' + total;
       root.querySelector('.story-caption').textContent = theme.lines[n];
       [...root.querySelector('.story-steps').children].forEach((item, i) => item.classList.toggle('done', i < value));
-      StoryScenes.update(root,n,value,details);
+      StoryScenes.update(root,n,value,details.flat());
     }
     function voice(value = completed) { const n = Math.floor(value * 5 / total); return [kind + '-' + n, theme.lines[n], 'story']; }
     function result() {

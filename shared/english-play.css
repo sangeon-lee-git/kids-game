@@ -22,3 +22,15 @@ body[data-game="word-flight"] .choice-symbol{font-size:clamp(16px,4.5vw,30px);ov
   #battleResult p{margin:8px 0}
   #battleResult>.park-home{margin:6px}
 }
+
+/* Large memory boards keep the controls outside the grid. */
+#board .interaction-memory.large-board {
+  grid-template-columns:repeat(var(--memory-columns),minmax(0,1fr));
+  grid-template-rows:repeat(2,minmax(0,1fr));max-height:none;gap:1cqw;
+}
+#board .large-board.six-pairs{grid-template-rows:repeat(3,minmax(0,1fr))}
+#board .large-board .interaction-card{min-width:0;max-height:100%;align-self:center;container-type:inline-size}
+@media(max-aspect-ratio:1/1){
+  #board .interaction-memory.large-board{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+  #board .large-board .interaction-card:nth-child(10):last-child{grid-column:2}
+}

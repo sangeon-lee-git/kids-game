@@ -34,11 +34,45 @@ const Interaction = (() => {
   function memory(base, kind) {
     let groups = [], matched = new Set(), selected = [], timer, preview = false, locked = false, redraw;
     const prompt = kind==='letters' ? '카드 두 장을 뒤집어 알파벳 짝을 찾아 줘.' : '카드 두 장을 뒤집어서 짝꿍을 찾아 줘.';
-    const say = q => q.voiceGroup === 'english' && Park.narrate([[q.voice,q.word,'english']]);
+    let errors = 0, seen, history, unavailable;
+    // A preview counts as seeing the cards on this board, never the next one.
+    function remember(q) {
+      if (!base.memoryKey || seen.has(q.id)) return;
+      seen.add(q.id);
+      Park.write(base.memoryKey(), JSON.stringify([[...seen], ...history.slice(0,1)]));
+    }
+    const say = q => q.voiceGroup === 'english' && Park.narrate([[q.voice,q.word,'english']], {
+      onUnavailable() { unavailable.add(q.id); redraw?.(); }
+    });
     const dispose = () => {clearTimeout(timer); selected=[]; locked=false; preview=false; redraw=undefined;};
     function begin(deck) {
       dispose(); matched=new Set();
-      groups=[deck.slice(0,2),deck.slice(2,5)].map(group=>Park.shuffled(group.flatMap(q=>[{q,side:0},{q,side:1}])));
+      errors=0; seen=new Set(); unavailable=new Set(); history=base.history?.() || [];
+      const split = base.splitBoard?.() ?? true;
+      const boards = split ? [deck.slice(0,2), deck.slice(2,5)] : [deck];
+      groups = boards.map((group,i) => {
+        const cards = group.flatMap(q=>[{q,side:0},{q,side:1}]);
+        if (!base.memoryKey) return Park.shuffled(cards);
+        // On fixed letter ranges the same letters recur. Move both cards
+        // away from their previous slots whenever possible.
+        const last = (Park.read(base.memoryKey()+'.board'+i) || '').split(',');
+        const overlaps = layout => layout.reduce((n,c,j)=>n+Number(c.q.id===last[j]),0);
+        let best = Park.shuffled(cards);
+        for (let attempt=0;attempt<24 && overlaps(best);attempt++) {
+          const next = Park.shuffled(cards);
+          if(overlaps(next)<overlaps(best))best=next;
+        }
+        return best;
+      });
+    }
+    function letterHint(a,b) {
+      const lower=base.letterDifficulty()==='challenge';
+      if(errors===1)return lower?'큰 글자 하나와 작은 글자 하나를 찾아 봐!':'같은 모양 두 장을 찾아 봐!';
+      const letters=[a.q.word,b.q.word].sort().join('');
+      const hint={BD:'b는 왼쪽, d는 오른쪽에 긴 줄이 있어!',PQ:'p는 왼쪽, q는 오른쪽 줄이 내려가!',IL:'I와 l의 위아래를 살펴봐!',MN:'가운데에 꺾이는 곳이 몇 개일까?',CG:'G 안쪽의 짧은 줄을 살펴봐!',EF:'E 아래쪽의 줄을 살펴봐!',OQ:'Q 아래쪽의 꼬리를 살펴봐!'};
+      if(hint[letters] && (lower || !['BD','PQ','IL'].includes(letters)))return hint[letters];
+      if(Park.speechEnabled())Park.narrate([a,b].map(c=>[c.q.voice,c.q.word,'english']));
+      return '열린 두 글자를 비교해 봐!';
     }
     function paintCard(button, card, opened) {
       button.replaceChildren();
@@ -52,7 +86,7 @@ const Interaction = (() => {
       if (kind==='shadow') {button.innerHTML=BattleArt.icon(q.id,card.side===1);return;}
       if (kind==='letters') {button.textContent=base.letterDifficulty?.()==='challenge'&&card.side===1?q.word.toLowerCase():q.word;return;}
       if (card.side===0) {
-        const listening = Park.speechEnabled() && !preview && !matched.has(q.id);
+        const listening = !unavailable?.has(q.id) && errors < 2 && Park.speechEnabled() && !preview && !matched.has(q.id);
         button.classList.toggle('audio-only', listening);
         if (listening) button.textContent = '🔊';
         else {
@@ -67,32 +101,46 @@ const Interaction = (() => {
     const activity={...base, begin, dispose, promptLines:()=>[['memory-match',prompt,'battle']],
       refreshPrompt:()=>redraw?.(), reveal:()=>{}, revealHint:()=>{},
       show(q, ctx) {
-      const {board, el, round, complete, feedback, isPlaying}=ctx;
-        // Content validation calls show outside the actual game to check data. Build a small preview there.
-      const cards=groups[round<2?0:1] || [{q,side:0},{q,side:1}];
-        const grid=el('div','interaction-memory');grid.style.setProperty('--memory-columns',cards.length===4?'2':'3');
-        const header=el('p','interaction-status',round<2?'첫 카드판 · 2쌍':'다음 카드판 · 3쌍');
+        const {board, el, round, complete, feedback, isPlaying}=ctx;
+        const boardIndex=groups.length===1 || round<2?0:1;
+        // Validation may call show without beginning a game.
+        const cards=groups[boardIndex] || [{q,side:0},{q,side:1}];
+        if (base.memoryKey && groups[boardIndex] && (round===0 || (boardIndex===1 && round===2))) {
+          Park.write(base.memoryKey()+'.board'+boardIndex, cards.map(c=>c.q.id).join(','));
+        }
+        const title=document.getElementById('question');
+        title?.classList.remove('memory-note');
+        const grid=el('div','interaction-memory');grid.style.setProperty('--memory-columns',({4:'2',6:'3',10:'5',12:'4'})[cards.length] || '2');
+        if(cards.length>=10)grid.classList.add('large-board',cards.length===12?'six-pairs':'five-pairs');
+        const note = text => {
+          feedback.textContent=text;
+          if (!base.memoryKey) return;
+          if(title){title.textContent=text;title.classList.add('memory-note');}
+        };
+        const header=el('p','interaction-status',groups.length===1 ? cards.length/2+'쌍' : round<2?'첫 카드판 · 2쌍':'다음 카드판 · 3쌍');
         const previewLabel = kind === 'animals' ? '모두 보기' : '👀 모두 보기';
         const previewButton=el('button','small interaction-preview',previewLabel);previewButton.id='memoryPreview';previewButton.type='button';
         const resetButton=el('button','small interaction-preview','선택 지우기');resetButton.id='memoryReset';resetButton.type='button';resetButton.hidden=true;resetButton.onclick=()=>{if(!isPlaying())return;clearTimeout(timer);selected=[];locked=false;preview=false;retryButton.hidden=true;redraw();};
         const retryButton=el('button','small interaction-preview','다시 볼게요');retryButton.id='memoryRetry';retryButton.type='button';retryButton.hidden=true;retryButton.onclick=()=>{if(!isPlaying())return;clearTimeout(timer);selected=[];locked=false;retryButton.hidden=true;feedback.textContent='천천히 다시 찾아 보자!';redraw();};
-        const easyPreview=kind==='letters'&&base.letterDifficulty?.()==='easy'&&(round===0||round===2);
+        const easyPreview=base.previewFirst?.() && (round===0 || round===2);
         preview=easyPreview;locked=easyPreview;previewButton.textContent=easyPreview?'준비됐어요':previewLabel;
         const buttons=cards.map((card,index)=>{
           const b=el('button','interaction-card');b.type='button';b.dataset.pair=card.q.id;b.dataset.side=card.side;b.dataset.cardIndex=index;
           b.onclick=()=>{
             if (!isPlaying() || locked || matched.has(card.q.id)) return;
             if (selected.includes(index)) {if(kind==='letters'||(kind==='animals'&&card.side===0))say(card.q);return;}
-            selected.push(index); if(kind==='letters'||(kind==='animals'&&card.side===0))say(card.q);
+            remember(card.q); selected.push(index); if(kind==='letters'||(kind==='animals'&&card.side===0))say(card.q);
             redraw();
             if(selected.length<2)return;
             const a=cards[selected[0]], other=cards[selected[1]];
             if(a.q.id===other.q.id&&a.side!==other.side){
               const pair = selected.map(i => buttons[i]);
-              matched.add(a.q.id); selected=[];redraw(); complete(a.q, pair);
+              errors=0; matched.add(a.q.id); selected=[];redraw(); complete(a.q, pair);
             } else {
               AnswerEffects.show(false, selected.map(i => buttons[i]));
-              locked=true;feedback.textContent='괜찮아! 두 카드를 살펴보고 다시 찾아 봐.';retryButton.hidden=false;
+              locked=true; errors++;
+              note(kind==='letters' ? letterHint(a,other) : kind==='animals' ? (errors===1?'소리와 그림을 하나씩 찾아 봐!':'이름과 그림을 비교해 봐!') : '괜찮아! 두 카드를 살펴보고 다시 찾아 봐.');
+              redraw();retryButton.hidden=false;
             }
           };
           return b;
@@ -100,11 +148,16 @@ const Interaction = (() => {
         redraw=()=>{
           for(let i=0;i<cards.length;i++){
             const card=cards[i],b=buttons[i],done=matched.has(card.q.id),opened=done||preview||selected.includes(i);
+            b.classList.toggle('compare',kind==='letters' && selected.length===2 && errors>=2 && selected.includes(i));
             b.classList.toggle('open',opened);b.classList.toggle('matched',done);
+            if (preview) remember(card.q);
+            b.classList.toggle('pair-hint',!!base.memoryKey && errors>=3 && !opened && selected.length===1 && cards[selected[0]].q.id===card.q.id);
             b.disabled=done||locked;
-            const name=kind==='animals'&&card.side===0&&Park.speechEnabled()&&!preview&&!done?'영어 음성':card.q.label;
-            b.setAttribute('aria-label',opened?name+(done?' 짝 찾음':' 카드'):(i+1)+'번째 카드 · 뒤집기');
             paintCard(b,card,opened);
+            let name=card.q.label;
+            if (b.classList.contains('audio-only')) name='영어 음성';
+            if (kind==='letters') name=(base.letterDifficulty()==='challenge' && card.side===1?'소문자 ':'대문자 ')+card.q.word;
+            b.setAttribute('aria-label',opened?name+(done?' 짝 찾음':' 카드'):(i+1)+'번째 카드 · 뒤집기');
           }
           previewButton.disabled=locked&&!preview;
           resetButton.hidden=locked||selected.length===0;
@@ -172,3 +225,37 @@ const Interaction = (() => {
   }
   return {countGroup,memory,grid,numberLine};
 })();
+
+// A new deck is only a proposal. Record questions when the player actually sees them.
+function toyLevels(id, descriptions) {
+  const levels = ['easy','normal','challenge'];
+  const key = id + '.level';
+  const level = () => levels.includes(Park.read(key)) ? Park.read(key) : 'normal';
+  const historyKey = () => id + '.recent.' + level();
+  function recent() {
+    try {
+      const data = JSON.parse(Park.read(historyKey()));
+      if (Array.isArray(data)) return data.filter(row => typeof row?.key === 'string').slice(-10);
+    } catch {}
+    return [];
+  }
+  return {
+    level, recent, hintAfter: 3,
+    addSettings(dialog) {
+      const label = document.createElement('label');
+      label.textContent = '난이도';
+      const select = document.createElement('select');
+      select.id = 'toyLevel';
+      levels.forEach((value,i) => select.add(new Option(descriptions[i],value)));
+      label.append(select);
+      dialog.querySelector('p').before(label);
+      dialog.querySelector('p').textContent = '틀려도 괜찮아요. 두 번까지 단서를 주고 세 번째에 정답을 표시해요.';
+    },
+    openSettings(dialog) { dialog.querySelector('#toyLevel').value = level(); },
+    applySettings(dialog) { Park.write(key,dialog.querySelector('#toyLevel').value); },
+    begin(deck) { this.currentDeck = deck; },
+    shown(q) {
+      Park.write(historyKey(),JSON.stringify([...recent().slice(-9),{key:q.key, layout:q.layout}]));
+    },
+  };
+}

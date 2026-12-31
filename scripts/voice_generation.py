@@ -4,6 +4,7 @@ import hashlib
 import json
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +52,17 @@ def pending(root, lines, settings, records, group=None):
                 result.append((speaker, key, text))
     return result
 
+def publish_records(temporary, destination):
+    # On Windows a reader can briefly hold the index open without delete sharing.
+    for attempt in range(6):
+        try:
+            temporary.replace(destination)
+            return
+        except PermissionError:
+            if attempt == 5:
+                raise
+            time.sleep(0.1 * (attempt + 1))
+
 def generate(root, engine, model, ffmpeg, group=None):
     lines, settings, records = load_inputs(root)
     if model.name != settings['model']:
@@ -95,7 +107,7 @@ def generate(root, engine, model, ffmpeg, group=None):
             }
             temporary = root / 'config/voice-recordings.json.tmp'
             temporary.write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-            temporary.replace(root / 'config/voice-recordings.json')
+            publish_records(temporary, root / 'config/voice-recordings.json')
             print('Generated', speaker, key, flush=True)
 
 def main():

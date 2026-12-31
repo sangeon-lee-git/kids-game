@@ -135,9 +135,13 @@
     AnswerEffects.show(false);
     at('feedback').textContent = story ? (mistakes >= 2 ? '반짝이는 테두리를 살펴봐!' : '괜찮아, 다시 골라 봐.') : mistakes >= 2 ? '반짝 방패! 테두리가 반짝이는 답을 살펴봐.' : '반짝 방패! 괜찮아, 다시 골라 봐.';
     Park.narrate([['retry', '천천히 다시 해 보자.'], ...(activeVoice?.[2] === 'english' ? [activeVoice] : [])]);
-    if (mistakes >= 2) {
+    if (activity.hintAfter) {
+      const hint = activity.revealHint(deck[round], at('board'), mistakes);
+      at('feedback').textContent = mistakes >= activity.hintAfter ? '테두리가 있는 답을 살펴봐!' : hint || '그림에서 단서를 찾아봐!';
+    }
+    if (mistakes >= (activity.hintAfter ?? 2)) {
       [...at('choices').children].find(b => b.dataset.key === String(correctKey))?.classList.add('hint');
-      activity.revealHint?.(deck[round], at('board'));
+      if (!activity.hintAfter) activity.revealHint?.(deck[round], at('board'));
     }
     later(() => {
       clearEffects(); setPhase('playing'); lockChoices(false);
@@ -152,7 +156,7 @@
     meter();
     combat(false);
     if (story) {
-      story.update(completed, activity.storyDetail?.(deck[round]));
+      story.update(completed, activity.storyDetail?.(deck[round], deck));
       at('feedback').textContent = story.theme.lines[completed];
       activity.reveal?.(deck[round], at('board'));
       const confirmation = activity.completionLines?.(deck[round]) || (activeVoice?.[2] === 'english' ? [activeVoice] : []);
@@ -235,6 +239,7 @@
     at('feedback').textContent = story ? '천천히 답을 골라 봐!' : '답을 고르면 마법이 나가요.';
     at('bubble').textContent = '준비됐니? 함께 마법을 써 보자!';
     const q = deck[round];
+    activity.shown?.(q);
     at('board').dataset.question = q.id;
     question(q.prompt, q.voice, q.voiceGroup, q.voiceText);
     if (q.learningText) activeVoice.push(q.learningText);
@@ -245,6 +250,17 @@
         if (index < round) return;
         [deck[round], deck[index]] = [deck[index], deck[round]];
         activeVoice = [matched.voice, matched.voiceText || matched.prompt, matched.voiceGroup || 'battle'];
+        // The fifth task on a six-pair board spans two matches.
+        if (deck.length === 6 && round === 4) {
+          round++;
+          AnswerEffects.show(true, cards);
+          activity.penultimate?.(story?.root, matched);
+          at('question').textContent = '한 쌍 더 찾으면 완성!';
+          at('feedback').textContent = '마지막 두 장을 열어 봐!';
+          Park.narrate([activeVoice]);
+          meter();
+          return;
+        }
         win(null, cards);
       },
       picture: (markup, label, className = 'picture-card') => {
@@ -277,7 +293,7 @@
     ParkCountdown.show(story ? story.theme.title : area.name + ' · 마법 대전', () => {
       deck = activity.deck();
       ActivityValidation.deck(deck, true);
-      deck = deck.slice(0, 5);
+      deck = deck.slice(0, activity.memorySize?.() ?? 5);
       activity.begin?.(deck);
       render();
     });
