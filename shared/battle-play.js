@@ -156,7 +156,7 @@
     meter();
     combat(false);
     if (story) {
-      story.update(completed, activity.storyDetail?.(deck[round]));
+      story.update(completed, activity.storyDetail?.(deck[round], deck));
       at('feedback').textContent = story.theme.lines[completed];
       activity.reveal?.(deck[round], at('board'));
       const confirmation = activity.completionLines?.(deck[round]) || (activeVoice?.[2] === 'english' ? [activeVoice] : []);
@@ -250,6 +250,17 @@
         if (index < round) return;
         [deck[round], deck[index]] = [deck[index], deck[round]];
         activeVoice = [matched.voice, matched.voiceText || matched.prompt, matched.voiceGroup || 'battle'];
+        // The fifth task on a six-pair board spans two matches.
+        if (deck.length === 6 && round === 4) {
+          round++;
+          AnswerEffects.show(true, cards);
+          activity.penultimate?.(story?.root, matched);
+          at('question').textContent = '한 쌍 더 찾으면 완성!';
+          at('feedback').textContent = '마지막 두 장을 열어 봐!';
+          Park.narrate([activeVoice]);
+          meter();
+          return;
+        }
         win(null, cards);
       },
       picture: (markup, label, className = 'picture-card') => {
@@ -282,7 +293,7 @@
     ParkCountdown.show(story ? story.theme.title : area.name + ' · 마법 대전', () => {
       deck = activity.deck();
       ActivityValidation.deck(deck, true);
-      deck = deck.slice(0, 5);
+      deck = deck.slice(0, activity.memorySize?.() ?? 5);
       activity.begin?.(deck);
       render();
     });

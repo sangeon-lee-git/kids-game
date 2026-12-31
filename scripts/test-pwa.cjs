@@ -86,6 +86,36 @@ const games = catalog.games;
           check(await page.evaluate(()=>activity.level())===level,id+' '+level+' offline');
         }
       }
+      if(['animal-listen','battle','alphabet-dino'].includes(id)){
+        if(id!=='alphabet-dino'){
+          check(await page.evaluate(async id=>{
+            const files=id==='animal-listen'?['friends.png','friends-0.webp','friends-1.webp']:
+              ['../blocks/words.png',...forestWords.filter(q=>!['mo','gu','bu'].includes(q.art)).map(q=>'../blocks/words/'+q.art+'.webp')];
+            for(const src of files){
+              const img=new Image();
+              img.src=src;
+              await img.decode();
+            }
+            return files.length===(id==='battle'?20:3);
+          },id),id+' all artwork decodes offline');
+        }
+        const extra=id==='alphabet-dino'?['standard','challenge']:['easy','challenge'];
+        for(const nextLevel of extra){
+          await page.evaluate(({id,nextLevel})=>{
+            if(id==='battle'){
+              Park.write('battle.mode','word');
+              Park.write('battle.level',nextLevel);
+            }else if(id==='alphabet-dino'){
+              Park.write('english.letters','ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+              Park.write('english.letters.level',nextLevel);
+            }else Park.write('english.animals.level',nextLevel);
+          },{id,nextLevel});
+          await page.reload();
+          await completeGame(page,game);
+          if(id==='battle')check(await page.evaluate(()=>level)===nextLevel,'forest '+nextLevel+' offline');
+          else check(await page.locator('#learned .english-review').count()===(nextLevel==='challenge'?6:5),id+' '+nextLevel+' offline');
+        }
+      }
       const exit = page.locator(resultSelector(game) + ' .park-home');
       check(await exit.locator('img').evaluate(img => img.complete && img.naturalWidth > 0), 'offline home picture loaded');
       await exit.click();
@@ -103,7 +133,7 @@ const games = catalog.games;
       }
       await ctx.close();
       for (const speaker of ['sohee','vivian']) {
-        for (const key of ['battle/story-balloon', ...Park.games.map(game => game.reward).filter(Boolean).map(kind => 'story/' + kind + '-5'), ...Object.keys(SoheeLines).filter(key => key.startsWith('english/') || key.startsWith('park/count-') || key.startsWith('battle/train-') || key.startsWith('battle/combine-') || key.startsWith('battle/order-') || key.startsWith('battle/blocks-'))]) {
+        for (const key of ['battle/story-balloon', ...Park.games.map(game => game.reward).filter(Boolean).map(kind => 'story/' + kind + '-5'), ...Object.keys(SoheeLines).filter(key => key.startsWith('english/') || key.startsWith('park/count-') || key.startsWith('battle/train-') || key.startsWith('battle/combine-') || key.startsWith('battle/order-') || key.startsWith('battle/blocks-') || key.startsWith('hangul/match-') || key.startsWith('hangul/word-'))]) {
           const response = await fetch(Park.url('shared/voice/' + speaker + '/' + key + '.ogg?v=voices3'));
           if (!response.ok || (await response.arrayBuffer()).byteLength < 1000) return false;
         }

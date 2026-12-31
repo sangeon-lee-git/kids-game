@@ -54,11 +54,16 @@ function stopVoice() {
 }
 function hangulLine(text) {
   const term = /^(.*)\. (?:같은 글자|첫 글자)를 찾아 줘\.$/.exec(text)?.[1];
-  return [clips[text].slice(0, -4), text, 'hangul', term];
+  // Only the forest game adds new match and initial-syllable prompts.
+  const group = text.endsWith('같은 글자를 찾아 줘.') ? 'match-' : 'word-';
+  const key = clips[text]?.slice(0,-4) || (isBattle && term ? group+text.charCodeAt(0) : undefined);
+  return [key, text, 'hangul', term];
 }
 function say(text, selectedMode = Park.voiceChoice(), manual = false) {
-  if (!sound || !Object.hasOwn(clips, text)) return;
-  Park.narrate([hangulLine(text)], { voice: selectedMode, manual });
+  if (!sound) return;
+  const line = hangulLine(text);
+  if (!Object.hasOwn(SoheeLines,'hangul/'+line[0])) return;
+  Park.narrate([line], { voice: selectedMode, manual });
 }
 function lockScene() {
   document.querySelector('main').inert =

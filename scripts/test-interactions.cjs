@@ -54,7 +54,8 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
         assert.equal(await stage(),'0');assert.equal(await page.locator('.word-slot.filled').count(),1);
         await interactionRound(page,game,async()=>assert.equal(await stage(),'0'));
       }else if(game.interaction==='memory-pairs'){
-        assert.equal(await page.locator('.interaction-card').count(),4);
+        const singleBoard=game.id==='animal-listen';
+        assert.equal(await page.locator('.interaction-card').count(),singleBoard?10:4);
         const preview=page.locator('#memoryPreview');await preview.click();assert.equal(await stage(),'0');
         if(await preview.textContent()==='확인했어요')await preview.click();
         const cards=page.locator('.interaction-card');await cards.first().click();assert.equal(await page.locator('#memoryReset').isVisible(),true);
@@ -66,7 +67,7 @@ const {catalog,findGame,interactionRound}=require('./lib/browser-games.cjs');
         await interactionRound(page,game,async()=>assert.equal(await stage(),'0'));
         const matched=await page.locator('.interaction-card.matched').count();assert.equal(matched,2);
         await page.click('#next');assert.equal(await page.locator('.interaction-card.matched').count(),2);
-        await interactionRound(page,game);await page.click('#next');assert.equal(await page.locator('.interaction-card').count(),6);assert.equal(await page.locator('.interaction-card.matched').count(),0);
+        await interactionRound(page,game);await page.click('#next');assert.equal(await page.locator('.interaction-card').count(),singleBoard?10:6);assert.equal(await page.locator('.interaction-card.matched').count(),singleBoard?4:0);
         for(let i=2;i<5;i++){await interactionRound(page,game);await page.click('#next');}
         await page.waitForSelector('#battleResult[open]');assert.equal(await page.locator('.story-finale[data-stage="5"]').count(),1);
         await page.click('#again');await ready();assert.equal(await stage(),'0');console.log('INTERACTION PASS',game.id);continue;

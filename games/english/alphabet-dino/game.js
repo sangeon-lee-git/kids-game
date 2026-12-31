@@ -19,4 +19,7 @@ activity.storyArt = () => `<div class="dino-hatch-scene" aria-hidden="true">
   </svg><span class="dino-nest"></span></div>
   <img class="dino-hatch-hero dino-hatch-dogyeom" src="../../../shared/storybook/dogyeom.png" alt="">
 </div>`;
-activity.roundLabel = completed => `알 ${completed}/5`;
+activity.roundLabel = (completed,round) => {
+  const pairs=completed===5?6:round===5?5:completed;
+  return '알 '+completed+'/5'+(activity.memorySize()===6?' · 짝 '+pairs+'/6':'');
+};

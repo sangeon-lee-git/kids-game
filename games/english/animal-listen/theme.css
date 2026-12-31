@@ -72,7 +72,7 @@ body[data-game] main.shell {
 :is([data-item=elephant],[data-pair=elephant]){--face:0% 100%}
 :is([data-item=monkey],[data-pair=monkey]){--face:50% 100%}
 .zoo-friend,.english-review-icon,#board .open:is([data-side="1"],.audio-only)::before{
-  background:url(friends.png) var(--face)/300% 300% no-repeat;
+  background:var(--sheet,url(friends.png)) var(--face)/var(--scale,300% 300%) no-repeat;
 }
 .shell .lesson {
   position:relative;display:grid;grid-template-rows:15% 85%;padding:1.6cqw 2.3cqw 2cqw;
@@ -100,7 +100,7 @@ body[data-game] main.shell {
 #board .interaction-card.audio-only{--face:100% 100%}
 #board .open:is([data-side="1"],.audio-only)::before {
   content:"";display:block;position:absolute;inset:6%;
-  margin:auto;aspect-ratio:1;max-height:88%;max-width:88%;background-size:300% 300%;
+  margin:auto;aspect-ratio:1;max-height:88%;max-width:88%;background-size:var(--scale,300% 300%);
 }
 #board .open[data-side="0"]:not(.audio-only){
   font:0 Jua;color:var(--ink);padding:4% 8% 0;
@@ -193,3 +193,60 @@ body[data-game] .shell header .park-home{align-self:center;width:max(64px,min(9.
 .shell #board #memoryPreview:disabled{opacity:.55}
 
 .shell header .park-home:active{transform:translateY(3px)}
+
+:is([data-item=cow],[data-pair=cow]){--sheet:url(friends-0.webp);--face:0% 0%;--scale:400% 300%}
+:is([data-item=pig],[data-pair=pig]){--sheet:url(friends-0.webp);--face:33.333333333333336% 0%;--scale:400% 300%}
+:is([data-item=horse],[data-pair=horse]){--sheet:url(friends-0.webp);--face:66.66666666666667% 0%;--scale:400% 300%}
+:is([data-item=sheep],[data-pair=sheep]){--sheet:url(friends-0.webp);--face:100% 0%;--scale:400% 300%}
+:is([data-item=goat],[data-pair=goat]){--sheet:url(friends-0.webp);--face:0% 50%;--scale:400% 300%}
+:is([data-item=chicken],[data-pair=chicken]){--sheet:url(friends-0.webp);--face:33.333333333333336% 50%;--scale:400% 300%}
+:is([data-item=frog],[data-pair=frog]){--sheet:url(friends-0.webp);--face:66.66666666666667% 50%;--scale:400% 300%}
+:is([data-item=fish],[data-pair=fish]){--sheet:url(friends-0.webp);--face:100% 50%;--scale:400% 300%}
+:is([data-item=turtle],[data-pair=turtle]){--sheet:url(friends-0.webp);--face:0% 100%;--scale:400% 300%}
+:is([data-item=panda],[data-pair=panda]){--sheet:url(friends-0.webp);--face:33.333333333333336% 100%;--scale:400% 300%}
+:is([data-item=tiger],[data-pair=tiger]){--sheet:url(friends-0.webp);--face:66.66666666666667% 100%;--scale:400% 300%}
+:is([data-item=giraffe],[data-pair=giraffe]){--sheet:url(friends-0.webp);--face:100% 100%;--scale:400% 300%}
+:is([data-item=zebra],[data-pair=zebra]){--sheet:url(friends-1.webp);--face:0% 0%;--scale:400% 300%}
+:is([data-item=fox],[data-pair=fox]){--sheet:url(friends-1.webp);--face:33.333333333333336% 0%;--scale:400% 300%}
+:is([data-item=wolf],[data-pair=wolf]){--sheet:url(friends-1.webp);--face:66.66666666666667% 0%;--scale:400% 300%}
+:is([data-item=deer],[data-pair=deer]){--sheet:url(friends-1.webp);--face:100% 0%;--scale:400% 300%}
+:is([data-item=owl],[data-pair=owl]){--sheet:url(friends-1.webp);--face:0% 50%;--scale:400% 300%}
+:is([data-item=penguin],[data-pair=penguin]){--sheet:url(friends-1.webp);--face:33.333333333333336% 50%;--scale:400% 300%}
+:is([data-item=seal],[data-pair=seal]){--sheet:url(friends-1.webp);--face:66.66666666666667% 50%;--scale:400% 300%}
+:is([data-item=whale],[data-pair=whale]){--sheet:url(friends-1.webp);--face:100% 50%;--scale:400% 300%}
+:is([data-item=dolphin],[data-pair=dolphin]){--sheet:url(friends-1.webp);--face:0% 100%;--scale:400% 300%}
+:is([data-item=kangaroo],[data-pair=kangaroo]){--sheet:url(friends-1.webp);--face:33.333333333333336% 100%;--scale:400% 300%}
+#board .interaction-card.audio-only{--sheet:url(friends.png);--scale:300% 300%}
+#board .large-board .open[data-side="0"] span{font-size:18cqw;line-height:1.25}
+#board .large-board .open:is([data-pair=elephant],[data-pair=kangaroo],[data-pair=penguin],[data-pair=chicken],[data-pair=giraffe],[data-pair=monkey],[data-pair=dolphin]) span{font-size:15cqw}
+#board .interaction-card.pair-hint{outline:5px solid #29a75b;outline-offset:-6px}
+#board .pair-hint::after{content:"🐾";font-size:24px;position:absolute;right:8%;top:8%}
+.shell:has(#memoryRetry:not([hidden])) #question,.shell #question.memory-note{font-size:min(3.3cqw,5cqh)}
+.shell:has(#memoryRetry:not([hidden])) #question::after{content:none}
+.story-zoo .zoo-friend[data-item=""]{visibility:hidden}
+.shell:has(.six-pairs) .story-zoo .story-art .zoo-friend{width:33%;left:var(--x);top:var(--y);bottom:auto}
+.zoo-friend{--x:0%;--y:36%}
+.zoo-friend:nth-child(3n){--x:33%}
+.zoo-friend:nth-child(3n+1){--x:66%}
+.zoo-friend:nth-child(n+5){--y:65%}
+#battleResult .story-zoo:has([data-detail-key="5"][data-item]:not([data-item=""])) .zoo-friend{width:min(16%,14vh);left:calc(8.33% + var(--index)*16.66%)}
+#battleResult .result-hero{height:min(9vh,74px)}
+#battleResult .story-finale{height:min(16vh,130px)}
+#battleResult #learned{margin:8px 0}
+#battleResult #learned .english-review{margin:1px}
+#battleResult #learned:has(:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:700px){
+  #battleResult #learned:has(:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}
+  #battleResult #learned .english-review{font-size:14px}
+  .shell #listen{min-width:64px;min-height:64px}
+}
+@media(max-width:560px){
+  #battleResult{padding:12px}
+  #battleResult #learned .english-review{font-size:12px;overflow-wrap:anywhere}
+  #battleResult .english-review-icon{width:42px}
+  #board .interaction-arrows{min-height:64px}
+}
+@media(max-aspect-ratio:1/1){
+  .shell:has(.six-pairs) .story-zoo .story-art .zoo-friend{width:16.5%;top:auto;bottom:5%;left:calc(var(--index)*16.6%)}
+  .shell:has(#memoryRetry:not([hidden])) #question,.shell #question.memory-note{font-size:5cqw}
+}

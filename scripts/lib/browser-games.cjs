@@ -47,9 +47,12 @@ async function interactionRound(page, game, partial = async () => {}) {
     for(const key of q.answer.slice(filled)) await choice(key);
   } else if (game.interaction==='memory-pairs') {
     const preview=page.locator('#memoryPreview');if(await preview.count()&&await preview.textContent()==='준비됐어요')await preview.click();
-    const cards=page.locator('.interaction-card:not(.matched)');const pair=await cards.first().getAttribute('data-pair');
+    const cards=page.locator('.interaction-card:not(.matched)');
+    const double = await page.locator('.interaction-card').count() === 12 && await cards.count() === 4;
+    const pair=await cards.first().getAttribute('data-pair');
     const indices=await cards.evaluateAll((buttons,pair)=>buttons.filter(b=>b.dataset.pair===pair).map(b=>b.dataset.cardIndex),pair);
     for(const index of indices)await click('.interaction-card[data-card-index="'+index+'"]');
+    if(double) await interactionRound(page,game);
   } else if (game.interaction==='grid-navigation') {
     const map=page.locator('.interaction-grid');
     if(game.id==='pattern'){

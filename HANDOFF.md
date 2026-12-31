@@ -4,9 +4,9 @@
 
 [단계별 계획](docs/DIFFICULTY_ROADMAP.md)에 게임별 난이도 저장, 반복 방지와 연속 오답 힌트를 제안했다. 1차 별 합체·그림 조각, 2차 이야기 순서·글자 블록, 3차 영어 동물 친구·숲속 별빛·알파벳 공룡 순이다. 꽃길·숫자 기차·척척 도구는 유지한다. 개별 기획 승인 전에는 기존 동작을 유지한다.
 
-### 3차 공통 변경 제안 · 2026-12-30 · 승인 대기
+### 3차 공통 변경 · 2026-12-31 승인 및 로컬 구현
 
-[영어 동물 친구](games/english/animal-listen/DESIGN.md) → [숲속 별빛 대전](games/hangul/battle/DESIGN.md) → [알파벳 공룡](games/english/alphabet-dino/DESIGN.md) 순으로 승인 후 각각 구현·검증한다. 기존 조작을 유지한다. 시간 제한은 없다.
+[영어 동물 친구](games/english/animal-listen/DESIGN.md) → [숲속 별빛 대전](games/hangul/battle/DESIGN.md) → [알파벳 공룡](games/english/alphabet-dino/DESIGN.md) 순으로 구현했다. [3차 단계별 검사](scripts/test-phase-three.cjs)와 [진행 기록](PROGRESS.md)을 참고한다. 기존 조작을 유지한다. 시간 제한은 없다.
 
 - 새 난이도 키 english.animals.level과 battle.level은 보통으로 시작한다. 공룡은 기존 쉬움 기본값과 저장값을 보존한다. 유효하지 않은 값만 해당 기본값으로 되돌린다. [영어 설정](shared/english-activity.js)에서 짝 맞추기 두 게임은 english.choices를 읽어 판 크기를 바꾸거나 덮어쓰지 않는다. [한글 설정](shared/hangul/controls.js)은 전투에서만 확장한다. 설정 닫기는 현재 상태를 유지하고 적용은 새 판을 시작한다.
 - 최근 기록은 게임·단계·공룡 범위별로 두 판을 보관한다. 숲속은 표시한 목표, 기억 놀이는 실제 펼쳐 본 카드의 학습 ID만 한 번씩 기록한다. 미리 보기로 본 것도 포함하고 아직 시작하지 않은 보드는 제외한다. 직전 판 제외가 어려우면 오래된 항목부터 허용한다. 위치 변경은 새 콘텐츠로 세지 않는다. 저장 실패 시 메모리로 계속한다.

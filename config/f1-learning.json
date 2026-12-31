@@ -107,6 +107,30 @@
     "text": "Cat",
     "voice": "F1"
   },
+  "f1/english/chicken": {
+    "audio_sha256": "b9a6e0c5f3d97f7c7574d0b88eae649a18d47f42a7c2d99e0ec46ff16e1b3c23",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Chicken!",
+    "seed": 64912672,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Chicken",
+    "voice": "F1"
+  },
+  "f1/english/cow": {
+    "audio_sha256": "20accafa568348f1d99b38d51b8bf9a4d2ccfcee9acf38bc7ff1cac8e7e3bbe0",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Cow!",
+    "seed": 96215172,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Cow",
+    "voice": "F1"
+  },
   "f1/english/cup": {
     "audio_sha256": "bfe5a8f45ffe99156606832a1d3dc87b972503fe127a507b06ec04cad7f27d05",
     "language": "en",
@@ -119,6 +143,18 @@
     "text": "Cup",
     "voice": "F1"
   },
+  "f1/english/deer": {
+    "audio_sha256": "49b667a11b24ae06e1af837c234c6741c0a5cb5f0c7842841ee05cc41e9746a1",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Deer!",
+    "seed": 83740700,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Deer",
+    "voice": "F1"
+  },
   "f1/english/dog": {
     "audio_sha256": "06973dabf3d83d5ff47fe817e4cceaa0472d277122ec8c7602ee01b7131629b4",
     "language": "en",
@@ -129,6 +165,18 @@
     "speed": 0.78,
     "steps": 10,
     "text": "Dog",
+    "voice": "F1"
+  },
+  "f1/english/dolphin": {
+    "audio_sha256": "a10582f80533da76e975267eeb7fd5e52f38a909d4a83d6d39f7ba866a47a1ce",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Dolphin!",
+    "seed": 151731543,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Dolphin",
     "voice": "F1"
   },
   "f1/english/duck": {
@@ -155,6 +203,66 @@
     "text": "Elephant",
     "voice": "F1"
   },
+  "f1/english/fish": {
+    "audio_sha256": "d207b6297268cd52bffb82ed92ac0ee96be91707f44c7a2af5832ff166ffceba",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Fish!",
+    "seed": 1385,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Fish",
+    "voice": "F1"
+  },
+  "f1/english/fox": {
+    "audio_sha256": "fccc536bdce3b3582ee9acdf28376af0d84c3bdbedc4c8b4df5c7e1a6e0423cb",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Fox!",
+    "seed": 108641864,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Fox",
+    "voice": "F1"
+  },
+  "f1/english/frog": {
+    "audio_sha256": "273a4ab257e56a46058bb88ec284f4b82b8867de67b1314b1b2d072fd02d0e17",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Frog!",
+    "seed": 122550075,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Frog",
+    "voice": "F1"
+  },
+  "f1/english/giraffe": {
+    "audio_sha256": "9d96429225e61c9b989504e1502871b5fb379814bf82d71be0082c98bdb9d197",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Giraffe!",
+    "seed": 7076798,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Giraffe",
+    "voice": "F1"
+  },
+  "f1/english/goat": {
+    "audio_sha256": "4ff4e89969a63ccb416f41f3ad085d7b452ad0e8374aeb1b12a13b40e963b7c6",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Goat!",
+    "seed": 121437246,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Goat",
+    "voice": "F1"
+  },
   "f1/english/green": {
     "audio_sha256": "0b56e675e04838a6dc505e8152c7fb7c1d870a34e01cc7661cb27d97497927d0",
     "language": "en",
@@ -177,6 +285,30 @@
     "speed": 0.78,
     "steps": 10,
     "text": "Hat",
+    "voice": "F1"
+  },
+  "f1/english/horse": {
+    "audio_sha256": "e09151b1bcd55286c87da3c2882e162a91c23740244387548e2b1fe6ef00cf21",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Horse!",
+    "seed": 15439088,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Horse",
+    "voice": "F1"
+  },
+  "f1/english/kangaroo": {
+    "audio_sha256": "cee3eea81b26185873013e56aa948960d720add30f46e3d7861d85cb6f568611",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Kangaroo!",
+    "seed": 144319368,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Kangaroo",
     "voice": "F1"
   },
   "f1/english/key": {
@@ -539,6 +671,54 @@
     "text": "Orange",
     "voice": "F1"
   },
+  "f1/english/owl": {
+    "audio_sha256": "da2d6c8c72be096671f894745e7feedfe8f846a1c0effc00b76d023efc2a9848",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Owl!",
+    "seed": 79035495,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Owl",
+    "voice": "F1"
+  },
+  "f1/english/panda": {
+    "audio_sha256": "eb6cc90149eb8c3d4775b37af19a2e1be3af289ca8a88dba0997d12148eb0431",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Panda!",
+    "seed": 206769151,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Panda",
+    "voice": "F1"
+  },
+  "f1/english/penguin": {
+    "audio_sha256": "2ea484f02b1be932b4b43b1d1beb2c96fb4297c24b4ce63c70a149d5442832e0",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Penguin!",
+    "seed": 112882505,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Penguin",
+    "voice": "F1"
+  },
+  "f1/english/pig": {
+    "audio_sha256": "d9e66e196edac6aecbeb40c20574883776c6a757d8826d0afec50591cc4087fd",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Pig!",
+    "seed": 76178670,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Pig",
+    "voice": "F1"
+  },
   "f1/english/pink": {
     "audio_sha256": "374944eb6d008b7e9bb91f9ee90f4485f30ace3e2785b867798f79980d4b8ecb",
     "language": "en",
@@ -587,6 +767,30 @@
     "text": "Red",
     "voice": "F1"
   },
+  "f1/english/seal": {
+    "audio_sha256": "259e497861fbc2d5c217dc163d74d341d8216142c15fca86b70f9fb2c3a93c9a",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Seal!",
+    "seed": 71961935,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Seal",
+    "voice": "F1"
+  },
+  "f1/english/sheep": {
+    "audio_sha256": "bf5b4322a6611729f8d32dfd2ee9f1fa31e7580aefb1ee93cb04821ab2b5576e",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Sheep!",
+    "seed": 98951230,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Sheep",
+    "voice": "F1"
+  },
   "f1/english/star": {
     "audio_sha256": "7c9c2fbc7ad012ac894ed2e7b53a23af0ed224bfcf995b2ca292d47a27b2c5cc",
     "language": "en",
@@ -599,6 +803,54 @@
     "text": "Star",
     "voice": "F1"
   },
+  "f1/english/tiger": {
+    "audio_sha256": "ca4f0de6b9f64ca02189213908228c5903045a2a3c1623f9c414a779831d0695",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Tiger!",
+    "seed": 41029236,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Tiger",
+    "voice": "F1"
+  },
+  "f1/english/turtle": {
+    "audio_sha256": "bbd0cdd41fe14b44cb1b1d19c080cf032b25381ae6a9c4b66cad8cc13a3c843a",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Turtle!",
+    "seed": 210850048,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Turtle",
+    "voice": "F1"
+  },
+  "f1/english/whale": {
+    "audio_sha256": "9ce7ff328fe62c58a94c6d04b5e66fd18c0ffeddce2b3ca836d712d0efe758c6",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Whale!",
+    "seed": 230219174,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Whale",
+    "voice": "F1"
+  },
+  "f1/english/wolf": {
+    "audio_sha256": "78a0201aa224d2bf2bbef160fc666ecff46e5dadc80650f036b0df509e90caa9",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Wolf!",
+    "seed": 110426464,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Wolf",
+    "voice": "F1"
+  },
   "f1/english/yellow": {
     "audio_sha256": "3b4d4217836a42eb07e67cfb47d6c6e37fd16c81efebe0a39cac0f795f05f877",
     "language": "en",
@@ -609,6 +861,18 @@
     "speed": 0.78,
     "steps": 10,
     "text": "Yellow",
+    "voice": "F1"
+  },
+  "f1/english/zebra": {
+    "audio_sha256": "e58caff536b963ca7634754a48d610ae99bf17aca04beb48da3e8b73ca7fc522",
+    "language": "en",
+    "model": "Supertonic 3",
+    "pitch_ratio": 1.035,
+    "prompt": "Zebra!",
+    "seed": 101723064,
+    "speed": 0.78,
+    "steps": 10,
+    "text": "Zebra",
     "voice": "F1"
   },
   "f1/hangul/44032": {

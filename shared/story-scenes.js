@@ -92,6 +92,7 @@ const StoryScenes = (() => {
     root.querySelectorAll('[data-detail-icon]').forEach(el=>{ const d=details[el.dataset.detailIcon]; if(d?.icon) el.textContent=d.icon; });
     root.querySelectorAll('[data-detail-key]').forEach(el => {
       el.dataset.item = details[el.dataset.detailKey]?.id || '';
+      if (!el.dataset.item) el.classList.remove('revealed');
     });
     root.style.setProperty('--balloon-x',[95,95,180,285,385,490][stage]+'px');
     root.style.setProperty('--balloon-y',[179,179,167,150,135,120][stage]+'px');

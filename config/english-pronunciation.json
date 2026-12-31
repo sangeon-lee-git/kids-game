@@ -5,5 +5,22 @@
   "vivian/english/letter-o": { "synthesis_text": "Oh.", "seed": 328 },
   "vivian/english/letter-v": { "synthesis_text": "Vee.", "seed": 328 },
   "vivian/english/duck": { "seed": 328 },
-  "vivian/english/apple": { "seed": 328 }
+  "vivian/english/apple": { "seed": 328 },
+  "sohee/english/pig": { "seed": 328 },
+  "sohee/english/goat": { "seed": 330 },
+  "sohee/english/chicken": { "seed": 329 },
+  "sohee/english/turtle": { "seed": 328 },
+  "sohee/english/panda": { "seed": 328 },
+  "sohee/english/tiger": { "seed": 330 },
+  "sohee/english/giraffe": { "synthesis_text": "Jiraff!", "seed": 330 },
+  "sohee/english/wolf": { "seed": 328 },
+  "sohee/english/deer": { "seed": 328 },
+  "sohee/english/owl": { "seed": 328 },
+  "sohee/english/whale": { "seed": 328 },
+  "sohee/english/dolphin": { "seed": 328 },
+  "sohee/english/kangaroo": { "seed": 328 },
+  "vivian/english/pig": { "seed": 328 },
+  "vivian/english/panda": { "seed": 328 },
+  "vivian/english/owl": { "seed": 328 },
+  "vivian/english/whale": { "seed": 328 }
 }

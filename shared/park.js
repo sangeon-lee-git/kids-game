@@ -101,7 +101,7 @@ const Park = (() => {
       context = undefined;
     }
   }
-  function narrate(lines, { voice = voiceChoice(), preview = false, manual = false } = {}) {
+  function narrate(lines, { voice = voiceChoice(), preview = false, manual = false, onUnavailable } = {}) {
     if (preview && document.getElementById('audioMode')?.value === 'learning') {
       voice = 'f1';
       lines = [['44032', '가', 'hangul'], ['44032-48169', '가방', 'hangul']];
@@ -163,6 +163,7 @@ const Park = (() => {
         const onFailure = () => {
           if (failed || token !== generation) return;
           failed = true;
+          onUnavailable?.();
           fallback();
         };
         audio.onended = () => {
